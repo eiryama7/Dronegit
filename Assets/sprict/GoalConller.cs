@@ -1,0 +1,129 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
+
+public class GoalConller : MonoBehaviour
+{
+   // public static float time;
+    public TextMeshProUGUI Nokori1;
+    public TextMeshProUGUI Nokori2;
+    SpringJoint SpringJoint;
+    Rigidbody rb;
+    // Start is called before the first frame update
+    public static int Luggages1 = 0;
+    public int Luggages2;
+    public static bool StartOK = false;
+    public static int score1;
+    void Start()
+    {
+        StartOK = false;
+        Luggages1 = 0;
+        Luggages2 = 0;
+        //Luggages1 = 0;
+        Luggages2 = 0;
+        score1 =0;
+        if (this.name == "Goal1" && SceneManager.GetActiveScene().name == "1-1Player2")
+        {
+            Nokori1.text = "荷物" + Luggages1 + "個";
+            print("kakikae");
+        }
+        if(this.tag == "Goal" || this.tag == "safe" && SceneManager.GetActiveScene().name == "1-1")
+        {
+            if(StartOK == false && PlayerConllermix.timeattack == false)
+            {
+                 Nokori1.text = "残り" + "5" + "つ";
+                 StartOK = true;
+            }
+            if(StartOK == false && PlayerConllermix.timeattack == true)
+            {
+                Nokori1.text = score1 + "P";
+                StartOK = true;
+            }
+        }
+        if (this.name == "Goal2")
+        {
+            Nokori2.text = "荷物" + Luggages2 + "個";
+            print("kakike");
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (PlayerConller.miss == true)
+        {
+            GetComponent<GoalConller>().enabled = false;
+        }
+        if(PlayerConllermix.timeattack == true)
+        {
+            Nokori1.text =  score1 + "P";
+        }
+        //print(Luggages1);
+    }
+    private void OnCollisionStay(Collision collision)
+    {
+        SpringJoint = collision.gameObject.GetComponent<SpringJoint>();
+        TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
+        if (collision.gameObject.tag == "Luggage" && SpringJoint == null && luggega.thisbox == true)
+        {
+            if (this.name == "Goal1")
+            {
+                rb = collision.gameObject.GetComponent<Rigidbody>();
+                ++Luggages1;
+                Nokori1.text = "荷物" + Luggages1 + "個";
+                collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
+                rb.velocity = Vector3.zero;
+                PlayerContllerKeyboard.Playerscore1 += 100;
+            }       
+            if (this.name == "Goal2")
+            {
+                rb = collision.gameObject.GetComponent<Rigidbody>();
+                ++Luggages2;
+                Nokori2.text = "荷物" + Luggages2 + "個";
+                collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
+                rb.velocity = Vector3.zero;
+                PlayerControllerstick.Playerscore2 += 100;
+            }
+            if (this.gameObject.tag == "Goal")
+            {
+                rb = collision.gameObject.GetComponent<Rigidbody>();
+                ++Luggages1;
+                if(PlayerConllermix.timeattack == true)
+                {
+                    score1 += 1000;
+                    Nokori1.text =  score1 + "P";
+                }
+                else
+                {
+                    Nokori1.text = "残り" + (5 - Luggages1)  + "つ" ;
+                }
+                if(PlayerConllermix.timeattack == true)
+                {
+                    collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
+                }
+                else
+                {
+                    Destroy(collision.gameObject,1.5f);
+                }
+                rb.velocity = Vector3.zero;
+                Goalrandam.OKGoal = true;
+                this.gameObject.SetActive(false);
+                if(Luggages1 == 5 && PlayerConllermix.timeattack == false)
+                {
+                    StartOK = false;
+                    SceneManager.LoadScene("Goal");
+                }
+
+            }
+            if(SceneManager.GetActiveScene().name == "tutorial")
+            {
+                Destroy(collision.gameObject, 1.5f);
+                SceneManager.LoadScene("menue");
+            }
+        }
+
+    }
+}
