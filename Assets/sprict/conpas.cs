@@ -75,13 +75,13 @@ public class conpas : MonoBehaviour
     {
         if(KazeOK == true)
         {
-            //if(1 == Random.Range(0,2))
+            if(1 == Random.Range(0,2))
             {
                 Kazeaddthis = 8;
             }
-            //else
+            else
             {
-                //Kazeaddthis = Kazeadd;
+                Kazeaddthis = Kazeadd;
             }
             KazeX = Random.Range(-Kazeaddthis,Kazeaddthis);
             KazeZ = Random.Range(-Kazeaddthis,Kazeaddthis);
@@ -102,17 +102,17 @@ public class conpas : MonoBehaviour
     {
         Invoke(nameof(raintyusen), Random.Range(10,100));
         rainning = Random.Range(0,2);
-        //if(rainning == 1)
+        if(rainning == 1)
         {
             raindoing();
             postprosevolume.SetActive(true);
             playerConllermix.rainning = true;
         }
-        //else
+        else
         {
-            //rainhheavy = 0;
-           // postprosevolume.SetActive(false);
-            //playerConllermix.rainning = false;
+            rainhheavy = 0;
+            postprosevolume.SetActive(false);
+            playerConllermix.rainning = false;
         }
     }
     public void FixedUpdate()

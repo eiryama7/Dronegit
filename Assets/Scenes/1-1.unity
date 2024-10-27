@@ -40334,7 +40334,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5579699372444814116, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1174793676}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6632542409443645294, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 407511029}
+    - targetCorrespondingSourceObject: {fileID: 8597128273671073282, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2126127855}
+    - targetCorrespondingSourceObject: {fileID: 3773204208255715544, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2051161691}
   m_SourcePrefab: {fileID: 100100000, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
 --- !u!1 &384404914 stripped
 GameObject:
@@ -40352,6 +40361,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c20b1afc62b1e8943a3188c5d9bae97c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &384404916 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1614613499451673624, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+  m_PrefabInstance: {fileID: 384404913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &384404917 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3773204208255715544, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+  m_PrefabInstance: {fileID: 384404913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &384404918 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7756200403627265952, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+  m_PrefabInstance: {fileID: 384404913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &384404919 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8597128273671073282, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+  m_PrefabInstance: {fileID: 384404913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &384404920 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6632542409443645294, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+  m_PrefabInstance: {fileID: 384404913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &384404921 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2819392861801280207, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+  m_PrefabInstance: {fileID: 384404913}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &385067656 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4135480120554540, guid: f24cfa7ea7c5c764dad9dddadf04cde2, type: 3}
@@ -47359,6 +47398,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 4131253496397981705, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
   m_PrefabInstance: {fileID: 384404913}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &407511029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384404920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 384404921}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1 &407586362 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 164098, guid: 416c46ca128db5f4bb76f235b4f991d5, type: 3}
@@ -103822,7 +103921,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 842445707801962630, guid: 85635ebebdeca42689644801b73dca81, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1446259093}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 33956455513354144, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 626819830}
+    - targetCorrespondingSourceObject: {fileID: 4646473995383367664, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 626819831}
+    - targetCorrespondingSourceObject: {fileID: 7223099364264800165, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1311954691}
   m_SourcePrefab: {fileID: 100100000, guid: 85635ebebdeca42689644801b73dca81, type: 3}
 --- !u!1 &626819821 stripped
 GameObject:
@@ -103845,6 +103953,156 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3453242466142554718, guid: 85635ebebdeca42689644801b73dca81, type: 3}
   m_PrefabInstance: {fileID: 626819820}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &626819824 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 20840356761872511, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+  m_PrefabInstance: {fileID: 626819820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &626819825 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7223099364264800165, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+  m_PrefabInstance: {fileID: 626819820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &626819826 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 33956455513354144, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+  m_PrefabInstance: {fileID: 626819820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &626819827 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4646473995383367664, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+  m_PrefabInstance: {fileID: 626819820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &626819828 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2800828681316176556, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+  m_PrefabInstance: {fileID: 626819820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &626819829 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7458644192874254781, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+  m_PrefabInstance: {fileID: 626819820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &626819830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626819826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 626819829}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
+--- !u!114 &626819831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626819827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 626819828}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!4 &626841814 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4135480120554540, guid: f24cfa7ea7c5c764dad9dddadf04cde2, type: 3}
@@ -177661,6 +177919,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 2713733334037789249, guid: 85635ebebdeca42689644801b73dca81, type: 3}
   m_PrefabInstance: {fileID: 626819820}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1311954691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626819825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 626819824}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &1312063233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -188338,7 +188656,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 918618916815058799, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1892048921}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4981784293610015554, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2046303916}
+    - targetCorrespondingSourceObject: {fileID: 6588227084671853693, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1416278684}
+    - targetCorrespondingSourceObject: {fileID: 1086690566946770111, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1453582209}
   m_SourcePrefab: {fileID: 100100000, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
 --- !u!1 &1416278675 stripped
 GameObject:
@@ -188361,6 +188688,96 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c20b1afc62b1e8943a3188c5d9bae97c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1416278678 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7078548719836661936, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+  m_PrefabInstance: {fileID: 1416278674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1416278679 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1086690566946770111, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+  m_PrefabInstance: {fileID: 1416278674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1416278680 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7819941436920828782, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+  m_PrefabInstance: {fileID: 1416278674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1416278681 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6588227084671853693, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+  m_PrefabInstance: {fileID: 1416278674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1416278682 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4981784293610015554, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+  m_PrefabInstance: {fileID: 1416278674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1416278683 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2407792474413608219, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+  m_PrefabInstance: {fileID: 1416278674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1416278684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416278681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1416278680}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &1416381490
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -196312,6 +196729,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 4111126435335557276, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
   m_PrefabInstance: {fileID: 1416278674}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1453582209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416278679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1416278678}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &1453635565
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -203574,7 +204051,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8004870786121596540, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1809164877}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8496460557694234125, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2067885041}
+    - targetCorrespondingSourceObject: {fileID: 7438450590679640122, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1721337231}
+    - targetCorrespondingSourceObject: {fileID: 2079281730946860216, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1523930195}
   m_SourcePrefab: {fileID: 100100000, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
 --- !u!1 &1523930186 stripped
 GameObject:
@@ -203597,6 +204083,96 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c20b1afc62b1e8943a3188c5d9bae97c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1523930189 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3494029566119079558, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+  m_PrefabInstance: {fileID: 1523930185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1523930190 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2079281730946860216, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+  m_PrefabInstance: {fileID: 1523930185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1523930191 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1553068839570930206, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+  m_PrefabInstance: {fileID: 1523930185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1523930192 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7438450590679640122, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+  m_PrefabInstance: {fileID: 1523930185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1523930193 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1678374648409176044, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+  m_PrefabInstance: {fileID: 1523930185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1523930194 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8496460557694234125, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+  m_PrefabInstance: {fileID: 1523930185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1523930195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523930190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1523930189}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!4 &1524044558 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4558070733231408, guid: a9da80f587bbf9046aefc4a4cfb8a7fc, type: 3}
@@ -222942,6 +223518,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 4335195318605896299, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
   m_PrefabInstance: {fileID: 1523930185}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1721337231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523930192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1523930191}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &1722311516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -260706,6 +261342,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 5326154977555049247, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
   m_PrefabInstance: {fileID: 1416278674}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2046303916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416278682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1416278683}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1 &2046775756 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 155252, guid: 0aec61f3a3bdb4a438a673a2ab728ce8, type: 3}
@@ -261225,6 +261921,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 627776414895019796, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
   m_PrefabInstance: {fileID: 384404913}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2051161691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384404917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 384404916}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!4 &2051975643 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4135480120554540, guid: f24cfa7ea7c5c764dad9dddadf04cde2, type: 3}
@@ -262235,6 +262991,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 1209982188036536177, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
   m_PrefabInstance: {fileID: 1523930185}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2067885041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523930194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1523930193}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &2068397414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -268266,6 +269082,66 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 5090290140361797761, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
   m_PrefabInstance: {fileID: 384404913}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2126127855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384404919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 384404918}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &2127848180
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -270466,13 +271342,232 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6448422002054749266, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1129300577}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5132106775066491746, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2140906190}
+    - targetCorrespondingSourceObject: {fileID: 70625325946635157, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2140906189}
+    - targetCorrespondingSourceObject: {fileID: 6252260335864662753, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2140906188}
   m_SourcePrefab: {fileID: 100100000, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
 --- !u!1 &2140906181 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6512843039604303546, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
   m_PrefabInstance: {fileID: 2140906180}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2140906182 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3707000143291235316, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+  m_PrefabInstance: {fileID: 2140906180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2140906183 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6252260335864662753, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+  m_PrefabInstance: {fileID: 2140906180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2140906184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 70625325946635157, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+  m_PrefabInstance: {fileID: 2140906180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2140906185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5132106775066491746, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+  m_PrefabInstance: {fileID: 2140906180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2140906186 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4425236356614648949, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+  m_PrefabInstance: {fileID: 2140906180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2140906187 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 134084499914773485, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+  m_PrefabInstance: {fileID: 2140906180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2140906188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140906183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 2140906182}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
+--- !u!114 &2140906189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140906184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 2140906186}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
+--- !u!114 &2140906190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140906185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 2140906187}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1001 &2143083714
 PrefabInstance:
   m_ObjectHideFlags: 0
