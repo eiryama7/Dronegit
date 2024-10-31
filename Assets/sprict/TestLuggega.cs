@@ -15,11 +15,14 @@ public class TestLuggega : MonoBehaviour
     float maxDistancethings;
     public  bool thisbox = false;
     public bool Dodaithimg = false;
+    AudioSource audioSource;
+    //AudioClip chachon;
     // Start is called before the first frame update
     void Start()
     {
         thisbox = false;
         Dodaithimg = false;
+        //audioSource = this.gameObject.AddComponent<AudioSource>().GetComponent<AudioSource>();
         if(this.gameObject.name == "Luggage(Clone)")
         {
             maxDistancethings = 1.5f;
@@ -99,6 +102,7 @@ public class TestLuggega : MonoBehaviour
             line.SetPosition(1, Player.transform.position);
             rb.mass = 0.05f;
             rb.drag = 2;
+            //audioSource.PlayOneShot(chachon);
             if(thisbox == true)
             {
                 GoalYazirusi.Goalsarch = true;

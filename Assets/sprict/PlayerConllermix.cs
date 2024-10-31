@@ -9,6 +9,7 @@ using static UnityEngine.ParticleSystem;
 using UnityEngine.Rendering;
 using System.Threading.Tasks;
 using Unity.Collections.LowLevel.Unsafe;
+using UnityEngine.InputSystem;
 //using System;
 public class PlayerConllermix : MonoBehaviour
 {
@@ -55,6 +56,10 @@ public class PlayerConllermix : MonoBehaviour
     public TextMeshProUGUI Timetext;
     public GameObject pauseUI;
     public AudioSource AudioCtl;
+    public AudioClip releaseon;
+    public AudioClip attacon;
+    public AudioClip chatchon;
+    public AudioClip boomon;
     public static bool KazeOK = true;
     public static bool YszisuriOK = true;
     public GameObject Yazirusi;
@@ -285,6 +290,10 @@ public class PlayerConllermix : MonoBehaviour
             rb.freezeRotation = false;
             rb.drag = 0f;
             rb.mass = 1000;
+            if(particlecount == 0)
+            {
+                audioSource.PlayOneShot(boomon);           
+            }
             particlecount++;
             if(particlecount>=1 && particlecount <=35)
             {
@@ -366,10 +375,16 @@ public class PlayerConllermix : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision) //HP�֘A
     {
+        //print(collision.transform.parent);
         if (collision.gameObject.tag != "safe" && collision.gameObject.tag != "Luggage" && collision.gameObject.tag != "Tama" && collision.gameObject.tag != "Goal" )//�_���[�W
         {
             attackcount++;
             Invoke(nameof(PlayerHPmainas), 0.01f);
+            audioSource.PlayOneShot(attacon);
+        }
+        if(collision.gameObject.tag == "Luggage" && collision.transform.parent == null)
+        {
+            audioSource.PlayOneShot(chatchon);
         }
         if (collision.gameObject.tag == "Tama")
         {
@@ -586,6 +601,7 @@ public class PlayerConllermix : MonoBehaviour
             GoalYazirusi.Goalsarch = false;
             Luggage.gameObject.GetComponent<TestLuggega>().JointOK = true;
             Luggage.transform.parent = null;
+            audioSource.PlayOneShot(releaseon);
         }
         if(Input.GetKey(KeyCode.Q) || Input.GetKey(KeyCode.W) ||Input.GetKey(KeyCode.E) ||Input.GetKey(KeyCode.R) ||Input.GetKey(KeyCode.A) ||Input.GetKey(KeyCode.S) ||Input.GetKey(KeyCode.D) ||Input.GetKey(KeyCode.F) ||Input.GetKey(KeyCode.Space) ||Input.GetKey(KeyCode.LeftShift) ||Input.GetKey("joystick button 0"))
         {
