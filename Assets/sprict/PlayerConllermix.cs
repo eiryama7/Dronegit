@@ -85,6 +85,11 @@ public class PlayerConllermix : MonoBehaviour
     public GameObject touchUI;
     bool  buttonDownFlag;
     public bool rainning = false;
+    Material Yazirusicoler;
+    Color lugeggecoler = new Color(0.9529412f, 0.654902f, 0.07058824f, 0.5f);
+    Color goalcoler = new Color(1,0,0,0.5f);
+    GoalYazirusi goalYazirusi;
+
     // Start is called before the first frame update
     void Start()
     { 

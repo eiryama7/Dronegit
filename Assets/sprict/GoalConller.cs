@@ -17,9 +17,13 @@ public class GoalConller : MonoBehaviour
     public int Luggages2;
     public static bool StartOK = false;
     public static int score1;
+    public AudioSource audioSource;
+    public AudioClip goalon;
+
     void Start()
     {
         StartOK = false;
+        audioSource = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<AudioSource>();
         Luggages1 = 0;
         Luggages2 = 0;
         //Luggages1 = 0;
@@ -66,9 +70,11 @@ public class GoalConller : MonoBehaviour
     private void OnCollisionStay(Collision collision)
     {
         SpringJoint = collision.gameObject.GetComponent<SpringJoint>();
+        //audioSource.PlayOneShot(goalon);
         TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
         if (collision.gameObject.tag == "Luggage" && SpringJoint == null && luggega.thisbox == true)
         {
+            audioSource.PlayOneShot(goalon);
             if (this.name == "Goal1")
             {
                 rb = collision.gameObject.GetComponent<Rigidbody>();
@@ -99,6 +105,7 @@ public class GoalConller : MonoBehaviour
                 else
                 {
                     Nokori1.text = "残り" + (5 - Luggages1)  + "つ" ;
+                    audioSource.PlayOneShot(goalon);
                 }
                 if(PlayerConllermix.timeattack == true)
                 {
@@ -124,6 +131,13 @@ public class GoalConller : MonoBehaviour
                 SceneManager.LoadScene("menue");
             }
         }
-
+        if(collision.gameObject.tag == "Luggage" && SpringJoint == null)
+        {
+            audioSource.PlayOneShot(goalon);
+        }
+    }
+    void mukouka()
+    {
+        this.gameObject.SetActive(false);
     }
 }
