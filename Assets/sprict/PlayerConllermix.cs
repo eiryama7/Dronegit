@@ -46,6 +46,7 @@ public class PlayerConllermix : MonoBehaviour
     SystemController system;
     public int childNumber = 9;
     public ParticleSystem particle;
+    public ParticleSystem atacck;
     public float KazeX = 0.0f;
     public float KazeZ = 0.0f;
     public static float Kazeadd = 2;
@@ -386,6 +387,12 @@ public class PlayerConllermix : MonoBehaviour
             attackcount++;
             Invoke(nameof(PlayerHPmainas), 0.01f);
             audioSource.PlayOneShot(attacon);
+            ParticleSystem newParticle = Instantiate(atacck);
+            newParticle.transform.position = this.transform.position;
+            newParticle.transform.localRotation = this.transform.rotation;
+            newParticle.transform.localScale = new Vector3(0.3f,0.3f,0.3f);
+            newParticle.Play();
+            Destroy(newParticle.gameObject, 3.0f);
         }
         if(collision.gameObject.tag == "Luggage" && collision.transform.parent == null)
         {

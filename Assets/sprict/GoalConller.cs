@@ -74,7 +74,7 @@ public class GoalConller : MonoBehaviour
         TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
         if (collision.gameObject.tag == "Luggage" && SpringJoint == null && luggega.thisbox == true)
         {
-            audioSource.PlayOneShot(goalon);
+            audioSource.PlayOneShot(goalon,0.5f);
             if (this.name == "Goal1")
             {
                 rb = collision.gameObject.GetComponent<Rigidbody>();
@@ -105,7 +105,7 @@ public class GoalConller : MonoBehaviour
                 else
                 {
                     Nokori1.text = "残り" + (5 - Luggages1)  + "つ" ;
-                    audioSource.PlayOneShot(goalon);
+                    //audioSource.PlayOneShot(goalon,0);
                 }
                 if(PlayerConllermix.timeattack == true)
                 {
@@ -133,7 +133,7 @@ public class GoalConller : MonoBehaviour
         }
         if(collision.gameObject.tag == "Luggage" && SpringJoint == null)
         {
-            audioSource.PlayOneShot(goalon);
+            //audioSource.PlayOneShot(goalon,0.1f);
         }
     }
     void mukouka()
