@@ -41,7 +41,7 @@ public class conpas : MonoBehaviour
             KazeX = Random.Range(-Kazeaddthis,Kazeaddthis);//X��������
             KazeZ = Random.Range(-Kazeaddthis,Kazeaddthis);//Z��������
             Invoke(nameof(KazeRandam), Random.Range(10, 60));//�������ω��@����
-            print(KazeX + KazeZ);
+            //print(KazeX + KazeZ);
             KAzetarget.transform.position = new Vector3(KazeX * 10000, KAzetarget.transform.position.y , KazeZ * 10000);
             //Invoke(nameof(raintyusen), Random.Range(20,100));
             raintyusen();

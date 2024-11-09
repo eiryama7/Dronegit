@@ -40,7 +40,7 @@ public class startcoutdown : MonoBehaviour
         conpas.enabled = false;
         Time.timeScale = 1;
         time = Maxtime;
-        print(droneindex);
+        //print(droneindex);
     }
 
     // Update is called once per frame

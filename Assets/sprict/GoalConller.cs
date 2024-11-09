@@ -19,6 +19,8 @@ public class GoalConller : MonoBehaviour
     public static int score1;
     public AudioSource audioSource;
     public AudioClip goalon;
+    public ParticleSystem goalpariticle;
+    public GameObject goalring;
 
     void Start()
     {
@@ -46,6 +48,7 @@ public class GoalConller : MonoBehaviour
                 Nokori1.text = score1 + "P";
                 StartOK = true;
             }
+            Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
         }
         if (this.name == "Goal2")
         {
@@ -113,6 +116,7 @@ public class GoalConller : MonoBehaviour
                 }
                 else
                 {
+                    collision.gameObject.GetComponent<TestLuggega>().enabled = false;
                     Destroy(collision.gameObject,1.5f);
                 }
                 rb.velocity = Vector3.zero;
@@ -123,7 +127,11 @@ public class GoalConller : MonoBehaviour
                     StartOK = false;
                     SceneManager.LoadScene("Goal");
                 }
-
+                ParticleSystem newParticle = Instantiate(goalpariticle);
+                newParticle.transform.position = this.transform.position;
+                newParticle.transform.localRotation = this.transform.rotation;
+                newParticle.Play();
+                Destroy(newParticle.gameObject, 3.0f);
             }
             if(SceneManager.GetActiveScene().name == "tutorial")
             {

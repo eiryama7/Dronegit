@@ -30,7 +30,7 @@ public class dodaiContller : MonoBehaviour
                 //print(longest);
             }
         }*/
-        print(longest);
+        //print(longest);
     }
     private void OnCollisionStay(Collision collision)
     {

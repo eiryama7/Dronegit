@@ -97,8 +97,8 @@ public class PlayerConllermix : MonoBehaviour
         deathUI.SetActive(false);
         textdeathtime.enabled = false;
         Escpose = false;
-        print(Speed);
-        print(SpeedMax);
+        //print(Speed);
+        //print(SpeedMax);
         Time.timeScale = 1;
         pauseUI.SetActive(false);
         Random.InitState(System.DateTime.Now.Millisecond);
