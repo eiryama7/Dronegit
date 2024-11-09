@@ -1,24 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Purchasing;
 using UnityEngine;
 
 public class heikinnspeed : MonoBehaviour
 {
     private Vector3 _prevPosition;
+    Rigidbody rb;
+    float velocity;
+    float _prevelcity;
     // Start is called before the first frame update
     void Start()
     {
-        _prevPosition = this.transform.position;
+        rb = this.gameObject.GetComponent<Rigidbody>();
+        _prevelcity = rb.velocity.magnitude;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Mathf.Approximately(Time.deltaTime, 0))
-            return;
-        var position = transform.position;
-        var velocity = (position - _prevPosition) / Time.deltaTime;
-        print($"velocity = {velocity}");
-        _prevPosition = position;
+        velocity = rb.velocity.magnitude;
+        print(velocity);
+        _prevelcity = velocity;
+    }
+    private void OnCollisionEntar()
+    {
+        print(_prevelcity);
     }
 }
