@@ -20,10 +20,10 @@ public class heikinnspeed : MonoBehaviour
     void Update()
     {
         velocity = rb.velocity.magnitude;
-        print(velocity);
+        //print(velocity);
         _prevelcity = velocity;
     }
-    private void OnCollisionEntar()
+    private void OnCollisionEnter()
     {
         print(_prevelcity);
     }
