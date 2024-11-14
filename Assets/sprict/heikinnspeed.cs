@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Purchasing;
+//using UnityEditor.Purchasing;
 using UnityEngine;
 
 public class heikinnspeed : MonoBehaviour

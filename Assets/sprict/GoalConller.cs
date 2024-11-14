@@ -26,7 +26,7 @@ public class GoalConller : MonoBehaviour
     {
         StartOK = false;
         audioSource = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<AudioSource>();
-        Luggages1 = 0;
+        //Luggages1 = 0;
         Luggages2 = 0;
         //Luggages1 = 0;
         Luggages2 = 0;
@@ -48,7 +48,7 @@ public class GoalConller : MonoBehaviour
                 Nokori1.text = score1 + "P";
                 StartOK = true;
             }
-            Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
+            //Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
         }
         if (this.name == "Goal2")
         {
@@ -68,7 +68,19 @@ public class GoalConller : MonoBehaviour
         {
             Nokori1.text =  score1 + "P";
         }
-        //print(Luggages1);
+        print(Luggages1);
+        if(this.tag == "Goal" || this.tag == "safe" && SceneManager.GetActiveScene().name == "1-1")
+        {
+            if(PlayerConllermix.timeattack == false)
+            {
+                 Nokori1.text = "残り" + (5 - Luggages1) + "つ";
+            }
+            if(PlayerConllermix.timeattack == true)
+            {
+                Nokori1.text = score1 + "P";
+            }
+            //Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
+        }
     }
     private void OnCollisionStay(Collision collision)
     {

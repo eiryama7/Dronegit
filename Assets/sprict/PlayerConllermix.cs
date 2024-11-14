@@ -100,6 +100,7 @@ public class PlayerConllermix : MonoBehaviour
         //print(Speed);
         //print(SpeedMax);
         Time.timeScale = 1;
+        GoalConller.Luggages1 = 0;
         pauseUI.SetActive(false);
         Random.InitState(System.DateTime.Now.Millisecond);
         rb = GetComponent<Rigidbody>();

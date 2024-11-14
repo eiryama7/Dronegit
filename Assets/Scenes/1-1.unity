@@ -183260,9 +183260,25 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6330675494712356287, guid: 11a8a6ec548c00445b509c6992147739, type: 3}
+      propertyPath: goalon
+      value: 
+      objectReference: {fileID: 8300000, guid: 22defd871114441daaaca81fe470d260, type: 3}
+    - target: {fileID: 6330675494712356287, guid: 11a8a6ec548c00445b509c6992147739, type: 3}
       propertyPath: Nokori1
       value: 
       objectReference: {fileID: 105897670}
+    - target: {fileID: 6330675494712356287, guid: 11a8a6ec548c00445b509c6992147739, type: 3}
+      propertyPath: Nokori2
+      value: 
+      objectReference: {fileID: 897123744}
+    - target: {fileID: 6330675494712356287, guid: 11a8a6ec548c00445b509c6992147739, type: 3}
+      propertyPath: goalring
+      value: 
+      objectReference: {fileID: 7823327091382468809, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
+    - target: {fileID: 6330675494712356287, guid: 11a8a6ec548c00445b509c6992147739, type: 3}
+      propertyPath: goalpariticle
+      value: 
+      objectReference: {fileID: 9169966119468206341, guid: ed962e35f7fa6f34f8d27aa6d19ea293, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
