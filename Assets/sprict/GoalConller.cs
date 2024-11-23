@@ -48,7 +48,7 @@ public class GoalConller : MonoBehaviour
                 Nokori1.text = score1 + "P";
                 StartOK = true;
             }
-            //Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
+            Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
         }
         if (this.name == "Goal2")
         {
