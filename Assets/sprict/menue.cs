@@ -76,7 +76,7 @@ public class menue : MonoBehaviour
         droneselectindex = Mathf.Clamp(droneselectindex,0,5);
         droneselectindex = 0;
         texts[0] = "初心者向けのモードです\n<space=65>HP<space=65>:<space=10>無限\n<space=79>風<space=78>:<space=10>なし\n<space=17>移動速度<space=9>:<space=10>75%\n<space=55>矢印<space=55>:<space=10>あり";
-        texts[1] = "中級者向けのモードです\nHP<space=65>:<space=10>3\n<space=79>風<space=78>:<space=10>あり\n<space=48>移動速度<space=9>:<space=10>100%\n<space=55>矢印<space=55>:<space=10>あり";
+        texts[1] = "中級者向けのモードです\n<space=64>HP<space=65>:<space=10>100\n<space=79>風<space=78>:<space=10>あり\n<space=48>移動速度<space=9>:<space=10>100%\n<space=55>矢印<space=55>:<space=10>あり";
         texts[2] = "上級者向けのモードです\n<space=-11>HP<space=64>:<space=10>1\n<space=79>風<space=78>:<space=10>強風\n<space=42>移動速度<space=9>:<space=10>125%\n<space=55>矢印<space=55>:<space=10>なし";
         introducetexts[0] = "遊んでいただき\nありがとうございます\nこのゲームはドローンで荷物を届けるゲームです";
         introducetexts[1] = "<size=50>キーボード</size>\nWASDで左右前後移動\nQEで左右回転\nスペースキーで上昇\n左シフトキーで下降\nRキーで荷物を外す\nFキーで点変更\nエスケープキーでポーズ";
@@ -261,7 +261,7 @@ public class menue : MonoBehaviour
     {
         difficultselect = false;
         audioSource.PlayOneShot(decision);
-        if(menueindex == 0)
+        if(menueindex == 0)//イージー
         {
             difficultUI.SetActive(false);
             PlayerConllermix.SpeedMax *= 0.75f;
@@ -272,10 +272,10 @@ public class menue : MonoBehaviour
             StartCoroutine(Load1play());
             loading.SetActive(true);
         }
-        if(menueindex == 1)
+        if(menueindex == 1)//ノーマル
         {
             difficultUI.SetActive(false);
-            PlayerConllermix.PlayerMax = 3;
+            PlayerConllermix.PlayerMax = 100;
             PlayerConllermix.YszisuriOK = true;
             conpas.KazeOK = true;
             PlayerConllermix.YszisuriOK = true;
@@ -283,7 +283,7 @@ public class menue : MonoBehaviour
             StartCoroutine(Load1play());
             loading.SetActive(true);
         }
-        if(menueindex == 2)
+        if(menueindex == 2)//ハード
         {
             difficultUI.SetActive(false);
             PlayerConllermix.SpeedMax *= 1.25f;
@@ -470,6 +470,7 @@ public class menue : MonoBehaviour
         audioSource.PlayOneShot(decision);
         droneselect = true;
         difficultselect = false;
+        PlayerConllermix.timeattack = false;
         //drones[0].SetActive(true);
     }
     public void dornedecide()

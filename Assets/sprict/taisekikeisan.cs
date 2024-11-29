@@ -6,13 +6,14 @@ using UnityEngine;
 public class taisekikeisan : MonoBehaviour
 {
     Rigidbody rb;
+    [SerializeField]float volume;
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.SetDensity(1f);
-        float volume = rb.mass;
-        print(volume);
+        volume = rb.mass;
+        print(rb.mass);
     }
 
     // Update is called once per frame

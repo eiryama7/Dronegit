@@ -37,7 +37,7 @@ public class PlayerConllermix : MonoBehaviour
     bool AngleYOK = true;
     public int attackcount;
     public int PlayerHP;
-    public static int PlayerMax = 3;
+    public static int PlayerMax = 100;
     public GameObject Tama;
     public GameObject Tamahassya;
     public float TamaSpeed = 1000;
@@ -90,6 +90,8 @@ public class PlayerConllermix : MonoBehaviour
     Color lugeggecoler = new Color(0.9529412f, 0.654902f, 0.07058824f, 0.5f);
     Color goalcoler = new Color(1,0,0,0.5f);
     GoalYazirusi goalYazirusi;
+    float velocity;
+    float _prevelcity;
 
     // Start is called before the first frame update
     void Start()
@@ -117,6 +119,7 @@ public class PlayerConllermix : MonoBehaviour
         touchUI.SetActive(false);
         konpasu.SetActive(true);
         rainning = false;
+        _prevelcity = rb.velocity.magnitude;
         /*if(KazeOK == true)
         {
             KazeX = Random.Range(-Kazeadd,Kazeadd);//X��������
@@ -148,6 +151,7 @@ public class PlayerConllermix : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        velocity = rb.velocity.magnitude;
         //print(Time.timeScale);
         //print(rb.velocity.magnitude);
         Player1HPtext.text = "HP" + PlayerHP + "/" + PlayerMax;
@@ -379,6 +383,7 @@ public class PlayerConllermix : MonoBehaviour
             SceneManager.LoadScene("Goal");
             GoalConller.StartOK = false; 
         }
+        _prevelcity = velocity;
     }
     private void OnCollisionEnter(Collision collision) //HP�֘A
     {
@@ -422,7 +427,7 @@ public class PlayerConllermix : MonoBehaviour
     {
         if (attackcount >= 1)
         {
-            PlayerHP--;
+            PlayerHP -= (int)_prevelcity *2;
             //system.PlayerHP1 = PlayerHP;
             attackcount = 0;
         }
