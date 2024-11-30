@@ -16,6 +16,13 @@ public class TestLuggega : MonoBehaviour
     public  bool thisbox = false;
     public bool Dodaithimg = false;
     AudioSource audioSource;
+    [SerializeField]float volume;
+    [SerializeField] private float HP;
+    float velocity;
+    float _prevelcity;
+    public ParticleSystem Boom;
+
+    private int particlecount;
     //AudioClip chachon;
     // Start is called before the first frame update
     void Start()
@@ -56,11 +63,17 @@ public class TestLuggega : MonoBehaviour
         rb.mass = 1;
         rb.drag = 0;
         rb.angularDrag = 0.05f;
+        _prevelcity = rb.velocity.magnitude;
+        rb.SetDensity(1f);
+        volume = rb.mass;
+        print(rb.mass);
+        HP = rb.mass * 10; 
     }
 
     // Update is called once per frame
     void Update()
     {
+        velocity = rb.velocity.magnitude;
         if (line.positionCount == 2)
         {
             line.SetPosition(0, this.transform.position);
@@ -78,6 +91,28 @@ public class TestLuggega : MonoBehaviour
         {
             this.gameObject.transform.parent = GameObject.Find("Dodai").transform;
         }
+        _prevelcity = velocity;
+        if (HP <= 0)
+        {
+            line.positionCount = 0;
+            rb.mass = 1;
+            rb.drag = 0;
+            JointOK = true;
+            transform.parent = null;
+            Destroy(SpringJoint);
+            //PlayerのGoalyazirusiのGoalsarchをfalseにする
+            GoalYazirusi.Goalsarch = false;
+            Player.SendMessage("Goaldecide");
+            if(particlecount >= 0 && particlecount <= 5)
+            {
+                ParticleSystem newParticle = Instantiate(Boom);
+                newParticle.transform.position = this.transform.position;
+                newParticle.Play();
+                Destroy(newParticle.gameObject, 3.0f);
+            }
+            Destroy(this.gameObject, 1.5f);
+            particlecount++;
+        }    
     }
     private void OnCollisionStay(Collision collision)
     {
@@ -138,5 +173,10 @@ public class TestLuggega : MonoBehaviour
                 this.gameObject.transform.parent = null;
             }
         }
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        print(_prevelcity);
+        HP -= _prevelcity;
     }
 }
