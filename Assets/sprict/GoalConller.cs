@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using Random = UnityEngine.Random;
 
 public class GoalConller : MonoBehaviour
 {
@@ -22,15 +24,8 @@ public class GoalConller : MonoBehaviour
     public ParticleSystem goalpariticle;
     public GameObject goalring;
 
-    void Start()
+    private void Awake()
     {
-        StartOK = false;
-        audioSource = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<AudioSource>();
-        //Luggages1 = 0;
-        Luggages2 = 0;
-        //Luggages1 = 0;
-        Luggages2 = 0;
-        score1 =0;
         if (this.name == "Goal1" && SceneManager.GetActiveScene().name == "1-1Player2")
         {
             Nokori1.text = "荷物" + Luggages1 + "個";
@@ -40,8 +35,8 @@ public class GoalConller : MonoBehaviour
         {
             if(StartOK == false && PlayerConllermix.timeattack == false)
             {
-                 Nokori1.text = "残り" + "5" + "つ";
-                 StartOK = true;
+                Nokori1.text = "残り" + "5" + "つ";
+                StartOK = true;
             }
             if(StartOK == false && PlayerConllermix.timeattack == true)
             {
@@ -55,6 +50,18 @@ public class GoalConller : MonoBehaviour
             Nokori2.text = "荷物" + Luggages2 + "個";
             print("kakike");
         }
+    }
+
+    void Start()
+    {
+        StartOK = false;
+        audioSource = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<AudioSource>();
+        //Luggages1 = 0;
+        Luggages2 = 0;
+        //Luggages1 = 0;
+        Luggages2 = 0;
+        score1 =0;
+
     }
 
     // Update is called once per frame

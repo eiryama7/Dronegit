@@ -68,6 +68,8 @@ public class TestLuggega : MonoBehaviour
         volume = rb.mass;
         print(rb.mass);
         HP = rb.mass * 10; 
+        //Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/BigExplosion.prefabをBoomに代入
+        //Boom = Resources.Load<ParticleSystem>("BigExplosion");
     }
 
     // Update is called once per frame
@@ -110,9 +112,14 @@ public class TestLuggega : MonoBehaviour
                 newParticle.Play();
                 Destroy(newParticle.gameObject, 3.0f);
             }
-            Destroy(this.gameObject, 1.5f);
+            Destroy(this.gameObject, 3.0f);
             particlecount++;
-        }    
+        }
+
+        if (thisbox == true)
+        {
+            HP = 1000;
+        }
     }
     private void OnCollisionStay(Collision collision)
     {
@@ -176,7 +183,13 @@ public class TestLuggega : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        print(_prevelcity);
-        HP -= _prevelcity;
+        if (collision.gameObject.tag != "Player")
+        {
+            print(_prevelcity);
+            if (_prevelcity >= 2.5f)
+            {
+                HP -= _prevelcity;
+            }
+        }
     }
 }

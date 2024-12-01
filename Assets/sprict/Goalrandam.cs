@@ -25,7 +25,7 @@ public class Goalrandam : MonoBehaviour
     void Update()
     {
         
-        if(Input.GetKeyDown(KeyCode.I))
+        /*if(Input.GetKeyDown(KeyCode.I))
         {
             Goalintdex = Random.Range(0,125);
             Goals[Goalintdex].SetActive(true);
@@ -33,7 +33,7 @@ public class Goalrandam : MonoBehaviour
         if(Input.GetKeyUp(KeyCode.I))
         {
             Goals[Goalintdex].SetActive(false);
-        }
+        }*/
     }
     public void Goaldecide()
     {
