@@ -23,6 +23,8 @@ public class GoalConller : MonoBehaviour
     public AudioClip goalon;
     public ParticleSystem goalpariticle;
     public GameObject goalring;
+    public GameObject smartphone;
+    Carryinformation carryinformation;
 
     private void Awake()
     {
@@ -61,6 +63,7 @@ public class GoalConller : MonoBehaviour
         //Luggages1 = 0;
         Luggages2 = 0;
         score1 =0;
+        carryinformation = smartphone.GetComponent<Carryinformation>();
 
     }
 
@@ -94,7 +97,7 @@ public class GoalConller : MonoBehaviour
         SpringJoint = collision.gameObject.GetComponent<SpringJoint>();
         //audioSource.PlayOneShot(goalon);
         TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
-        if (collision.gameObject.tag == "Luggage" && SpringJoint == null && luggega.thisbox == true)
+        if (collision.gameObject.tag == carryinformation.ThingsTag[carryinformation.meireikakutei[0]] && SpringJoint == null )//&& luggega.thisbox == true) carryinformationの確定したmeireikakuteiの配列の0番目の要素と衝突したオブジェクトのtagが一致している状態thisboxはLugggageがタグそのままになるのでキャンセル
         {
             audioSource.PlayOneShot(goalon,0.5f);
             if (this.name == "Goal1")
@@ -141,7 +144,7 @@ public class GoalConller : MonoBehaviour
                 rb.velocity = Vector3.zero;
                 Goalrandam.OKGoal = true;
                 this.gameObject.SetActive(false);
-                if(Luggages1 == 5 && PlayerConllermix.timeattack == false)
+                if(Luggages1 == 5 && PlayerConllermix.timeattack == false)//ゴールシーンへの遷移はしない、もう一度配達条件のリセットをする(12/2)
                 {
                     StartOK = false;
                     SceneManager.LoadScene("Goal");

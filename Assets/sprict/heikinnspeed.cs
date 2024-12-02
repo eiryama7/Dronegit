@@ -22,6 +22,10 @@ public class heikinnspeed : MonoBehaviour
         velocity = rb.velocity.magnitude;
         //print(velocity);
         _prevelcity = velocity;
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            print("OK");
+        }
     }
     private void OnCollisionEnter()
     {

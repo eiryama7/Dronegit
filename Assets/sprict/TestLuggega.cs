@@ -66,7 +66,7 @@ public class TestLuggega : MonoBehaviour
         _prevelcity = rb.velocity.magnitude;
         rb.SetDensity(1f);
         volume = rb.mass;
-        print(rb.mass);
+        //print(rb.mass);
         HP = rb.mass * 10; 
         //Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/BigExplosion.prefabをBoomに代入
         //Boom = Resources.Load<ParticleSystem>("BigExplosion");
@@ -103,8 +103,10 @@ public class TestLuggega : MonoBehaviour
             transform.parent = null;
             Destroy(SpringJoint);
             //PlayerのGoalyazirusiのGoalsarchをfalseにする
-            GoalYazirusi.Goalsarch = false;
-            Player.SendMessage("Goaldecide");
+            if(thisbox == false)
+            {
+                Player.SendMessage("Goaldecide");
+            }
             if(particlecount >= 0 && particlecount <= 5)
             {
                 ParticleSystem newParticle = Instantiate(Boom);
@@ -185,7 +187,7 @@ public class TestLuggega : MonoBehaviour
     {
         if (collision.gameObject.tag != "Player")
         {
-            print(_prevelcity);
+            //print(_prevelcity);
             if (_prevelcity >= 2.5f)
             {
                 HP -= _prevelcity;
