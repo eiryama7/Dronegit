@@ -388,7 +388,7 @@ public class PlayerConllermix : MonoBehaviour
     private void OnCollisionEnter(Collision collision) //HP�֘A
     {
         //print(collision.transform.parent);
-        if (collision.gameObject.tag != "safe" && collision.gameObject.tag != "Luggage" && collision.gameObject.tag != "Tama" && collision.gameObject.tag != "Goal" )//�_���[�W
+        if (collision.gameObject.tag != "safe" && collision.gameObject.tag != "Luggage" && collision.gameObject.tag != "Tama" && collision.gameObject.tag != "Goal" && collision.gameObject.name != "Luggage(Clone)")//�_���[�W
         {
             attackcount++;
             Invoke(nameof(PlayerHPmainas), 0.01f);

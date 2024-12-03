@@ -29,6 +29,6 @@ public class heikinnspeed : MonoBehaviour
     }
     private void OnCollisionEnter()
     {
-        print(_prevelcity);
+        //print(_prevelcity);
     }
 }

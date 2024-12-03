@@ -23,12 +23,14 @@ public class TestLuggega : MonoBehaviour
     public ParticleSystem Boom;
 
     private int particlecount;
+    public bool liveing = true;
     //AudioClip chachon;
     // Start is called before the first frame update
     void Start()
     {
         thisbox = false;
         Dodaithimg = false;
+        liveing = true;
         //audioSource = this.gameObject.AddComponent<AudioSource>().GetComponent<AudioSource>();
         if(this.gameObject.name == "Luggage(Clone)")
         {
@@ -40,7 +42,7 @@ public class TestLuggega : MonoBehaviour
             maxDistancethings = 4.0f;
         }
         this.gameObject.name = "Luggage(Clone)";
-        this.gameObject.tag = "Luggage";
+        //this.gameObject.tag = "Luggage";
         rb = GetComponent<Rigidbody>();
         if(rb == null)
         {

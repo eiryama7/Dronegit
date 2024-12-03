@@ -83,7 +83,7 @@ public class GoalConller : MonoBehaviour
         {
             if(PlayerConllermix.timeattack == false)
             {
-                 Nokori1.text = "残り" + (5 - Luggages1) + "つ";
+                 Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1) + "つ";
             }
             if(PlayerConllermix.timeattack == true)
             {
@@ -97,9 +97,10 @@ public class GoalConller : MonoBehaviour
         SpringJoint = collision.gameObject.GetComponent<SpringJoint>();
         //audioSource.PlayOneShot(goalon);
         TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
-        if (collision.gameObject.tag == carryinformation.ThingsTag[carryinformation.meireikakutei[0]] && SpringJoint == null )//&& luggega.thisbox == true) carryinformationの確定したmeireikakuteiの配列の0番目の要素と衝突したオブジェクトのtagが一致している状態thisboxはLugggageがタグそのままになるのでキャンセル
+        if (collision.gameObject.tag == Carryinformation.kakuteitag && SpringJoint == null && luggega.liveing== true) //carryinformationの確定したmeireikakuteiの配列の0番目の要素と衝突したオブジェクトのtagが一致している状態thisboxはLugggageがタグそのままになるのでキャンセル
         {
-            audioSource.PlayOneShot(goalon,0.5f);
+            print(collision.gameObject.tag);
+            //audioSource.PlayOneShot(goalon,0.5f);
             if (this.name == "Goal1")
             {
                 rb = collision.gameObject.GetComponent<Rigidbody>();
@@ -122,6 +123,7 @@ public class GoalConller : MonoBehaviour
             {
                 rb = collision.gameObject.GetComponent<Rigidbody>();
                 ++Luggages1;
+                
                 if(PlayerConllermix.timeattack == true)
                 {
                     score1 += 1000;
@@ -129,7 +131,7 @@ public class GoalConller : MonoBehaviour
                 }
                 else
                 {
-                    Nokori1.text = "残り" + (5 - Luggages1)  + "つ" ;
+                    Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1)  + "つ" ;
                     //audioSource.PlayOneShot(goalon,0);
                 }
                 if(PlayerConllermix.timeattack == true)
@@ -143,17 +145,22 @@ public class GoalConller : MonoBehaviour
                 }
                 rb.velocity = Vector3.zero;
                 Goalrandam.OKGoal = true;
-                this.gameObject.SetActive(false);
-                if(Luggages1 == 5 && PlayerConllermix.timeattack == false)//ゴールシーンへの遷移はしない、もう一度配達条件のリセットをする(12/2)
+                if(Luggages1 == Carryinformation.kakuteikosuu && PlayerConllermix.timeattack == false)//ゴールシーンへの遷移はしない、もう一度配達条件のリセットをする(12/2)
                 {
-                    StartOK = false;
-                    SceneManager.LoadScene("Goal");
+                    print(Luggages1 + "=="+ Carryinformation.kakuteikosuu);
+                    smartphone.SendMessage("shuffle");
+                    this.gameObject.SetActive(false);
+                    Luggages1 = 0;
+                    Carryinformation.Playing = false;
+                    Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1)  + "つ" ;
+                    print("達成");
                 }
                 ParticleSystem newParticle = Instantiate(goalpariticle);
                 newParticle.transform.position = this.transform.position;
                 newParticle.transform.localRotation = this.transform.rotation;
                 newParticle.Play();
                 Destroy(newParticle.gameObject, 3.0f);
+                luggega.liveing = false;
             }
             if(SceneManager.GetActiveScene().name == "tutorial")
             {
@@ -166,8 +173,10 @@ public class GoalConller : MonoBehaviour
             //audioSource.PlayOneShot(goalon,0.1f);
         }
     }
-    void mukouka()
+    public void Changetext()
     {
-        this.gameObject.SetActive(false);
+        Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1) + "つ";
+        print(Carryinformation.kakuteikosuu);
+        print(Carryinformation.kakuteitag);
     }
 }
