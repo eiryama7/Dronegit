@@ -18,13 +18,14 @@ public class Carryinformation : MonoBehaviour
     [SerializeField] public static int[] meireikakutei;
     [SerializeField] public static int kakuteikosuu;
     [SerializeField] public static string kakuteitag;
+    private Animator Animator;
 
     private string meiteitext;
 
     public static bool Playing;
-    //public TextMeshProUGUI meirei0;
-   // public TextMeshProUGUI meirei1;
-    //public TextMeshProUGUI meirei2;
+    public TextMeshProUGUI meirei0; 
+    public TextMeshProUGUI meirei1;
+    public TextMeshProUGUI meirei2;
     // Start is called before the first frame update
     void Start()
     {
@@ -34,14 +35,15 @@ public class Carryinformation : MonoBehaviour
         meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ";
         meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ";
         meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ";
-        //meirei0.text = meireis[0];
-        //meirei1.text = meireis[1];
-        //meirei2.text = meireis[2];
+        meirei0.text = meireis[0];
+        meirei1.text = meireis[1];
+        meirei2.text = meireis[2];
         print(ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ");
         print(ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ");
         print(ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ");
-
+        Animator = this.gameObject.GetComponent<Animator>();
         Playing = false;
+        Animator.SetBool("blUp",false);
 
     }
 
@@ -64,6 +66,7 @@ public class Carryinformation : MonoBehaviour
                 Goals[meirei0random[2]].SendMessage("Changetext");
                 print("select1" + meiteitext);
                 Playing = true;
+                Animator.SetBool("blUp",true);
             }
             Goals[meirei0random[2]].SendMessage("Changetext");
         }
@@ -78,6 +81,7 @@ public class Carryinformation : MonoBehaviour
                 Goals[meirei1random[2]].SendMessage("Changetext");
                 print("select2" + meiteitext);
                 Playing = true;
+                Animator.SetBool("blUp",true);
             }
             Goals[meirei1random[2]].SendMessage("Changetext");
         }
@@ -93,6 +97,7 @@ public class Carryinformation : MonoBehaviour
                 SendMessage("Changetext");
                 print("select3" + meiteitext);
                 Playing = true; 
+                Animator.SetBool("blUp",true);
             }
             Goals[meirei2random[2]].SendMessage("Changetext");
         }

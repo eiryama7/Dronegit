@@ -8,6 +8,10 @@ TagManager:
   - Luggage
   - Tama
   - Goal
+  - Car
+  - Tree
+  - Bigthings
+  - Smallthings
   layers:
   - Default
   - TransparentFX
