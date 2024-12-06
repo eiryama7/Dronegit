@@ -41,7 +41,7 @@ public class Goalrandam : MonoBehaviour
         {
             OKGoal = false;
             Goalintdex = Random.Range(0,126);
-            Goals[Goalintdex].SetActive(true);
+            //Goals[Goalintdex].SetActive(true);
         }
     }
 }

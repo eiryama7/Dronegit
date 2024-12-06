@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 public class Carryinformation : MonoBehaviour
@@ -15,26 +16,40 @@ public class Carryinformation : MonoBehaviour
     [SerializeField] int[] meirei0random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
     [SerializeField] int[] meirei1random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
     [SerializeField] int[] meirei2random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-    [SerializeField] public static int[] meireikakutei;
+    [SerializeField] public  int[] meireikakutei;
     [SerializeField] public static int kakuteikosuu;
     [SerializeField] public static string kakuteitag;
+    int kakuteitagindex;
     private Animator Animator;
 
     private string meiteitext;
 
     public static bool Playing;
+    [SerializeField]public int[] tokuten = new int[5]{1000,1500,700,500,300};
+    public static float totalYen;
     public TextMeshProUGUI meirei0; 
     public TextMeshProUGUI meirei1;
     public TextMeshProUGUI meirei2;
+
+    private int cycel;
+
+    public TextMeshProUGUI nokoricycel;
     // Start is called before the first frame update
     void Start()
     {
-        meirei0random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-        meirei1random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-        meirei2random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-        meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ";
-        meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ";
-        meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ";
+        cycel = 3;
+        kakuteitag = null;
+        tokuten = new int[5]{1000,1500,700,500,300};
+        meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
+        meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
+        meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
+        print(tokuten[meirei0random[0]] * meirei0random[1]);
+        meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ" + "\n報酬" +
+                     tokuten[meirei0random[0]] * meirei0random[1] + "円";
+        meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ"　+ "\n報酬" +
+                     tokuten[meirei1random[0]] * meirei1random[1] + "円";
+        meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ" + "\n報酬" +
+                     tokuten[meirei2random[0]] * meirei2random[1] + "円";
         meirei0.text = meireis[0];
         meirei1.text = meireis[1];
         meirei2.text = meireis[2];
@@ -43,6 +58,7 @@ public class Carryinformation : MonoBehaviour
         print(ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ");
         Animator = this.gameObject.GetComponent<Animator>();
         Playing = false;
+        nokoricycel.text = "残り" + cycel + "回";
         Animator.SetBool("blUp",false);
 
     }
@@ -50,6 +66,7 @@ public class Carryinformation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        nokoricycel.text = "残り" + cycel + "回";
         if (Input.GetKeyDown(KeyCode.I))
         {
             
@@ -62,6 +79,7 @@ public class Carryinformation : MonoBehaviour
             {
                 kakuteikosuu = meirei0random[1];
                 kakuteitag = ThingsTag[meirei0random[0]];
+                kakuteitagindex = meirei0random[0];
                 Goals[meirei0random[2]].SetActive(true);
                 Goals[meirei0random[2]].SendMessage("Changetext");
                 print("select1" + meiteitext);
@@ -77,6 +95,7 @@ public class Carryinformation : MonoBehaviour
                 meiteitext = meireis[1];
                 kakuteikosuu = meirei1random[1];
                 kakuteitag = ThingsTag[meirei1random[0]];
+                kakuteitagindex = meirei1random[0];
                 Goals[meirei1random[2]].SetActive(true);
                 Goals[meirei1random[2]].SendMessage("Changetext");
                 print("select2" + meiteitext);
@@ -92,6 +111,7 @@ public class Carryinformation : MonoBehaviour
                 meiteitext = meireis[2];
                 kakuteikosuu = meirei2random[1];
                 kakuteitag = ThingsTag[meirei2random[0]];
+                kakuteitagindex = meirei2random[0];
                 Goals[meirei2random[2]].SetActive(true);
                 Goals[meirei2random[2]].SendMessage("Changetext");
                 SendMessage("Changetext");
@@ -101,15 +121,39 @@ public class Carryinformation : MonoBehaviour
             }
             Goals[meirei2random[2]].SendMessage("Changetext");
         }
+
+        if (cycel == 0)
+        {
+            SceneManager.LoadScene("Goal");
+        }
+        
     }
 
     public void shuffle()
     {
-        meirei0random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-        meirei1random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-        meirei2random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-        meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ";
-        meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ";
-        meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ";
+        meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
+        meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
+        meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
+        meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ" + "\n報酬" +
+                     tokuten[meirei0random[0]] * meirei0random[1] + "円";
+        meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ"　+ "\n報酬" +
+                     tokuten[meirei1random[0]] * meirei1random[1] + "円";
+        meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ" + "\n報酬" +
+                     tokuten[meirei2random[0]] * meirei2random[1] + "円";
+        meirei0.text = meireis[0];
+        meirei1.text = meireis[1];
+        meirei2.text = meireis[2];
+        kakuteikosuu = 0;
+        kakuteitag = null;
+        Animator.SetBool("blUp",false);
+        cycel--;
+        nokoricycel.text = "残り" + cycel + "回";
+    }
+
+    public void Addtokuten(float luHPpercent)
+    {
+        totalYen += tokuten[kakuteitagindex] * luHPpercent;
+        //print(luHPpercent);
+        print(totalYen);
     }
 }

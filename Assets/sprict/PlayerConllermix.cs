@@ -400,7 +400,7 @@ public class PlayerConllermix : MonoBehaviour
             newParticle.Play();
             Destroy(newParticle.gameObject, 3.0f);
         }
-        if(collision.gameObject.tag == "Luggage" && collision.transform.parent == null)
+        if((collision.gameObject.tag == "Luggage" || collision.gameObject.tag == "Car" || collision.gameObject.tag == "Bigthings" || collision.gameObject.tag == "Tree" || collision.gameObject.tag == "Smallthings") && collision.transform.parent == null)
         {
             audioSource.PlayOneShot(chatchon);
         }

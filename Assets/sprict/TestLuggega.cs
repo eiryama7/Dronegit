@@ -16,22 +16,23 @@ public class TestLuggega : MonoBehaviour
     public  bool thisbox = false;
     public bool Dodaithimg = false;
     AudioSource audioSource;
-    [SerializeField]float volume;
-    [SerializeField] private float HP;
+    [SerializeField]public float volume;
+    [SerializeField]public float HP;
+    public float HPMax;
     float velocity;
     float _prevelcity;
     public ParticleSystem Boom;
 
     private int particlecount;
     public bool liveing = true;
-    //AudioClip chachon;
+    AudioClip chachon;
     // Start is called before the first frame update
     void Start()
     {
         thisbox = false;
         Dodaithimg = false;
         liveing = true;
-        //audioSource = this.gameObject.AddComponent<AudioSource>().GetComponent<AudioSource>();
+        audioSource = this.gameObject.AddComponent<AudioSource>().GetComponent<AudioSource>();
         if(this.gameObject.name == "Luggage(Clone)")
         {
             maxDistancethings = 1.5f;
@@ -69,7 +70,8 @@ public class TestLuggega : MonoBehaviour
         rb.SetDensity(1f);
         volume = rb.mass;
         //print(rb.mass);
-        HP = rb.mass * 10; 
+        HP = rb.mass * 10;
+        HPMax = rb.mass * 10;
         //Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/BigExplosion.prefabをBoomに代入
         //Boom = Resources.Load<ParticleSystem>("BigExplosion");
     }
@@ -148,19 +150,13 @@ public class TestLuggega : MonoBehaviour
             line.SetPosition(1, Player.transform.position);
             rb.mass = 0.05f;
             rb.drag = 2;
-            //audioSource.PlayOneShot(chachon);
-            if(thisbox == true)
-            {
-                GoalYazirusi.Goalsarch = true;
-                Player.SendMessage("Goaldecide");
-                SpringJoint.connectedAnchor = new Vector3(-2.095476e-09f,5.99026677e-08f,-2.38418551e-07f);  
-                SpringJoint.anchor = new Vector3(0, 0.5f, 0); 
-            }
-            else
-            {
-                SpringJoint.connectedAnchor = new Vector3(0,0,0);
-                SpringJoint.anchor = new Vector3(0, 0, 0);
-            }
+            audioSource.PlayOneShot(chachon);
+
+            GoalYazirusi.Goalsarch = true;
+            Player.SendMessage("Goaldecide");
+            SpringJoint.connectedAnchor = new Vector3(-2.095476e-09f,5.99026677e-08f,-2.38418551e-07f);  
+            SpringJoint.anchor = new Vector3(0, 0.5f, 0); 
+
         }
         if(Dodaithimg == true && this.gameObject.GetComponent<SpringJoint>() == null)
         {

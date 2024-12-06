@@ -17,9 +17,9 @@ public class GoalYazirusi : MonoBehaviour
         Renderer1 = transform.GetChild(0).gameObject.GetComponent<Renderer>();
         Renderer2 = transform.GetChild(1).gameObject.GetComponent<Renderer>();
         Renderer3 = transform.GetChild(2).gameObject.GetComponent<Renderer>();
-                    Renderer1.enabled = false;
-            Renderer2.enabled = false;
-            Renderer3.enabled = false;
+        Renderer1.enabled = false; 
+        Renderer2.enabled = false; 
+        Renderer3.enabled = false;
     }
 
     // Update is called once per frame

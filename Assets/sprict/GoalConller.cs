@@ -25,6 +25,7 @@ public class GoalConller : MonoBehaviour
     public GameObject goalring;
     public GameObject smartphone;
     Carryinformation carryinformation;
+    private float tokutenkari;
 
     private void Awake()
     {
@@ -78,7 +79,7 @@ public class GoalConller : MonoBehaviour
         {
             Nokori1.text =  score1 + "P";
         }
-        print(Luggages1);
+        //print(Luggages1);
         if(this.tag == "Goal" || this.tag == "safe" && SceneManager.GetActiveScene().name == "1-1")
         {
             if(PlayerConllermix.timeattack == false)
@@ -99,7 +100,7 @@ public class GoalConller : MonoBehaviour
         TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
         if (collision.gameObject.tag == Carryinformation.kakuteitag && SpringJoint == null && luggega.liveing== true) //carryinformationの確定したmeireikakuteiの配列の0番目の要素と衝突したオブジェクトのtagが一致している状態thisboxはLugggageがタグそのままになるのでキャンセル
         {
-            print(collision.gameObject.tag);
+            //print(collision.gameObject.tag);
             //audioSource.PlayOneShot(goalon,0.5f);
             if (this.name == "Goal1")
             {
@@ -131,8 +132,10 @@ public class GoalConller : MonoBehaviour
                 }
                 else
                 {
-                    Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1)  + "つ" ;
-                    //audioSource.PlayOneShot(goalon,0);
+                    Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1) + "つ";
+                    //print(luggega.HP / luggega.HPMax);
+                    smartphone.SendMessage("Addtokuten", luggega.HP/luggega.HPMax);
+
                 }
                 if(PlayerConllermix.timeattack == true)
                 {
@@ -153,7 +156,6 @@ public class GoalConller : MonoBehaviour
                     Luggages1 = 0;
                     Carryinformation.Playing = false;
                     Nokori1.text = "残り" + (Carryinformation.kakuteikosuu - Luggages1)  + "つ" ;
-                    print("達成");
                 }
                 ParticleSystem newParticle = Instantiate(goalpariticle);
                 newParticle.transform.position = this.transform.position;
