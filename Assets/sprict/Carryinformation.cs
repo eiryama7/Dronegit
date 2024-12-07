@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 using Random = UnityEngine.Random;
 
 public class Carryinformation : MonoBehaviour
@@ -36,9 +37,22 @@ public class Carryinformation : MonoBehaviour
     private int cycel;
 
     public TextMeshProUGUI nokoricycel;
+
+    [SerializeField] private GameObject Image1;
+    [SerializeField] private GameObject Image2;
+    [SerializeField] private GameObject Image3;
+
+    private VideoPlayer VPImage1;
+    private VideoPlayer VPImage2;
+    private VideoPlayer VPImage3;
+
+    [SerializeField] private List<VideoClip> Movese = new List<VideoClip>();
     // Start is called before the first frame update
     void Start()
     {
+        VPImage1 = Image1.GetComponent<VideoPlayer>();
+        VPImage2 = Image2.GetComponent<VideoPlayer>();
+        VPImage3 = Image3.GetComponent<VideoPlayer>();
         cycel = 3;
         kakuteitag = null;
         tokuten = new int[5]{1000,1500,700,500,300};
@@ -48,9 +62,9 @@ public class Carryinformation : MonoBehaviour
         print(tokuten[meirei0random[0]] * meirei0random[1]);
         meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei0random[0]] * meirei0random[1] + "円";
-        meireis[1] = JPnimotu[meirei1random[0]] +"を" + meirei1random[1] + "個\n" + Goalnames[meirei1random[2]] + "さんに運べ"　+ "\n最大報酬" +
+        meireis[1] = "2." + Goalnames[meirei1random[2]] + "さん\n" + JPnimotu[meirei1random[0]] + "<space=30>" + meirei1random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei1random[0]] * meirei1random[1] + "円";
-        meireis[2] = JPnimotu[meirei2random[0]] +"を" + meirei2random[1] + "個\n" + Goalnames[meirei2random[2]] + "さんに運べ" + "\n最大報酬" +
+        meireis[2] = "3." + Goalnames[meirei2random[2]] + "さん\n" + JPnimotu[meirei2random[0]] + "<space=30>" + meirei2random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei2random[0]] * meirei2random[1] + "円";
         meirei0.text = meireis[0];
         meirei1.text = meireis[1];
@@ -62,7 +76,9 @@ public class Carryinformation : MonoBehaviour
         Playing = false;
         nokoricycel.text = "残り" + cycel + "回";
         Animator.SetBool("blUp",false);
-
+        VPImage1.clip = Movese[meirei0random[0]];
+        VPImage2.clip = Movese[meirei1random[0]];
+        VPImage3.clip = Movese[meirei2random[0]];
     }
 
     // Update is called once per frame
@@ -136,13 +152,11 @@ public class Carryinformation : MonoBehaviour
         meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
-        meireis[0] = JPnimotu[meirei0random[0]] +"を" + meirei0random[1] + "個\n" + Goalnames[meirei0random[2]] + "さんに運べ" + "\n最大報酬" +
+        meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei0random[0]] * meirei0random[1] + "円";
-        meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=65>" + meirei0random[1] + "個" + "\n最大報酬" +
-                     tokuten[meirei0random[0]] * meirei0random[1] + "円";
-        meireis[1] = JPnimotu[meirei1random[0]] +"を" + meirei1random[1] + "個\n" + Goalnames[meirei1random[2]] + "さんに運べ"　+ "\n最大報酬" +
+        meireis[1] = "2." + Goalnames[meirei1random[2]] + "さん\n" + JPnimotu[meirei1random[0]] + "<space=30>" + meirei1random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei1random[0]] * meirei1random[1] + "円";
-        meireis[2] = JPnimotu[meirei2random[0]] +"を" + meirei2random[1] + "個\n" + Goalnames[meirei2random[2]] + "さんに運べ" + "\n最大報酬" +
+        meireis[2] = "3." + Goalnames[meirei2random[2]] + "さん\n" + JPnimotu[meirei2random[0]] + "<space=30>" + meirei2random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei2random[0]] * meirei2random[1] + "円";
         meirei0.text = meireis[0];
         meirei1.text = meireis[1];
@@ -152,6 +166,9 @@ public class Carryinformation : MonoBehaviour
         Animator.SetBool("blUp",false);
         cycel--;
         nokoricycel.text = "残り" + cycel + "回";
+        VPImage1.clip = Movese[meirei0random[0]];
+        VPImage2.clip = Movese[meirei1random[0]];
+        VPImage3.clip = Movese[meirei2random[0]];
     }
 
     public void Addtokuten(float luHPpercent)
