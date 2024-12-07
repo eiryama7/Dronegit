@@ -26,6 +26,8 @@ public class Carryinformation : MonoBehaviour
 
     public static bool Playing;
     [SerializeField]public int[] tokuten = new int[5]{1000,1500,700,500,300};
+    [SerializeField] private string[] JPnimotu;
+    [SerializeField] private string[] Goalnames;
     public static float totalYen;
     public TextMeshProUGUI meirei0; 
     public TextMeshProUGUI meirei1;
@@ -44,11 +46,11 @@ public class Carryinformation : MonoBehaviour
         meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         print(tokuten[meirei0random[0]] * meirei0random[1]);
-        meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ" + "\n報酬" +
+        meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
                      tokuten[meirei0random[0]] * meirei0random[1] + "円";
-        meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ"　+ "\n報酬" +
+        meireis[1] = JPnimotu[meirei1random[0]] +"を" + meirei1random[1] + "個\n" + Goalnames[meirei1random[2]] + "さんに運べ"　+ "\n最大報酬" +
                      tokuten[meirei1random[0]] * meirei1random[1] + "円";
-        meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ" + "\n報酬" +
+        meireis[2] = JPnimotu[meirei2random[0]] +"を" + meirei2random[1] + "個\n" + Goalnames[meirei2random[2]] + "さんに運べ" + "\n最大報酬" +
                      tokuten[meirei2random[0]] * meirei2random[1] + "円";
         meirei0.text = meireis[0];
         meirei1.text = meireis[1];
@@ -134,11 +136,13 @@ public class Carryinformation : MonoBehaviour
         meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
-        meireis[0] = ThingsTag[meirei0random[0]] +"を" + meirei0random[1] + "個" + Goals[meirei0random[2]].name + "さんに運べ" + "\n報酬" +
+        meireis[0] = JPnimotu[meirei0random[0]] +"を" + meirei0random[1] + "個\n" + Goalnames[meirei0random[2]] + "さんに運べ" + "\n最大報酬" +
                      tokuten[meirei0random[0]] * meirei0random[1] + "円";
-        meireis[1] = ThingsTag[meirei1random[0]] +"を" + meirei1random[1] + "個" + Goals[meirei1random[2]].name + "さんに運べ"　+ "\n報酬" +
+        meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=65>" + meirei0random[1] + "個" + "\n最大報酬" +
+                     tokuten[meirei0random[0]] * meirei0random[1] + "円";
+        meireis[1] = JPnimotu[meirei1random[0]] +"を" + meirei1random[1] + "個\n" + Goalnames[meirei1random[2]] + "さんに運べ"　+ "\n最大報酬" +
                      tokuten[meirei1random[0]] * meirei1random[1] + "円";
-        meireis[2] = ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ" + "\n報酬" +
+        meireis[2] = JPnimotu[meirei2random[0]] +"を" + meirei2random[1] + "個\n" + Goalnames[meirei2random[2]] + "さんに運べ" + "\n最大報酬" +
                      tokuten[meirei2random[0]] * meirei2random[1] + "円";
         meirei0.text = meireis[0];
         meirei1.text = meireis[1];
@@ -152,7 +156,8 @@ public class Carryinformation : MonoBehaviour
 
     public void Addtokuten(float luHPpercent)
     {
-        totalYen += tokuten[kakuteitagindex] * luHPpercent;
+        float karitokuten = tokuten[kakuteitagindex] * luHPpercent;
+        totalYen += (float)Math.Round(karitokuten,0,MidpointRounding.AwayFromZero);
         //print(luHPpercent);
         print(totalYen);
     }

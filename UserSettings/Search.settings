@@ -14,7 +14,7 @@ scopes = {
 	"last_search.310DEAF3" = "h:t:RectTransform #m_AnchorMax=(0.5,0.5)"
 	"OpenInspectorPreview.310DEAF3" = "0"
 	"currentGroup.310DEAF3" = "all"
-	"last_search.3BE40471" = "tag=<$list:Smallthings, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$> Phone"
+	"last_search.3BE40471" = "tag=<$list:Goal, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
 	"OpenInspectorPreview.3BE40471" = "0"
 	"currentGroup.3BE40471" = "scene"
 	"last_search.110DEAF1" = "tag=<$list:Smallthings, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
@@ -74,8 +74,9 @@ providers = {
 objectSelectors = {
 }
 recentSearches = [
-	"tag=<$list:Smallthings, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
+	"tag=<$list:Goal, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
 	""
+	"tag=<$list:Smallthings, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
 	"tag=<$list:Bigthings, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
 	"tag=<$list:Car, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
 	"tag=<$list:Car, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$> Car"
