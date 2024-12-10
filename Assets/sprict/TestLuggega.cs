@@ -72,6 +72,11 @@ public class TestLuggega : MonoBehaviour
         //print(rb.mass);
         HP = rb.mass * 10;
         HPMax = rb.mass * 10;
+        if(thisbox == true)
+        {
+            HP = 1000;
+            HPMax = 1000;
+        }
         //Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/BigExplosion.prefabをBoomに代入
         //Boom = Resources.Load<ParticleSystem>("BigExplosion");
     }

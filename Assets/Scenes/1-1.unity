@@ -11128,7 +11128,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50.3
+  m_fontSize: 50.25
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -11866,15 +11866,15 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1828541204}
-  - {fileID: 224889820}
   - {fileID: 1623848158}
   - {fileID: 928970255}
+  - {fileID: 1313935559}
+  - {fileID: 224889820}
   - {fileID: 105897669}
   - {fileID: 432984399}
   - {fileID: 2130012418}
   - {fileID: 961609583}
   - {fileID: 1247293180}
-  - {fileID: 1313935559}
   - {fileID: 1339504167}
   - {fileID: 233362078}
   - {fileID: 897123746}
@@ -245174,7 +245174,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1922260596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.67, y: 0.35}
+  m_AnchorMin: {x: 0.67, y: 0.375}
   m_AnchorMax: {x: 0.99, y: 0.95}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
@@ -289498,7 +289498,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46.95
+  m_fontSize: 46.9
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

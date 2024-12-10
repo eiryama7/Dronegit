@@ -26,7 +26,7 @@ public class Carryinformation : MonoBehaviour
     private string meiteitext;
 
     public static bool Playing;
-    [SerializeField]public int[] tokuten = new int[5]{1000,1500,700,500,300};
+    [SerializeField]public int[] tokuten = new int[5]{750,1500,700,800,300};
     [SerializeField] private string[] JPnimotu;
     [SerializeField] private string[] Goalnames;
     public static float totalYen;
@@ -45,17 +45,19 @@ public class Carryinformation : MonoBehaviour
     private VideoPlayer VPImage1;
     private VideoPlayer VPImage2;
     private VideoPlayer VPImage3;
+    [SerializeField] private int GoalYen = 5000;
 
     [SerializeField] private List<VideoClip> Movese = new List<VideoClip>();
     // Start is called before the first frame update
     void Start()
     {
+        totalYen = 0;
         VPImage1 = Image1.GetComponent<VideoPlayer>();
         VPImage2 = Image2.GetComponent<VideoPlayer>();
         VPImage3 = Image3.GetComponent<VideoPlayer>();
         cycel = 3;
         kakuteitag = null;
-        tokuten = new int[5]{1000,1500,700,500,300};
+        tokuten = new int[5]{750,1500,700,800,300};
         meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
@@ -74,7 +76,7 @@ public class Carryinformation : MonoBehaviour
         print(ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ");
         Animator = this.gameObject.GetComponent<Animator>();
         Playing = false;
-        nokoricycel.text = "残り" + cycel + "回";
+        nokoricycel.text = "残り" + (GoalYen - totalYen) + "円";
         Animator.SetBool("blUp",false);
         VPImage1.clip = Movese[meirei0random[0]];
         VPImage2.clip = Movese[meirei1random[0]];
@@ -84,7 +86,7 @@ public class Carryinformation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        nokoricycel.text = "残り" + cycel + "回";
+        nokoricycel.text = "残り" + (GoalYen-totalYen) + "円";
         if (Input.GetKeyDown(KeyCode.I))
         {
             
@@ -102,7 +104,8 @@ public class Carryinformation : MonoBehaviour
                 Goals[meirei0random[2]].SendMessage("Changetext");
                 print("select1" + meiteitext);
                 Playing = true;
-                Animator.SetBool("blUp",true);
+                Animator.SetBool("blUp", true);
+                VPImage1.clip = Movese[meirei0random[0]];
             }
             Goals[meirei0random[2]].SendMessage("Changetext");
         }
@@ -119,6 +122,8 @@ public class Carryinformation : MonoBehaviour
                 print("select2" + meiteitext);
                 Playing = true;
                 Animator.SetBool("blUp",true);
+                meirei0.text = meiteitext;
+                VPImage1.clip = Movese[meirei1random[0]];
             }
             Goals[meirei1random[2]].SendMessage("Changetext");
         }
@@ -136,15 +141,15 @@ public class Carryinformation : MonoBehaviour
                 print("select3" + meiteitext);
                 Playing = true; 
                 Animator.SetBool("blUp",true);
+                meirei0.text = meiteitext;
+                VPImage1.clip = Movese[meirei2random[0]];
             }
             Goals[meirei2random[2]].SendMessage("Changetext");
         }
-
-        if (cycel == 0)
+        if(GoalYen - totalYen <= 0)
         {
-            SceneManager.LoadScene("Goal");
+            nokoricycel.text = "最後まで終わらそう！";
         }
-        
     }
 
     public void shuffle()
@@ -164,11 +169,14 @@ public class Carryinformation : MonoBehaviour
         kakuteikosuu = 0;
         kakuteitag = null;
         Animator.SetBool("blUp",false);
-        cycel--;
-        nokoricycel.text = "残り" + cycel + "回";
+        nokoricycel.text = "残り" + (GoalYen - totalYen) + "円";
         VPImage1.clip = Movese[meirei0random[0]];
         VPImage2.clip = Movese[meirei1random[0]];
         VPImage3.clip = Movese[meirei2random[0]];
+        if (GoalYen - totalYen <= 0)
+        {
+            SceneManager.LoadScene("Goal");
+        }
     }
 
     public void Addtokuten(float luHPpercent)
@@ -176,6 +184,60 @@ public class Carryinformation : MonoBehaviour
         float karitokuten = tokuten[kakuteitagindex] * luHPpercent;
         totalYen += (float)Math.Round(karitokuten,0,MidpointRounding.AwayFromZero);
         //print(luHPpercent);
-        print(totalYen);
+        print(luHPpercent);
+    }
+
+    public void Decide1()
+    {
+        if (Playing == false)
+        {
+            kakuteikosuu = meirei0random[1];
+            kakuteitag = ThingsTag[meirei0random[0]];
+            kakuteitagindex = meirei0random[0];
+            Goals[meirei0random[2]].SetActive(true);
+            Goals[meirei0random[2]].SendMessage("Changetext");
+            print("select1" + meiteitext);
+            Playing = true;
+            Animator.SetBool("blUp", true);
+            VPImage1.clip = Movese[meirei0random[0]];
+        }
+        Goals[meirei0random[2]].SendMessage("Changetext");
+    }
+    public void Decide2()
+    {
+        if (Playing == false)
+        {
+            meiteitext = meireis[1];
+            kakuteikosuu = meirei1random[1];
+            kakuteitag = ThingsTag[meirei1random[0]];
+            kakuteitagindex = meirei1random[0];
+            Goals[meirei1random[2]].SetActive(true);
+            Goals[meirei1random[2]].SendMessage("Changetext");
+            print("select2" + meiteitext);
+            Playing = true;
+            Animator.SetBool("blUp",true);
+            meirei0.text = meiteitext;
+            VPImage1.clip = Movese[meirei1random[0]];
+        }
+        Goals[meirei1random[2]].SendMessage("Changetext");
+    }
+    public void Decide3()
+    {
+        if (Playing == false)
+        {
+            meiteitext = meireis[2];
+            kakuteikosuu = meirei2random[1];
+            kakuteitag = ThingsTag[meirei2random[0]];
+            kakuteitagindex = meirei2random[0];
+            Goals[meirei2random[2]].SetActive(true);
+            Goals[meirei2random[2]].SendMessage("Changetext");
+            SendMessage("Changetext");
+            print("select3" + meiteitext);
+            Playing = true; 
+            Animator.SetBool("blUp",true);
+            meirei0.text = meiteitext;
+            VPImage1.clip = Movese[meirei2random[0]];
+        }
+        Goals[meirei2random[2]].SendMessage("Changetext");
     }
 }
