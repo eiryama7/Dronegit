@@ -23,6 +23,9 @@ scopes = {
 	"last_search.E8DA15E5" = "t:GameObject road"
 	"OpenInspectorPreview.E8DA15E5" = "0"
 	"currentGroup.E8DA15E5" = "asset"
+	"last_search.310DEAF1" = "tag=<$list:Smallthings, [Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, safe, Luggage, Tama, Goal, Car, Tree, Bigthings, Smallthings], AssetLabelIcon, #EBD05FFF$>"
+	"OpenInspectorPreview.310DEAF1" = "0"
+	"currentGroup.310DEAF1" = "scene"
 }
 providers = {
 	adb = {

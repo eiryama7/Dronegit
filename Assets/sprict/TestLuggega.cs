@@ -120,8 +120,9 @@ public class TestLuggega : MonoBehaviour
             {
                 ParticleSystem newParticle = Instantiate(Boom);
                 newParticle.transform.position = this.transform.position;
+                newParticle.transform.localScale = new Vector3(2, 2, 2);
                 newParticle.Play();
-                Destroy(newParticle.gameObject, 3.0f);
+                Destroy(newParticle.gameObject, 1.5f);
             }
             Destroy(this.gameObject, 3.0f);
             particlecount++;
@@ -196,5 +197,10 @@ public class TestLuggega : MonoBehaviour
                 HP -= _prevelcity;
             }
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        
     }
 }
