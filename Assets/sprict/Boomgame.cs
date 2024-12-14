@@ -9,8 +9,10 @@ public class Boomgame : MonoBehaviour
     MeshCollider col;
     float volume;
 
-    private int HP;
+    public int HP;
     private int HPMax;
+
+    private int kakaku;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,8 +21,9 @@ public class Boomgame : MonoBehaviour
         col.convex = true;
         rb.SetDensity(1f);
         volume = rb.mass;
-        HP = (int)volume;
-        HPMax = (int)volume;
+        HP = (int)(volume * 0.5f);
+        HPMax = (int)(volume * 0.5f);
+        kakaku = (int)volume * 10000;
         rb.useGravity = false;
         print(volume);
         col.convex = false;
@@ -34,14 +37,16 @@ public class Boomgame : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision)
     {
-        if (PlayerConllermix.timeattack == true)
+       if (PlayerConllermix.timeattack == true)
         {
             print(collision.relativeVelocity.magnitude);
-            HP -= (int)collision.relativeVelocity.magnitude;
+            HP -= (int)collision.relativeVelocity.magnitude * 10;
             if(HP <= 0)
             {
-                gameObject.AddComponent<Rigidbody>();
+                rb = gameObject.AddComponent<Rigidbody>();
+                rb.useGravity = true;
                 Destroy(gameObject,5f);
+                TestLuggega.higaigakuint += kakaku;
             }
         }
     }

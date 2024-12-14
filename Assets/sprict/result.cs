@@ -92,31 +92,31 @@ public class result : MonoBehaviour
             
             if(PlayerConllermix.timeattack == true)
             {
-                if(score>=10000)
+                if(TestLuggega.higaigakuint>=500000000)
                 {
                     rank = "ランクSS";
                 }
-                else if(score >= 8000)
+                else if(TestLuggega.higaigakuint >= 250000000)
                 {
                     rank = "ランクS";
                 }
-                else if(score >= 6500)
+                else if(TestLuggega.higaigakuint >= 100000000)
                 {
                     rank = "ランクA";
                 }
-                else if(score >= 5000)
+                else if(TestLuggega.higaigakuint >= 50000000)
                 {
                     rank = "ランクB";
                 }
-                else if(score >= 4000)
+                else if(TestLuggega.higaigakuint >= 25000000)
                 {
                     rank = "ランクC";
                 }
-                else if(score >= 3000)
+                else if(TestLuggega.higaigakuint >= 10000000)
                 {
                     rank = "ランクD";
                 }
-                else if(score >= 2000)
+                else if(TestLuggega.higaigakuint>= 5000000)
                 {
                     rank ="ランクE";
                 }
@@ -124,7 +124,7 @@ public class result : MonoBehaviour
                 {
                     rank = "ランクF";
                 }
-                timetext.text = "スコア:" + score + "P" +"\n評価:" + rank;
+                timetext.text = "被害総額:" + TestLuggega.higaigakuint /10000 + "万円" +"\n評価:" + rank;
             }
             else
             {

@@ -26,12 +26,22 @@ public class TestLuggega : MonoBehaviour
     private int particlecount;
     public bool liveing = true;
     AudioClip chachon;
+    [SerializeField]bool death = false;
+
+    private GameObject thisboomhani;
+
+    public GameObject honboomhani;
+
+    [SerializeField] private int thiskakau;
+
+    [SerializeField] public static int higaigakuint;
     // Start is called before the first frame update
     void Start()
     {
         thisbox = false;
         Dodaithimg = false;
         liveing = true;
+        death = false;
         audioSource = this.gameObject.AddComponent<AudioSource>().GetComponent<AudioSource>();
         if(this.gameObject.name == "Luggage(Clone)")
         {
@@ -72,11 +82,15 @@ public class TestLuggega : MonoBehaviour
         //print(rb.mass);
         HP = rb.mass * 10;
         HPMax = rb.mass * 10;
+        thiskakau = (int)HPMax * 10000;
         if(thisbox == true)
         {
             HP = 1000;
             HPMax = 1000;
         }
+
+        SpringJoint = this.gameObject.AddComponent<SpringJoint>();
+        Destroy(SpringJoint);
         //Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/BigExplosion.prefabをBoomに代入
         //Boom = Resources.Load<ParticleSystem>("BigExplosion");
     }
@@ -84,6 +98,7 @@ public class TestLuggega : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        death = false;
         velocity = rb.velocity.magnitude;
         if (line.positionCount == 2)
         {
@@ -98,10 +113,6 @@ public class TestLuggega : MonoBehaviour
             // rb.mass = 1;
             // rb.drag = 0;
         }
-        if(Dodaithimg ==true && JointOK == true)
-        {
-            this.gameObject.transform.parent = GameObject.Find("Dodai").transform;
-        }
         _prevelcity = velocity;
         if (HP <= 0)
         {
@@ -111,10 +122,17 @@ public class TestLuggega : MonoBehaviour
             JointOK = true;
             transform.parent = null;
             Destroy(SpringJoint);
+            print("death");
             //PlayerのGoalyazirusiのGoalsarchをfalseにする
             if(thisbox == false)
             {
                 Player.SendMessage("Goaldecide");
+            }
+            
+            if(particlecount == 1)
+            {
+                thisboomhani = Instantiate(honboomhani, this.transform.position, this.transform.rotation, this.transform);
+                higaigakuint += thiskakau;
             }
             if(particlecount >= 0 && particlecount <= 5)
             {
@@ -125,6 +143,7 @@ public class TestLuggega : MonoBehaviour
                 Destroy(newParticle.gameObject, 1.5f);
             }
             Destroy(this.gameObject, 3.0f);
+            HP = 0;
             particlecount++;
         }
 
@@ -139,7 +158,7 @@ public class TestLuggega : MonoBehaviour
         {
             if(this.gameObject.GetComponent<SpringJoint>() == null)
             {
-                     SpringJoint = this.gameObject.AddComponent<SpringJoint>();
+                SpringJoint = this.gameObject.AddComponent<SpringJoint>();
             }
             //SpringJoint = this.gameObject.AddComponent<SpringJoint>();
             rbPlayer = collision.gameObject.GetComponent<Rigidbody>();
@@ -198,9 +217,5 @@ public class TestLuggega : MonoBehaviour
             }
         }
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        
-    }
+    
 }

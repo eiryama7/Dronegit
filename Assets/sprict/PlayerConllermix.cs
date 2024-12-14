@@ -92,6 +92,7 @@ public class PlayerConllermix : MonoBehaviour
     GoalYazirusi goalYazirusi;
     float velocity;
     float _prevelcity;
+    [SerializeField] private TextMeshProUGUI Higaigakutext;
 
     // Start is called before the first frame update
     void Start()
@@ -145,6 +146,7 @@ public class PlayerConllermix : MonoBehaviour
         {
             time = Maxtime;
             deathtime = deathtimeMax;
+            Yazirusi.SetActive(false);
         }
     }
 
@@ -382,6 +384,11 @@ public class PlayerConllermix : MonoBehaviour
         {
             SceneManager.LoadScene("Goal");
             GoalConller.StartOK = false; 
+        }
+
+        if (timeattack == true)
+        {
+            Higaigakutext.text = "被害額" + TestLuggega.higaigakuint / 10000 + "万円";
         }
         _prevelcity = velocity;
     }

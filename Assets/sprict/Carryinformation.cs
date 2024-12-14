@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 using UnityEngine.Video;
 using Random = UnityEngine.Random;
 
@@ -48,9 +49,16 @@ public class Carryinformation : MonoBehaviour
     [SerializeField] private int GoalYen = 5000;
 
     [SerializeField] private List<VideoClip> Movese = new List<VideoClip>();
+
+    private bool doingcontroller;
     // Start is called before the first frame update
     void Start()
     {
+        if (PlayerConllermix.timeattack == true)
+        {
+            this.gameObject.SetActive(false);
+        }
+        doingcontroller = false;
         totalYen = 0;
         VPImage1 = Image1.GetComponent<VideoPlayer>();
         VPImage2 = Image2.GetComponent<VideoPlayer>();
@@ -76,7 +84,14 @@ public class Carryinformation : MonoBehaviour
         print(ThingsTag[meirei2random[0]] +"を" + meirei2random[1] + "個" + Goals[meirei2random[2]].name + "さんに運べ");
         Animator = this.gameObject.GetComponent<Animator>();
         Playing = false;
-        nokoricycel.text = "残り" + (GoalYen - totalYen) + "円";
+        if(PlayerConllermix.timeattack == false)
+        {
+            nokoricycel.text = "残り" + (GoalYen - totalYen) + "円";
+        }
+        else
+        {
+            nokoricycel.text = null;
+        }
         Animator.SetBool("blUp",false);
         VPImage1.clip = Movese[meirei0random[0]];
         VPImage2.clip = Movese[meirei1random[0]];
@@ -86,6 +101,10 @@ public class Carryinformation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+        float vertical2 = Input.GetAxis("Vertical2");
+        float horizontal2 = Input.GetAxis("Horizontal2");
         nokoricycel.text = "残り" + (GoalYen-totalYen) + "円";
         if (Input.GetKeyDown(KeyCode.I))
         {
@@ -93,7 +112,44 @@ public class Carryinformation : MonoBehaviour
             Debug.Log(meireis[0]);
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (horizontal != 0 || vertical != 0 || horizontal2 != 0 || vertical != 0)
+        {
+            doingcontroller = true;
+        }
+
+        if (Input.GetKey((KeyCode.A)) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.W))
+        {
+            doingcontroller = false;
+        }
+
+        if (doingcontroller == true)
+        {
+
+            meireis[0] = "B." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
+                         tokuten[meirei0random[0]] * meirei0random[1] + "円";
+            meireis[1] = "Y." + Goalnames[meirei1random[2]] + "さん\n" + JPnimotu[meirei1random[0]] + "<space=30>" + meirei1random[1] + "個" + "\n最大報酬" +
+                         tokuten[meirei1random[0]] * meirei1random[1] + "円";
+            meireis[2] = "X." + Goalnames[meirei2random[2]] + "さん\n" + JPnimotu[meirei2random[0]] + "<space=30>" + meirei2random[1] + "個" + "\n最大報酬" +
+                         tokuten[meirei2random[0]] * meirei2random[1] + "円";
+            meirei0.text = meireis[0];
+            meirei1.text = meireis[1];
+            meirei2.text = meireis[2];
+        }
+
+        if (doingcontroller == false)
+        {
+            meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
+                         tokuten[meirei0random[0]] * meirei0random[1] + "円";
+            meireis[1] = "2." + Goalnames[meirei1random[2]] + "さん\n" + JPnimotu[meirei1random[0]] + "<space=30>" + meirei1random[1] + "個" + "\n最大報酬" +
+                         tokuten[meirei1random[0]] * meirei1random[1] + "円";
+            meireis[2] = "3." + Goalnames[meirei2random[2]] + "さん\n" + JPnimotu[meirei2random[0]] + "<space=30>" + meirei2random[1] + "個" + "\n最大報酬" +
+                         tokuten[meirei2random[0]] * meirei2random[1] + "円";
+            meirei0.text = meireis[0];
+            meirei1.text = meireis[1];
+            meirei2.text = meireis[2];
+        }
+            
+        if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKey("joystick button 1"))
         {
             if (Playing == false)
             {
@@ -109,7 +165,7 @@ public class Carryinformation : MonoBehaviour
             }
             Goals[meirei0random[2]].SendMessage("Changetext");
         }
-        if(Input.GetKeyDown(KeyCode.Alpha2))
+        if(Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKey("joystick button 3"))
         {
             if (Playing == false)
             {
@@ -127,7 +183,7 @@ public class Carryinformation : MonoBehaviour
             }
             Goals[meirei1random[2]].SendMessage("Changetext");
         }
-        if(Input.GetKeyDown(KeyCode.Alpha3))
+        if(Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKey("joystick button 2"))
         {
             if (Playing == false)
             {

@@ -32,7 +32,6 @@ public class GoalConller : MonoBehaviour
         if (this.name == "Goal1" && SceneManager.GetActiveScene().name == "1-1Player2")
         {
             Nokori1.text = "荷物" + Luggages1 + "個";
-            print("kakikae");
         }
         if(this.tag == "Goal" || this.tag == "safe" && SceneManager.GetActiveScene().name == "1-1")
         {
@@ -43,7 +42,7 @@ public class GoalConller : MonoBehaviour
             }
             if(StartOK == false && PlayerConllermix.timeattack == true)
             {
-                Nokori1.text = score1 + "P";
+                //Nokori1.text = score1 + "P";
                 StartOK = true;
             }
             Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
@@ -77,7 +76,7 @@ public class GoalConller : MonoBehaviour
         }
         if(PlayerConllermix.timeattack == true)
         {
-            Nokori1.text =  score1 + "P";
+            //Nokori1.text =  score1 + "P";
         }
         //print(Luggages1);
         if(this.tag == "Goal" || this.tag == "safe" && SceneManager.GetActiveScene().name == "1-1")
@@ -88,7 +87,7 @@ public class GoalConller : MonoBehaviour
             }
             if(PlayerConllermix.timeattack == true)
             {
-                Nokori1.text = score1 + "P";
+                //Nokori1.text = score1 + "P";
             }
             //Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
         }
@@ -98,7 +97,7 @@ public class GoalConller : MonoBehaviour
         SpringJoint = collision.gameObject.GetComponent<SpringJoint>();
         //audioSource.PlayOneShot(goalon);
         TestLuggega luggega = collision.gameObject.GetComponent<TestLuggega>();
-        if (collision.gameObject.tag == Carryinformation.kakuteitag && SpringJoint == null && luggega.liveing== true) //carryinformationの確定したmeireikakuteiの配列の0番目の要素と衝突したオブジェクトのtagが一致している状態thisboxはLugggageがタグそのままになるのでキャンセル
+        if (collision.gameObject.tag == Carryinformation.kakuteitag && SpringJoint == null && luggega.liveing == true) //carryinformationの確定したmeireikakuteiの配列の0番目の要素と衝突したオブジェクトのtagが一致している状態thisboxはLugggageがタグそのままになるのでキャンセル
         {
             //print(collision.gameObject.tag);
             //audioSource.PlayOneShot(goalon,0.5f);
@@ -128,7 +127,7 @@ public class GoalConller : MonoBehaviour
                 if(PlayerConllermix.timeattack == true)
                 {
                     score1 += 1000;
-                    Nokori1.text =  score1 + "P";
+                    //Nokori1.text =  score1 + "P";
                 }
                 else
                 {
@@ -164,15 +163,15 @@ public class GoalConller : MonoBehaviour
                 Destroy(newParticle.gameObject, 3.0f);
                 luggega.liveing = false;
             }
-            if(SceneManager.GetActiveScene().name == "tutorial")
-            {
-                Destroy(collision.gameObject, 1.5f);
-                SceneManager.LoadScene("menue");
-            }
         }
         if(collision.gameObject.tag == "Luggage" && SpringJoint == null)
         {
             //audioSource.PlayOneShot(goalon,0.1f);
+        }
+        if(SceneManager.GetActiveScene().name == "tutorial" && collision.gameObject.tag == "Luggage" && SpringJoint == null)
+        {
+            Destroy(collision.gameObject, 1.5f);
+            SceneManager.LoadScene("menue");
         }
     }
     public void Changetext()
