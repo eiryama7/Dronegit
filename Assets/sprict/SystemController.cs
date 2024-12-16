@@ -239,6 +239,8 @@ public class SystemController : MonoBehaviour
         public void Restart()
     {
         SceneManager.LoadScene("1-1Player2");
+        PlayerControllerstick.PlayerHP = 3;
+        PlayerContllerKeyboard.PlayerHP = 3;
     }
         public void Escpiseout()
     {

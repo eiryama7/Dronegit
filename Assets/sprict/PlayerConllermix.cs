@@ -93,6 +93,8 @@ public class PlayerConllermix : MonoBehaviour
     float velocity;
     float _prevelcity;
     [SerializeField] private TextMeshProUGUI Higaigakutext;
+    [SerializeField]　private GameObject boomhani;
+    GameObject boomchild;
 
     // Start is called before the first frame update
     void Start()
@@ -305,7 +307,11 @@ public class PlayerConllermix : MonoBehaviour
             rb.mass = 1000;
             if(particlecount == 0)
             {
-                audioSource.PlayOneShot(boomon);           
+                audioSource.PlayOneShot(boomon);
+                if (timeattack == true)
+                {
+                    Instantiate(boomhani, this.transform.position, this.transform.rotation, this.transform);
+                }
             }
             particlecount++;
             if(particlecount>=1 && particlecount <=35)
@@ -314,6 +320,12 @@ public class PlayerConllermix : MonoBehaviour
                 newParticle.transform.position = this.transform.position;
                 newParticle.Play();
                 Destroy(newParticle.gameObject, 3.0f);
+            }
+
+            if (particlecount == 400)
+            {
+                boomchild = transform.GetChild(12).gameObject;
+                Destroy(boomchild);
             }
             if(timeattack ==false)
             {
@@ -329,6 +341,7 @@ public class PlayerConllermix : MonoBehaviour
                 textdeathtime.enabled = true;
                 textdeathtime.text = "リスポーンまで" +
                 "\n" + deathtime.ToString("F1") + "秒";
+                
 
             }
         }

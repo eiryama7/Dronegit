@@ -209,6 +209,7 @@ public class result : MonoBehaviour
     }
     public void Exit()
     {
+        SystemController.TwoPlayer = false;
         SceneManager.LoadScene("menue");
     }
 }

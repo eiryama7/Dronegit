@@ -5498,7 +5498,7 @@ MonoBehaviour:
   Player2GameObject: {fileID: 143679677}
   Deatimetext1: {fileID: 1513519452}
   Deatimetext2: {fileID: 43212144}
-  Deathtime1: 1
+  Deathtime1: 10
   Deathtime2: 10
   particle: {fileID: 198917022394846920, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   particlecount1: 0
@@ -29825,6 +29825,10 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  Car: []
+  Tree: []
+  Bigthing: []
+  Smallthing: []
   Shortest: 1000
 --- !u!4 &349445388 stripped
 Transform:
@@ -89438,6 +89442,10 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  Car: []
+  Tree: []
+  Bigthing: []
+  Smallthing: []
   Shortest: 1000
 --- !u!23 &1051509347
 MeshRenderer:

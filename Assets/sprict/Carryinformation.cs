@@ -51,9 +51,12 @@ public class Carryinformation : MonoBehaviour
     [SerializeField] private List<VideoClip> Movese = new List<VideoClip>();
 
     private bool doingcontroller;
+
+    private bool doing;
     // Start is called before the first frame update
     void Start()
     {
+        doing = false;
         if (PlayerConllermix.timeattack == true)
         {
             this.gameObject.SetActive(false);
@@ -122,7 +125,7 @@ public class Carryinformation : MonoBehaviour
             doingcontroller = false;
         }
 
-        if (doingcontroller == true)
+        if (doingcontroller == true && doing == false)
         {
 
             meireis[0] = "B." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
@@ -136,7 +139,7 @@ public class Carryinformation : MonoBehaviour
             meirei2.text = meireis[2];
         }
 
-        if (doingcontroller == false)
+        if (doingcontroller == false && doing == false)
         {
             meireis[0] = "1." + Goalnames[meirei0random[2]] + "さん\n" + JPnimotu[meirei0random[0]] + "<space=30>" + meirei0random[1] + "個" + "\n最大報酬" +
                          tokuten[meirei0random[0]] * meirei0random[1] + "円";
@@ -162,6 +165,7 @@ public class Carryinformation : MonoBehaviour
                 Playing = true;
                 Animator.SetBool("blUp", true);
                 VPImage1.clip = Movese[meirei0random[0]];
+                doing = true;
             }
             Goals[meirei0random[2]].SendMessage("Changetext");
         }
@@ -180,6 +184,7 @@ public class Carryinformation : MonoBehaviour
                 Animator.SetBool("blUp",true);
                 meirei0.text = meiteitext;
                 VPImage1.clip = Movese[meirei1random[0]];
+                doing = true;
             }
             Goals[meirei1random[2]].SendMessage("Changetext");
         }
@@ -199,6 +204,7 @@ public class Carryinformation : MonoBehaviour
                 Animator.SetBool("blUp",true);
                 meirei0.text = meiteitext;
                 VPImage1.clip = Movese[meirei2random[0]];
+                doing = true;
             }
             Goals[meirei2random[2]].SendMessage("Changetext");
         }
@@ -210,6 +216,7 @@ public class Carryinformation : MonoBehaviour
 
     public void shuffle()
     {
+        doing = false;
         meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei2random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};

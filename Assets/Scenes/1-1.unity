@@ -42130,6 +42130,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 384404914}
     - target: {fileID: 7472013103410551617, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
+      propertyPath: boomhani
+      value: 
+      objectReference: {fileID: 5855744741102006166, guid: 8c1750133213947b3ad41cbb4b3ff388, type: 3}
+    - target: {fileID: 7472013103410551617, guid: 69c59dba93e7646d49eea9b3cf32b2fb, type: 3}
       propertyPath: chatchon
       value: 
       objectReference: {fileID: 8300000, guid: 7f88ed5ff2dae4b47b3e141cdf19fe7b, type: 3}
@@ -107546,6 +107550,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 626819821}
     - target: {fileID: 5270768424586307757, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+      propertyPath: boomhani
+      value: 
+      objectReference: {fileID: 5855744741102006166, guid: 8c1750133213947b3ad41cbb4b3ff388, type: 3}
+    - target: {fileID: 5270768424586307757, guid: 85635ebebdeca42689644801b73dca81, type: 3}
       propertyPath: chatchon
       value: 
       objectReference: {fileID: 8300000, guid: 7f88ed5ff2dae4b47b3e141cdf19fe7b, type: 3}
@@ -108141,6 +108149,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1446259093}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 70693396437987900, guid: 85635ebebdeca42689644801b73dca81, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 687106334}
     - targetCorrespondingSourceObject: {fileID: 33956455513354144, guid: 85635ebebdeca42689644801b73dca81, type: 3}
       insertIndex: -1
       addedObject: {fileID: 626819830}
@@ -114318,6 +114329,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4135480120554540, guid: f24cfa7ea7c5c764dad9dddadf04cde2, type: 3}
   m_PrefabInstance: {fileID: 1575896407}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &687106334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595243293}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f41f955a995b724ea7511082cd7018e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FPS: {fileID: 0}
 --- !u!1001 &687480955
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -133382,7 +133406,7 @@ MonoBehaviour:
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 8
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -197532,6 +197556,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1416278676}
     - target: {fileID: 2307446379223419814, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
+      propertyPath: boomhani
+      value: 
+      objectReference: {fileID: 5855744741102006166, guid: 8c1750133213947b3ad41cbb4b3ff388, type: 3}
+    - target: {fileID: 2307446379223419814, guid: 50863d71d769a4ccc91baa2b26484e82, type: 3}
       propertyPath: chatchon
       value: 
       objectReference: {fileID: 8300000, guid: 7f88ed5ff2dae4b47b3e141cdf19fe7b, type: 3}
@@ -213566,6 +213594,10 @@ PrefabInstance:
       propertyPath: Yazirusi
       value: 
       objectReference: {fileID: 1523930187}
+    - target: {fileID: 304193840757474353, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
+      propertyPath: boomhani
+      value: 
+      objectReference: {fileID: 5855744741102006166, guid: 8c1750133213947b3ad41cbb4b3ff388, type: 3}
     - target: {fileID: 304193840757474353, guid: cdc25202c71b74c7fac51500f39929e9, type: 3}
       propertyPath: chatchon
       value: 
@@ -264086,7 +264118,7 @@ MonoBehaviour:
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 8
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -287026,6 +287058,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2140906181}
     - target: {fileID: 4599190824268322428, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
+      propertyPath: boomhani
+      value: 
+      objectReference: {fileID: 5855744741102006166, guid: 8c1750133213947b3ad41cbb4b3ff388, type: 3}
+    - target: {fileID: 4599190824268322428, guid: 990d21c44691e4f01a083a4be35a081e, type: 3}
       propertyPath: chatchon
       value: 
       objectReference: {fileID: 8300000, guid: 7f88ed5ff2dae4b47b3e141cdf19fe7b, type: 3}
@@ -297713,7 +297749,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 719784159634487661, guid: ac17032f2567443fa8d1073c39f3b31f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 749462968260590469, guid: ac17032f2567443fa8d1073c39f3b31f, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -297787,6 +297823,10 @@ PrefabInstance:
       propertyPath: Timetext
       value: 
       objectReference: {fileID: 432984400}
+    - target: {fileID: 5961143155209589150, guid: ac17032f2567443fa8d1073c39f3b31f, type: 3}
+      propertyPath: boomhani
+      value: 
+      objectReference: {fileID: 5855744741102006166, guid: 8c1750133213947b3ad41cbb4b3ff388, type: 3}
     - target: {fileID: 5961143155209589150, guid: ac17032f2567443fa8d1073c39f3b31f, type: 3}
       propertyPath: chatchon
       value: 

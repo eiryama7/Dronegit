@@ -47,7 +47,7 @@ public class GoalConller : MonoBehaviour
             }
             Instantiate(goalring,this.transform.position + new Vector3(0,0.01f,0),Quaternion.identity,this.transform);
         }
-        if (this.name == "Goal2")
+        if (this.name == "Goal2" && SceneManager.GetActiveScene().name == "1-1Player2")
         {
             Nokori2.text = "荷物" + Luggages2 + "個";
             print("kakike");
@@ -58,9 +58,10 @@ public class GoalConller : MonoBehaviour
     {
         StartOK = false;
         audioSource = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<AudioSource>();
-        //Luggages1 = 0;
+        Luggages1 = 0;
         Luggages2 = 0;
         //Luggages1 = 0;
+        
         Luggages2 = 0;
         score1 =0;
         carryinformation = smartphone.GetComponent<Carryinformation>();
@@ -101,24 +102,6 @@ public class GoalConller : MonoBehaviour
         {
             //print(collision.gameObject.tag);
             //audioSource.PlayOneShot(goalon,0.5f);
-            if (this.name == "Goal1")
-            {
-                rb = collision.gameObject.GetComponent<Rigidbody>();
-                ++Luggages1;
-                Nokori1.text = "荷物" + Luggages1 + "個";
-                collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
-                rb.velocity = Vector3.zero;
-                PlayerContllerKeyboard.Playerscore1 += 100;
-            }       
-            if (this.name == "Goal2")
-            {
-                rb = collision.gameObject.GetComponent<Rigidbody>();
-                ++Luggages2;
-                Nokori2.text = "荷物" + Luggages2 + "個";
-                collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
-                rb.velocity = Vector3.zero;
-                PlayerControllerstick.Playerscore2 += 100;
-            }
             if (this.gameObject.tag == "Goal")
             {
                 rb = collision.gameObject.GetComponent<Rigidbody>();
@@ -172,6 +155,28 @@ public class GoalConller : MonoBehaviour
         {
             Destroy(collision.gameObject, 1.5f);
             SceneManager.LoadScene("menue");
+        }
+
+        if (SpringJoint == null　&& luggega.liveing == true)
+        {
+            if (this.name == "Goal1")
+            {
+                rb = collision.gameObject.GetComponent<Rigidbody>();
+                ++Luggages1;
+                Nokori1.text = "荷物" + Luggages1 + "個";
+                collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
+                rb.velocity = Vector3.zero;
+                PlayerContllerKeyboard.Playerscore1 += 100;
+            }       
+            if (this.name == "Goal2")
+            {
+                rb = collision.gameObject.GetComponent<Rigidbody>();
+                ++Luggages2;
+                Nokori2.text = "荷物" + Luggages2 + "個";
+                collision.transform.position = new Vector3(Random.Range(637f, 792f), 63, Random.Range(23f, 154f));
+                rb.velocity = Vector3.zero;
+                PlayerControllerstick.Playerscore2 += 100;
+            }
         }
     }
     public void Changetext()

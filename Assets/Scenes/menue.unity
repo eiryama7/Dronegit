@@ -6738,12 +6738,13 @@ MonoBehaviour:
   - tesuto
   - tesuto
   - tesuto
+  - tesuto
   midasi: {fileID: 1731997351}
   introduceimages:
   - {fileID: 2800000, guid: 6d598cb352bf34a5ea62ae547c332293, type: 3}
   - {fileID: 2800000, guid: 54c913018c3cd4894af6cd7356e61ef7, type: 3}
   - {fileID: 2800000, guid: 9d0420e78dbf84d32914e875276a6725, type: 3}
-  - {fileID: 2800000, guid: 6ce8e9f47f04e40c880445553f2717f1, type: 3}
+  - {fileID: 2800000, guid: 0df433e3efaff46288bb4572243eac21, type: 3}
   - {fileID: 2800000, guid: f1c9cfbf740154b0f8a85313d94eed66, type: 3}
   - {fileID: 2800000, guid: ca61cc4ef08c040a4a79859958f7bedd, type: 3}
   - {fileID: 2800000, guid: 6d0d181556ac4447687e81d50bfc59e7, type: 3}
@@ -8912,7 +8913,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 0
-  orthographic size: 4.9990416
+  orthographic size: 5.001918
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

@@ -42,6 +42,7 @@ public class TestLuggega : MonoBehaviour
         Dodaithimg = false;
         liveing = true;
         death = false;
+        higaigakuint = 0;
         audioSource = this.gameObject.AddComponent<AudioSource>().GetComponent<AudioSource>();
         if(this.gameObject.name == "Luggage(Clone)")
         {

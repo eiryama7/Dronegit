@@ -89,7 +89,7 @@ public class menue : MonoBehaviour
         midasitexts[0] = "はじめに";
         midasitexts[1] = "操作方法1";
         midasitexts[2] = "操作方法2";
-        midasitexts[3] ="画面の表示について";
+        midasitexts[3] ="画面の表示について1";
         midasitexts[4] = "遊び方";
         midasitexts[5] = "一人プレイ";
         midasitexts[6] = "二人プレイ";

@@ -28,13 +28,25 @@ public class Boomhani : MonoBehaviour
         {
             Boomgame boomgame = other.gameObject.GetComponent<Boomgame>();
             boomgame.HP -= Mathf.RoundToInt(parentLuggge.HPMax) * 10;
+            if (transform.parent.tag == "Player")
+            {
+                boomgame.HP -= 1000;
+            }
         }
 
         if (other.gameObject.GetComponent<TestLuggega>() != null)
         {
             TestLuggega testLuggega = other.gameObject.GetComponent<TestLuggega>();
             testLuggega.HP -= Mathf.RoundToInt(parentLuggge.HPMax);
+            if(this.transform.parent.tag == "Player")
+            {
+                testLuggega.HP -= 100;
+            }
             print(parentLuggge.HPMax);
+        }
+        if(other.tag == "Player")
+        {
+            testLuggega.HP -= 100;
         }
     }
 }
