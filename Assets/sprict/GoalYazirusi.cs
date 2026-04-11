@@ -25,13 +25,6 @@ public class GoalYazirusi : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //print(Goalsarch);
-                    
-                    
-        
-            //print(Goaltarget);
-            //print(Goalsarch);
-            //this.transform.LookAt(Goaltarget.transform);
         if(Goalsarch == true)
         {
             if(Goaltarget == null)

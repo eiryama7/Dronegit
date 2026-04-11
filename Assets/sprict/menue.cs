@@ -126,7 +126,7 @@ public class menue : MonoBehaviour
         //print(droneselectindex);
         droneselectindex = Mathf.Clamp(droneselectindex,0,5);
         menueindex = Mathf.Clamp(menueindex,0,2);
-        introduceindex = Mathf.Clamp(introduceindex,0,(int)midasitexts.Count());
+        introduceindex = Mathf.Clamp(introduceindex,0,8/*(int)midasitexts.Count()*/);
         pegenumber.text = (introduceindex + 1).ToString().PadLeft(2,'0') + "/" +"09" ;
         if(Input.GetKeyDown(KeyCode.RightArrow))
         {

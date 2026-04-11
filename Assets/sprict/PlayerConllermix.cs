@@ -314,7 +314,7 @@ public class PlayerConllermix : MonoBehaviour
                 }
             }
             particlecount++;
-            if(particlecount>=1 && particlecount <=35)
+            if(particlecount>=1 && particlecount <= 10)//PCは35
             {
                 ParticleSystem newParticle = Instantiate(particle);
                 newParticle.transform.position = this.transform.position;

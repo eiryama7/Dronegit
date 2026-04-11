@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44657886, g: 0.49641275, b: 0.5748176, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -182,8 +181,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30E1\u30CB\u30E5\u30FC\u3078"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eff35bdc1fe344a5cac995681fd95d09, type: 2}
-  m_sharedMaterial: {fileID: 3665914639726705339, guid: eff35bdc1fe344a5cac995681fd95d09, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b570f0f3a02d14e1690fbb334c9af587, type: 2}
+  m_sharedMaterial: {fileID: -319555812049452048, guid: b570f0f3a02d14e1690fbb334c9af587, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -517,8 +516,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30EA\u30C8\u30E9\u30A4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eff35bdc1fe344a5cac995681fd95d09, type: 2}
-  m_sharedMaterial: {fileID: 3665914639726705339, guid: eff35bdc1fe344a5cac995681fd95d09, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b570f0f3a02d14e1690fbb334c9af587, type: 2}
+  m_sharedMaterial: {fileID: -319555812049452048, guid: b570f0f3a02d14e1690fbb334c9af587, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -651,8 +650,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u30AA\u30FC\u30D0\u30FC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eff35bdc1fe344a5cac995681fd95d09, type: 2}
-  m_sharedMaterial: {fileID: 3665914639726705339, guid: eff35bdc1fe344a5cac995681fd95d09, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b570f0f3a02d14e1690fbb334c9af587, type: 2}
+  m_sharedMaterial: {fileID: -319555812049452048, guid: b570f0f3a02d14e1690fbb334c9af587, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

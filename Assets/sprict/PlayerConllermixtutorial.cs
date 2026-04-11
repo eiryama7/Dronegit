@@ -42,6 +42,8 @@ public class PlayerConllermixtutorial : MonoBehaviour
     public FloatingJoystick variableJoystick2;
     public Button button1;
     bool  buttonDownFlag;
+    [SerializeField] GameObject pausemenuUI;
+    bool nowesc = false;
     void Start()
     { 
         print(Speed);
@@ -60,6 +62,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
             print(KazeX );
             print(KazeZ);
         }*/
+        nowesc = false;
     }
 
     // Update is called once per frame
@@ -172,7 +175,15 @@ public class PlayerConllermixtutorial : MonoBehaviour
             rbTama.AddForce(transform.forward * TamaSpeed);
             TamaTimer = Tamainterval;
         }*/
-
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if(nowesc == false)
+                pausemenu();
+            else
+            {
+                Escin();
+            }
+        }
 
     }
     private void OnCollisionEnter(Collision collision) //HP�֘A
@@ -373,5 +384,26 @@ public class PlayerConllermixtutorial : MonoBehaviour
     {
         buttonDownFlag = false;
         button1.interactable = false;
+    }
+
+    public void pausemenu()
+    {
+        Time.timeScale = 0;
+        pausemenuUI.SetActive(true);
+        nowesc = true;
+    }
+    public void Escin()
+    {
+        Time.timeScale = 1;
+        pausemenuUI.SetActive(false);
+        nowesc = false;
+    }
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+    public void ExitButton()
+    {
+        SceneManager.LoadScene("menue");
     }
 }

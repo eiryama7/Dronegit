@@ -55,11 +55,11 @@ public class TestLuggega : MonoBehaviour
         }
         this.gameObject.name = "Luggage(Clone)";
         //this.gameObject.tag = "Luggage";
-        rb = GetComponent<Rigidbody>();
+        rb = this.gameObject.GetComponent<Rigidbody>();
         if(rb == null)
         {
             this.gameObject.AddComponent<Rigidbody>();
-            rb = GetComponent<Rigidbody>();
+            rb = this.gameObject.GetComponent<Rigidbody>();
         }
         line = this.GetComponent<LineRenderer>();
         if(line == null)
@@ -99,7 +99,6 @@ public class TestLuggega : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        death = false;
         velocity = rb.velocity.magnitude;
         if (line.positionCount == 2)
         {
@@ -135,7 +134,7 @@ public class TestLuggega : MonoBehaviour
                 thisboomhani = Instantiate(honboomhani, this.transform.position, this.transform.rotation, this.transform);
                 higaigakuint += thiskakau;
             }
-            if(particlecount >= 0 && particlecount <= 5)
+            if(particlecount >= 0 && particlecount <= 1)
             {
                 ParticleSystem newParticle = Instantiate(Boom);
                 newParticle.transform.position = this.transform.position;
@@ -209,14 +208,71 @@ public class TestLuggega : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
+        CheckDeath();
         if (collision.gameObject.tag != "Player")
         {
-            //print(_prevelcity);
+            //float Speed = rb.velocity.magnitude;
             if (_prevelcity >= 2.5f)
             {
                 HP -= _prevelcity;
             }
+            //print(Speed + "で衝突した");
         }
     }
-    
+    void CheckDeath()
+    {
+            if (HP <= 0)
+            {
+                line.positionCount = 0;
+                rb.mass = 1;
+                rb.drag = 0;
+                JointOK = true;
+                transform.parent = null;
+                Destroy(SpringJoint);
+                print("death");
+                //PlayerのGoalyazirusiのGoalsarchをfalseにする
+                if(thisbox == false)
+                {
+                    Player.SendMessage("Goaldecide");
+                }
+                if(death == false)
+                {
+                    for(int i = 0 ; i <= 6; i++)
+                    {
+                        if(i == 1)
+                        { 
+                            thisboomhani = Instantiate(honboomhani, this.transform.position, this.transform.rotation, this.transform); 
+                            higaigakuint += thiskakau;
+                        }
+                        if(i <= 5)
+                        {
+                            ParticleSystem newParticle = Instantiate(Boom);
+                            newParticle.transform.position = this.transform.position;
+                            newParticle.transform.localScale = new Vector3(2, 2, 2);
+                            newParticle.Play();
+                            Destroy(newParticle.gameObject, 1.5f);
+                        }
+                        Destroy(this.gameObject, 3.0f);
+                        HP = 0;
+                        death = true;
+                    }
+                }
+                /*if(particlecount == 1)
+                {
+                    thisboomhani = Instantiate(honboomhani, this.transform.position, this.transform.rotation, this.transform);
+                    higaigakuint += thiskakau;
+                }
+                if(particlecount >= 0 && particlecount <= 5)
+                {
+                    ParticleSystem newParticle = Instantiate(Boom);
+                    newParticle.transform.position = this.transform.position;
+                    newParticle.transform.localScale = new Vector3(2, 2, 2);
+                    newParticle.Play();
+                    Destroy(newParticle.gameObject, 1.5f);
+                }
+                Destroy(this.gameObject, 3.0f);
+                HP = 0;
+                particlecount++;*/
+            }
+    }
 }

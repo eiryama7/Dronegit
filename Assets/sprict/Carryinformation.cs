@@ -15,9 +15,9 @@ public class Carryinformation : MonoBehaviour
     [SerializeField] private string[] meireis;
 
     public GameObject[] Goals;
-    [SerializeField] int[] meirei0random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-    [SerializeField] int[] meirei1random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
-    [SerializeField] int[] meirei2random = new []{Random.Range(0,4),Random.Range(1,4),Random.Range(0,126)};
+    [SerializeField] private int[] meirei0random;
+    [SerializeField] int[] meirei1random;
+    [SerializeField] int[] meirei2random;
     [SerializeField] public  int[] meireikakutei;
     [SerializeField] public static int kakuteikosuu;
     [SerializeField] public static string kakuteitag;
@@ -168,6 +168,7 @@ public class Carryinformation : MonoBehaviour
                 doing = true;
             }
             Goals[meirei0random[2]].SendMessage("Changetext");
+            transform.SetAsFirstSibling();
         }
         if(Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKey("joystick button 3"))
         {
@@ -187,6 +188,7 @@ public class Carryinformation : MonoBehaviour
                 doing = true;
             }
             Goals[meirei1random[2]].SendMessage("Changetext");
+            transform.SetAsFirstSibling();
         }
         if(Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKey("joystick button 2"))
         {
@@ -207,6 +209,7 @@ public class Carryinformation : MonoBehaviour
                 doing = true;
             }
             Goals[meirei2random[2]].SendMessage("Changetext");
+            transform.SetAsFirstSibling();
         }
         if(GoalYen - totalYen <= 0)
         {
@@ -216,6 +219,7 @@ public class Carryinformation : MonoBehaviour
 
     public void shuffle()
     {
+        transform.SetAsLastSibling();
         doing = false;
         meirei0random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
         meirei1random = new []{Random.Range(0,5),Random.Range(1,4),Random.Range(0,126)};
@@ -263,8 +267,10 @@ public class Carryinformation : MonoBehaviour
             Playing = true;
             Animator.SetBool("blUp", true);
             VPImage1.clip = Movese[meirei0random[0]];
+            doing = true;
         }
         Goals[meirei0random[2]].SendMessage("Changetext");
+        transform.SetAsFirstSibling();
     }
     public void Decide2()
     {
@@ -281,8 +287,10 @@ public class Carryinformation : MonoBehaviour
             Animator.SetBool("blUp",true);
             meirei0.text = meiteitext;
             VPImage1.clip = Movese[meirei1random[0]];
+            doing = true;
         }
         Goals[meirei1random[2]].SendMessage("Changetext");
+        transform.SetAsFirstSibling();
     }
     public void Decide3()
     {
@@ -300,7 +308,9 @@ public class Carryinformation : MonoBehaviour
             Animator.SetBool("blUp",true);
             meirei0.text = meiteitext;
             VPImage1.clip = Movese[meirei2random[0]];
+            doing = true;
         }
         Goals[meirei2random[2]].SendMessage("Changetext");
+        transform.SetAsFirstSibling();
     }
 }
