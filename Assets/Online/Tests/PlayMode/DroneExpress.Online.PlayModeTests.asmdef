@@ -1,0 +1,8 @@
+{
+  "name": "DroneExpress.Online.PlayModeTests",
+  "references": ["DroneExpress.Online", "Unity.Netcode.Runtime", "Unity.InputSystem", "Unity.InputSystem.TestFramework", "Unity.ugui", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

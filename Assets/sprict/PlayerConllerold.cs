@@ -19,8 +19,8 @@ public class PlayerConllerold : MonoBehaviour
     public bool DroneDown = true;
     public GameObject Maincamera;
     public GameObject Sabcamera;
-    public Camera[] cameras; // 3Ç¬ÇÃÉJÉÅÉâÇ÷ÇÃéQè∆Çï€éùÇ∑ÇÈîzóÒ
-    private int currentCameraIndex = 0; // åªç›ÉAÉNÉeÉBÉuÇ»ÉJÉÅÉâÇÃÉCÉìÉfÉbÉNÉX
+    public Camera[] cameras; // 3ÔøΩ¬ÇÃÉJÔøΩÔøΩÔøΩÔøΩÔøΩ÷ÇÃéQÔøΩ∆ÇÔøΩ€éÔøΩÔøΩÔøΩÔøΩÔøΩzÔøΩÔøΩ
+    private int currentCameraIndex = 0; // ÔøΩÔøΩÔøΩ›ÉAÔøΩNÔøΩeÔøΩBÔøΩuÔøΩ»ÉJÔøΩÔøΩÔøΩÔøΩÔøΩÃÉCÔøΩÔøΩÔøΩfÔøΩbÔøΩNÔøΩX
     public int attackcount;
     public float time;
     public Text Timetext;
@@ -54,9 +54,9 @@ public class PlayerConllerold : MonoBehaviour
         Sabcamera.SetActive(false);
         Maincamera.SetActive(true);
         Tamahassya = transform.GetChild(0).gameObject;
-        KazeX = Random.Range(0, 1.5f);//Xé≤ïóå¸Ç´
-        KazeZ = Random.Range(0, 1.5f);//Zé≤ïóå¸Ç´
-        Invoke(nameof(KazeRandam), Random.Range(10,60));//ïóå¸Ç´ïœâªÅ@éûä‘
+        KazeX = Random.Range(0, 1.5f);//XÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ
+        KazeZ = Random.Range(0, 1.5f);//ZÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ
+        Invoke(nameof(KazeRandam), Random.Range(10,60));//ÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩœâÔøΩÔøΩ@ÔøΩÔøΩÔøΩÔøΩ
     }
 
     // Update is called once per frame
@@ -70,16 +70,16 @@ public class PlayerConllerold : MonoBehaviour
         float horizontal2 = Input.GetAxis("Horizontal2");
         isKeyboardConnected = Input.anyKey;
         isControllerConnected = Input.GetJoystickNames().Length > 0;
-        if (Speedlimit == true)//ë¨ìxêßå¿
+        if (Speedlimit == true)//ÔøΩÔøΩÔøΩxÔøΩÔøΩÔøΩÔøΩ
         {
-            rb.velocity = Vector3.ClampMagnitude(rb.velocity, SpeedMax);
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, SpeedMax);
 
         }
-        if (PlayerHP <= 0)//ÉQÅ[ÉÄÉIÅ[ÇŒÅ[
+        if (PlayerHP <= 0)//ÔøΩQÔøΩ[ÔøΩÔøΩÔøΩIÔøΩ[ÔøΩŒÅ[
         {
             rb.useGravity = true;
             rb.freezeRotation = false;
-            rb.drag = 0f;
+            rb.linearDamping = 0f;
             rb.mass = 100;
             this.gameObject.transform.DetachChildren();
             miss = true;
@@ -89,46 +89,46 @@ public class PlayerConllerold : MonoBehaviour
             Destroy(newParticle.gameObject, 3.0f);
             Invoke(nameof(MissLoad), 1.5f);
         }
-        if (Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown("joystick button 1"))//ÉJÉÅÉâä÷òA
+        if (Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown("joystick button 1"))//ÔøΩJÔøΩÔøΩÔøΩÔøΩÔøΩ÷òA
         {
             cameras[currentCameraIndex].gameObject.SetActive(false);
             currentCameraIndex = (currentCameraIndex + 1) % cameras.Length;
             cameras[currentCameraIndex].gameObject.SetActive(true);
 
         }
-        if (vertical2 == 0 && DroneUP == false)//ÉRÉìÉgÉçÅ[ÉâÅ[è„è∏
+        if (vertical2 == 0 && DroneUP == false)//ÔøΩRÔøΩÔøΩÔøΩgÔøΩÔøΩÔøΩ[ÔøΩÔøΩÔøΩ[ÔøΩ„è∏
         {
             rb.useGravity = true;
             DroneUP = true;
             Invoke(nameof(UPstop), 0.2f);
         }
-        if (vertical2 == 0 && DroneDown == false)//ÉRÉìÉgÉçÅ[ÉâÅ[â∫ç~
+        if (vertical2 == 0 && DroneDown == false)//ÔøΩRÔøΩÔøΩÔøΩgÔøΩÔøΩÔøΩ[ÔøΩÔøΩÔøΩ[ÔøΩÔøΩÔøΩ~
         {
             Speedlimit = true;
             rb.mass = 1;
-            rb.drag = 2;
+            rb.linearDamping = 2;
             DroneDown = true;
             Invoke(nameof(UPstop), 0.3f);
         }
-        if (Input.GetKeyUp(KeyCode.Space))//ÉLÅ[É{Å[Éhè„è∏
+        if (Input.GetKeyUp(KeyCode.Space))//ÔøΩLÔøΩ[ÔøΩ{ÔøΩ[ÔøΩhÔøΩ„è∏
         {
             rb.useGravity = true;
             DroneUP = true;
             Invoke(nameof(UPstop), 0.5f);
         }
-        if (Input.GetKeyUp(KeyCode.LeftShift))//ÉLÅ[É{Å[Éhâ∫ç~
+        if (Input.GetKeyUp(KeyCode.LeftShift))//ÔøΩLÔøΩ[ÔøΩ{ÔøΩ[ÔøΩhÔøΩÔøΩÔøΩ~
         {
             Speedlimit = true;
             rb.mass = 1;
-            rb.drag = 2;
+            rb.linearDamping = 2;
             DroneDown = true;
             Invoke(nameof(UPstop), 0.3f);
         }
 
-        time += Time.deltaTime;//É^ÉCÉ}Å[
+        time += Time.deltaTime;//ÔøΩ^ÔøΩCÔøΩ}ÔøΩ[
         hun = time / 60;
         byou = time % 60;
-        Timetext.text = Mathf.Floor(hun).ToString() + "ï™" + Mathf.Floor(byou).ToString("f0") + "ïb";
+        Timetext.text = Mathf.Floor(hun).ToString() + "ÔøΩÔøΩ" + Mathf.Floor(byou).ToString("f0") + "ÔøΩb";
         HPtext.text = "HP" + PlayerHP + "/3";
         if (TamaTimer > 0)
         {
@@ -140,7 +140,7 @@ public class PlayerConllerold : MonoBehaviour
     void UPstop()//DroneUp stop
     {
         rb.useGravity = false;
-        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
     }
     void MissLoad()
     {
@@ -154,18 +154,18 @@ public class PlayerConllerold : MonoBehaviour
             attackcount = 0;
         }
     }
-    void KazeRandam()//ïóå¸Ç´ïœâª
+    void KazeRandam()//ÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩœâÔøΩ
     {
         KazeX = Random.Range(0, 1.5f);
         KazeZ = Random.Range(0, 1.5f);
         Invoke(nameof(KazeRandam), Random.Range(10,60));
     }
-    private void OnCollisionEnter(Collision collision) //HPä÷òA
+    private void OnCollisionEnter(Collision collision) //HPÔøΩ÷òA
     {
 
 
 
-        if (collision.gameObject.tag != "safe" && collision.gameObject.tag != "Luggage" && collision.gameObject.tag != "Tama")//É_ÉÅÅ[ÉW
+        if (collision.gameObject.tag != "safe" && collision.gameObject.tag != "Luggage" && collision.gameObject.tag != "Tama")//ÔøΩ_ÔøΩÔøΩÔøΩ[ÔøΩW
         {
             attackcount++;
             Invoke(nameof(PlayerHPmainas), 0.01f);
@@ -188,7 +188,7 @@ public class PlayerConllerold : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
             DroneDown = false;
         }
@@ -201,7 +201,7 @@ public class PlayerConllerold : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
             rb.AddForce(Vector3.down * 250);
         }
@@ -209,57 +209,57 @@ public class PlayerConllerold : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed * vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
         if (vertical <= -0.01f)
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed * -vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
         if ( horizontal >= 0.01f)
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed * -horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
         if (horizontal <= -0.01f)
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed * horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
-        if (Input.GetKey(KeyCode.W)) //ÉLÅ[É{Å[Éh
+        if (Input.GetKey(KeyCode.W)) //ÔøΩLÔøΩ[ÔøΩ{ÔøΩ[ÔøΩh
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
-        if (Input.GetKey(KeyCode.S))//ÉLÅ[É{Å[Éh
+        if (Input.GetKey(KeyCode.S))//ÔøΩLÔøΩ[ÔøΩ{ÔøΩ[ÔøΩh
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
-        if (Input.GetKey(KeyCode.A))//ÉLÅ[É{Å[Éh
+        if (Input.GetKey(KeyCode.A))//ÔøΩLÔøΩ[ÔøΩ{ÔøΩ[ÔøΩh
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
-        if (Input.GetKey(KeyCode.D))//ÉLÅ[É{Å[Éh
+        if (Input.GetKey(KeyCode.D))//ÔøΩLÔøΩ[ÔøΩ{ÔøΩ[ÔøΩh
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
         }
         if (horizontal2 >= 0.01f)
         {
@@ -283,7 +283,7 @@ public class PlayerConllerold : MonoBehaviour
         {
             //if (rb.velocity.magnitude > 0)
             {
-                rb.drag = 2;
+                rb.linearDamping = 2;
             }
         }
         if (Input.GetKey(KeyCode.K) && TamaTimer <= 0 ||  Input.GetKey("joystick button 5") && TamaTimer <= 0)

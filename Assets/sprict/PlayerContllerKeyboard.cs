@@ -58,7 +58,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
         //print(PlayerHP);
         if (Speedlimit == true)//���x����
         {
-            rb.velocity = Vector3.ClampMagnitude(rb.velocity, SpeedMax);
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, SpeedMax);
 
         }
         if (Input.GetKeyUp(KeyCode.Space))//�L�[�{�[�h�㏸
@@ -70,7 +70,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
         {
             Speedlimit = true;
             rb.mass = 1;
-            rb.drag = 2;
+            rb.linearDamping = 2;
             Invoke(nameof(UPstop), 0.3f);
         }
         if (Input.GetKeyDown(KeyCode.F))//�J�����֘A
@@ -116,7 +116,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
                 "\n" + deathtimer.ToString("F0") + "秒";
             rb.useGravity = true;
             rb.freezeRotation = false;
-            rb.drag = 0f;
+            rb.linearDamping = 0f;
             rb.mass = 100;
             ParaticlKai++;
             deathtimer -= Time.deltaTime;
@@ -174,7 +174,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
             Destroy(LuSpringJoint);
             LuLine.positionCount = 0;
             Lurb.mass = 1;
-            Lurb.drag = 0;
+            Lurb.linearDamping = 0;
             Luggage.transform.parent = null;
         }
     }
@@ -190,7 +190,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
     void UPstop()//DroneUp stop
     {
         rb.useGravity = false;
-        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
     }
     private void FixedUpdate()
     {
@@ -206,15 +206,15 @@ public class PlayerContllerKeyboard : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
         }
         if (Input.GetKey(KeyCode.W)) //�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetXAngle += Time.deltaTime * KaitenSpeed;
         }
@@ -222,8 +222,8 @@ public class PlayerContllerKeyboard : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetXAngle -= Time.deltaTime * KaitenSpeed;
         }
@@ -231,8 +231,8 @@ public class PlayerContllerKeyboard : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetYAngle += Time.deltaTime * KaitenSpeed;
         }
@@ -240,8 +240,8 @@ public class PlayerContllerKeyboard : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetYAngle -= Time.deltaTime * KaitenSpeed;
         }
@@ -259,7 +259,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
         {
             //if (rb.velocity.magnitude > 0)
             {
-                rb.drag = 2;
+                rb.linearDamping = 2;
             }
         }
         if (Input.GetKey(KeyCode.R))
@@ -272,7 +272,7 @@ public class PlayerContllerKeyboard : MonoBehaviour
             Destroy(LuSpringJoint);
             LuLine.positionCount = 0;
             Lurb.mass = 1;
-            Lurb.drag = 0;
+            Lurb.linearDamping = 0;
             Luggage.transform.parent = null;
         }
         transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(targetXAngle, this.transform.localEulerAngles.y, targetYAngle), Time.deltaTime * 10);

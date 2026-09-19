@@ -6,28 +6,25 @@ using UnityEngine;
 public class Boomgame : MonoBehaviour
 {
     Rigidbody rb;
-    MeshCollider col;
+    Collider col;
     float volume;
 
     public int HP;
     private int HPMax;
 
     private int kakaku;
+
+    private const float hpMultiplier = 1.25f;
     // Start is called before the first frame update
-    void Start()
+void Start()
     {
-        rb = gameObject.AddComponent(typeof(Rigidbody)) as Rigidbody;
-        col = gameObject.GetComponent<MeshCollider>();
-        col.convex = true;
-        rb.SetDensity(1f);
-        volume = rb.mass;
-        HP = (int)(volume * 0.5f);
-        HPMax = (int)(volume * 0.5f);
+        col = gameObject.GetComponentInChildren<Collider>();
+        Bounds bounds = col.bounds;
+        volume = bounds.size.x * bounds.size.y * bounds.size.z;
+        HP = (int)(volume * 0.5f * hpMultiplier);
+        HPMax = (int)(volume * 0.5f * hpMultiplier);
         kakaku = (int)volume * 10000;
-        rb.useGravity = false;
         print(volume);
-        col.convex = false;
-        Destroy(rb);
     }
 
     // Update is called once per frame

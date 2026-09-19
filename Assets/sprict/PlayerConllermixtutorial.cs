@@ -100,7 +100,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             Speedlimit = true;
             rb.mass = PlayerMass;
-            rb.drag = PlayerDrag;
+            rb.linearDamping = PlayerDrag;
             DroneDown = true;
             Invoke(nameof(UPstop), 0.3f);
         }
@@ -113,7 +113,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             Speedlimit = true;
             rb.mass = PlayerMass;
-            rb.drag = PlayerDrag;
+            rb.linearDamping = PlayerDrag;
             Invoke(nameof(UPstop), 0.3f);
         }
         if (Input.GetKeyDown(KeyCode.F))//�J�����֘A
@@ -203,7 +203,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
     void UPstop()//DroneUp stop
     {
         rb.useGravity = false;
-        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
     }
     private void FixedUpdate()
     {
@@ -234,7 +234,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         targetYAngle = Mathf.Clamp(targetYAngle, -AngleMax, AngleMax);
         if (Speedlimit == true)//���x����
         {
-            rb.velocity = Vector3.ClampMagnitude(rb.velocity, SpeedMax);
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, SpeedMax);
 
         }
         if (vertical2 <= -0.01f)//ControllerUP
@@ -247,7 +247,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
             DroneDown = false;
         }
@@ -255,7 +255,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed * vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle += Time.deltaTime * KaitenSpeed * vertical;
             AngleXOK = false;
         }
@@ -263,7 +263,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed * -vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle -= Time.deltaTime * KaitenSpeed * -vertical;
             AngleXOK = false;
         }
@@ -271,7 +271,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed * -horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle += Time.deltaTime * KaitenSpeed * -horizontal;
             AngleYOK = false;
         }
@@ -279,7 +279,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed * horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle -= Time.deltaTime * KaitenSpeed * horizontal;
             AngleYOK = false;
         }
@@ -294,7 +294,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         }
         if (vertical2! <= 0.5f)
         {
-            rb.drag = 2;
+            rb.linearDamping = 2;
         }
         if (Input.GetKey(KeyCode.Space))
         {
@@ -305,35 +305,35 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
         }
         if (Input.GetKey(KeyCode.W)) //�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle += Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.S))//�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle -= Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.A))//�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle += Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.D))//�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle -= Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.E))
@@ -349,7 +349,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
         {
             //if (rb.velocity.magnitude > 0)
             {
-                rb.drag = PlayerDrag;
+                rb.linearDamping = PlayerDrag;
             }
         }
         if (Input.GetKey("joystick button 0") || Input.GetKey(KeyCode.R) || buttonDownFlag == true)
@@ -362,7 +362,7 @@ public class PlayerConllermixtutorial : MonoBehaviour
             Destroy(LuSpringJoint);
             LuLine.positionCount = 0;
             Lurb.mass = 1;
-            Lurb.drag = 0;
+            Lurb.linearDamping = 0;
             GoalYazirusi.Goalsarch = false;
             Luggage.gameObject.GetComponent<TestLuggega>().JointOK = true;
             Luggage.transform.parent = null;

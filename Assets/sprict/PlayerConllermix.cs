@@ -122,7 +122,7 @@ public class PlayerConllermix : MonoBehaviour
         touchUI.SetActive(false);
         konpasu.SetActive(true);
         rainning = false;
-        _prevelcity = rb.velocity.magnitude;
+        _prevelcity = rb.linearVelocity.magnitude;
         /*if(KazeOK == true)
         {
             KazeX = Random.Range(-Kazeadd,Kazeadd);//X��������
@@ -155,7 +155,7 @@ public class PlayerConllermix : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        velocity = rb.velocity.magnitude;
+        velocity = rb.linearVelocity.magnitude;
         //print(Time.timeScale);
         //print(rb.velocity.magnitude);
         Player1HPtext.text = "HP" + PlayerHP + "/" + PlayerMax;
@@ -206,11 +206,11 @@ public class PlayerConllermix : MonoBehaviour
             rb.mass = PlayerMass;
             if(rainning == true)
             {
-                rb.drag = PlayerDrag/0.9f;
+                rb.linearDamping = PlayerDrag/0.9f;
             }
             else
             {
-                rb.drag = PlayerDrag;       
+                rb.linearDamping = PlayerDrag;       
             }
             DroneDown = true;
             Invoke(nameof(UPstop), 0.3f);
@@ -224,14 +224,14 @@ public class PlayerConllermix : MonoBehaviour
         {
             Speedlimit = true;
             rb.mass = PlayerMass;
-            rb.drag = PlayerDrag;
+            rb.linearDamping = PlayerDrag;
             if(rainning == true)
             {
-                rb.drag = PlayerDrag/0.9f;
+                rb.linearDamping = PlayerDrag/0.9f;
             }
             else
             {
-                rb.drag = PlayerDrag;
+                rb.linearDamping = PlayerDrag;
             }
             Invoke(nameof(UPstop), 0.3f);
         }
@@ -303,11 +303,14 @@ public class PlayerConllermix : MonoBehaviour
             PlayerHP =0;
             rb.useGravity = true;
             rb.freezeRotation = false;
-            rb.drag = 0f;
+            rb.linearDamping = 0f;
             rb.mass = 1000;
             if(particlecount == 0)
             {
-                audioSource.PlayOneShot(boomon);
+                if (audioSource != null && boomon != null)
+                {
+                    audioSource.PlayOneShot(boomon);
+                }
                 if (timeattack == true)
                 {
                     Instantiate(boomhani, this.transform.position, this.transform.rotation, this.transform);
@@ -353,7 +356,7 @@ public class PlayerConllermix : MonoBehaviour
                 rb.freezeRotation = true;
                 rb.useGravity = false;
                 rb.mass = PlayerMass;
-                rb.drag = PlayerDrag; 
+                rb.linearDamping = PlayerDrag; 
                 PlayerHP = PlayerMax;
                 deathtime = deathtimeMax;
                 particlecount = 0;
@@ -364,18 +367,7 @@ public class PlayerConllermix : MonoBehaviour
             }
             if(Input.anyKey)
             {
-                Luggage = transform.Find("Luggage(Clone)").gameObject;
-                testLuggega = GetComponent<TestLuggega>();
-                Lurb = Luggage.GetComponent<Rigidbody>();
-                LuLine = Luggage.GetComponent<LineRenderer>();
-                LuSpringJoint = Luggage.GetComponent<SpringJoint>();
-                Destroy(LuSpringJoint);
-                LuLine.positionCount = 0;
-                Lurb.mass = 1;
-                Lurb.drag = 0;
-                GoalYazirusi.Goalsarch = false;
-                Luggage.gameObject.GetComponent<TestLuggega>().JointOK = true;
-                Luggage.transform.parent = null;
+                ReleaseCurrentCargo(false);
             }
             
             
@@ -413,7 +405,10 @@ public class PlayerConllermix : MonoBehaviour
         {
             attackcount++;
             Invoke(nameof(PlayerHPmainas), 0.01f);
-            audioSource.PlayOneShot(attacon);
+            if (audioSource != null && attacon != null)
+            {
+                audioSource.PlayOneShot(attacon);
+            }
             ParticleSystem newParticle = Instantiate(atacck);
             newParticle.transform.position = this.transform.position;
             newParticle.transform.localRotation = this.transform.rotation;
@@ -423,21 +418,15 @@ public class PlayerConllermix : MonoBehaviour
         }
         if((collision.gameObject.tag == "Luggage" || collision.gameObject.tag == "Car" || collision.gameObject.tag == "Bigthings" || collision.gameObject.tag == "Tree" || collision.gameObject.tag == "Smallthings") && collision.transform.parent == null)
         {
-            audioSource.PlayOneShot(chatchon);
+            if (audioSource != null && chatchon != null)
+            {
+                audioSource.PlayOneShot(chatchon);
+            }
         }
         if (collision.gameObject.tag == "Tama")
         {
             print("Okatari");
-            Luggage = transform.Find("Box_2(Clone)").gameObject;
-            testLuggega = GetComponent<TestLuggega>();
-            Lurb = Luggage.GetComponent<Rigidbody>();
-            LuLine = Luggage.GetComponent<LineRenderer>();
-            LuSpringJoint = Luggage.GetComponent<SpringJoint>();
-            Destroy(LuSpringJoint);
-            LuLine.positionCount = 0;
-            Lurb.mass = 1;
-            Lurb.drag = 0;
-            Luggage.transform.parent = null;
+            ReleaseCurrentCargo(false);
         }
         if(collision.gameObject.tag == "Luggage")
         {
@@ -470,7 +459,7 @@ public class PlayerConllermix : MonoBehaviour
     void UPstop()//DroneUp stop
     {
         rb.useGravity = false;
-        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
     }
     private void FixedUpdate()
     {
@@ -508,7 +497,7 @@ public class PlayerConllermix : MonoBehaviour
         }
         if (Speedlimit == true)//���x����
         {
-            rb.velocity = Vector3.ClampMagnitude(rb.velocity, SpeedMax);
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, SpeedMax);
 
         }
         if (vertical2 <= -0.01f)//ControllerUP
@@ -521,7 +510,7 @@ public class PlayerConllermix : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
             DroneDown = false;
         }
@@ -529,7 +518,7 @@ public class PlayerConllermix : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed * vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle += Time.deltaTime * KaitenSpeed * vertical;
             AngleXOK = false;
         }
@@ -537,7 +526,7 @@ public class PlayerConllermix : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed * -vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle -= Time.deltaTime * KaitenSpeed * -vertical;
             AngleXOK = false;
         }
@@ -545,7 +534,7 @@ public class PlayerConllermix : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed * -horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle += Time.deltaTime * KaitenSpeed * -horizontal;
             AngleYOK = false;
         }
@@ -553,7 +542,7 @@ public class PlayerConllermix : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed * horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle -= Time.deltaTime * KaitenSpeed * horizontal;
             AngleYOK = false;
         }
@@ -568,7 +557,7 @@ public class PlayerConllermix : MonoBehaviour
         }
         if (vertical2! <= 0.5f)
         {
-            rb.drag = 2;
+            rb.linearDamping = 2;
         }
         if (Input.GetKey(KeyCode.Space))
         {
@@ -579,35 +568,35 @@ public class PlayerConllermix : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
         }
         if (Input.GetKey(KeyCode.W)) //�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle += Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.S))//�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetXAngle -= Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.A))//�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle += Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.D))//�L�[�{�[�h
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
             targetYAngle -= Time.deltaTime * KaitenSpeed;
         }
         if (Input.GetKey(KeyCode.E))
@@ -623,24 +612,12 @@ public class PlayerConllermix : MonoBehaviour
         {
             //if (rb.velocity.magnitude > 0)
             {
-                rb.drag = PlayerDrag;
+                rb.linearDamping = PlayerDrag;
             }
         }
-        if (Input.GetKey("joystick button 0") || Input.GetKey(KeyCode.R) || buttonDownFlag == true)
+        if (Input.GetKeyDown("joystick button 0") || Input.GetKeyDown(KeyCode.R) || buttonDownFlag == true)
         {
-            Luggage = transform.Find("Luggage(Clone)").gameObject;
-            testLuggega = GetComponent<TestLuggega>();
-            Lurb = Luggage.GetComponent<Rigidbody>();
-            LuLine = Luggage.GetComponent<LineRenderer>();
-            LuSpringJoint = Luggage.GetComponent<SpringJoint>();
-            Destroy(LuSpringJoint);
-            LuLine.positionCount = 0;
-            Lurb.mass = 1;
-            Lurb.drag = 0;
-            GoalYazirusi.Goalsarch = false;
-            Luggage.gameObject.GetComponent<TestLuggega>().JointOK = true;
-            Luggage.transform.parent = null;
-            audioSource.PlayOneShot(releaseon);
+            ReleaseCurrentCargo(true);
         }
         if(Input.GetKey(KeyCode.Q) || Input.GetKey(KeyCode.W) ||Input.GetKey(KeyCode.E) ||Input.GetKey(KeyCode.R) ||Input.GetKey(KeyCode.A) ||Input.GetKey(KeyCode.S) ||Input.GetKey(KeyCode.D) ||Input.GetKey(KeyCode.F) ||Input.GetKey(KeyCode.Space) ||Input.GetKey(KeyCode.LeftShift) ||Input.GetKey("joystick button 0"))
         {
@@ -654,6 +631,22 @@ public class PlayerConllermix : MonoBehaviour
         Time.timeScale = 1;
         AudioCtl.UnPause();
     }
+
+    private void ReleaseCurrentCargo(bool playSound)
+    {
+        TestLuggega cargo = TestLuggega.CurrentCarried;
+        if (cargo == null || cargo.transform.parent != transform)
+        {
+            return;
+        }
+
+        cargo.ReleaseCargo();
+        if (playSound && audioSource != null && releaseon != null)
+        {
+            audioSource.PlayOneShot(releaseon);
+        }
+    }
+
     public void Escin()
     {
         Time.timeScale = 0;

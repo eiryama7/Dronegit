@@ -12,14 +12,16 @@ public class fps : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (FPS == null) { enabled = false; return; }
         FrameCount = 0;
-        PrevTime = 0.0f;
+        PrevTime = Time.realtimeSinceStartup;
         FPS.enabled = false;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (FPS == null) { enabled = false; return; }
         if (Input.GetKey(KeyCode.X) && Input.GetKey(KeyCode.LeftControl))
         {
             FPS.enabled = true;

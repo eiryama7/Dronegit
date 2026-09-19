@@ -138,7 +138,7 @@ public class SystemController : MonoBehaviour
                 "\n" + Deathtime1.ToString("F0") + "秒";
                 rbPlayer1.useGravity = true;
                 rbPlayer1.freezeRotation = false;
-                rbPlayer1.drag = 0f;
+                rbPlayer1.linearDamping = 0f;
                 rbPlayer1.mass = 100f;
                 Deathtime1 -= Time.deltaTime;
                 particlecount1++;
@@ -159,7 +159,7 @@ public class SystemController : MonoBehaviour
                     "\n" + Deathtime2.ToString("F0") + "秒";
                 rbPlayer2.useGravity = true;
                 rbPlayer2.freezeRotation = false;
-                rbPlayer2.drag = 0;
+                rbPlayer2.linearDamping = 0;
                 rbPlayer2.mass = 100;
                 Deathtime2 -= Time.deltaTime;
                 particlecount2++;
@@ -182,7 +182,7 @@ public class SystemController : MonoBehaviour
                     rbPlayer1.freezeRotation = true;
                     rbPlayer1.useGravity = false;
                     rbPlayer1.mass = 1;
-                    rbPlayer1.drag = 2;
+                    rbPlayer1.linearDamping = 2;
                     PlayerContllerKeyboard.PlayerHP = 3;
                     Deathtime1 = 1;
                     Player1GameObject.transform.rotation = Quaternion.Euler(0, -90, 0);
@@ -202,7 +202,7 @@ public class SystemController : MonoBehaviour
                     rbPlayer2.freezeRotation = true;
                     rbPlayer2.useGravity = false;
                     rbPlayer2.mass = 1;
-                    rbPlayer2.drag = 2;
+                    rbPlayer2.linearDamping = 2;
                     PlayerControllerstick.PlayerHP = 3;
                     Deathtime2 = 10;
                     Player2GameObject.transform.rotation = Quaternion.Euler(0, 180, 0);

@@ -64,7 +64,7 @@ public class PlayerControllerstick : MonoBehaviour
         float horizontal2 = Input.GetAxis("Horizontal2");
         if (Speedlimit == true)//���x����
         {
-            rb.velocity = Vector3.ClampMagnitude(rb.velocity, SpeedMax);
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, SpeedMax);
 
         }
         if (vertical2 == 0 && DroneUP == false)//�R���g���[���[�㏸
@@ -77,7 +77,7 @@ public class PlayerControllerstick : MonoBehaviour
         {
             Speedlimit = true;
             rb.mass = 1;
-            rb.drag = 2;
+            rb.linearDamping = 2;
             DroneDown = true;
             Invoke(nameof(UPstop), 0.3f);
         }
@@ -124,7 +124,7 @@ public class PlayerControllerstick : MonoBehaviour
                 "\n" + deathtimer.ToString("F0") + "秒";
             rb.useGravity = true;
             rb.freezeRotation = false;
-            rb.drag = 0f;
+            rb.linearDamping = 0f;
             rb.mass = 100;
             ParaticlKai++;
             deathtimer -= Time.deltaTime;
@@ -147,7 +147,7 @@ public class PlayerControllerstick : MonoBehaviour
                 rb.freezeRotation = true;
                 rb.useGravity = false;
                 rb.mass = 1;
-                rb.drag = 2;
+                rb.linearDamping = 2;
                 PlayerHP = 3;
                 deathtimer = 10;
                 this.transform.rotation = Quaternion.Euler(0, 180, 0);
@@ -175,7 +175,7 @@ public class PlayerControllerstick : MonoBehaviour
             Destroy(LuSpringJoint);
             LuLine.positionCount = 0;
             Lurb.mass = 1;
-            Lurb.drag = 0;
+            Lurb.linearDamping = 0;
             Luggage.transform.parent = null;
         }
     }
@@ -192,7 +192,7 @@ public class PlayerControllerstick : MonoBehaviour
     void UPstop()//DroneUp stop
     {
         rb.useGravity = false;
-        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
     }
     private void FixedUpdate()
     {
@@ -213,7 +213,7 @@ public class PlayerControllerstick : MonoBehaviour
         {
             rb.useGravity = true;
             rb.mass = 10;
-            rb.drag = 0.1f;
+            rb.linearDamping = 0.1f;
             Speedlimit = false;
             DroneDown = false;
         }
@@ -221,8 +221,8 @@ public class PlayerControllerstick : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.forward);
             rb.AddForce(localMovement * Speed * vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetXAngle += Time.deltaTime * KaitenSpeed * vertical;
             AngleXOK = false;
@@ -231,8 +231,8 @@ public class PlayerControllerstick : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.back);
             rb.AddForce(localMovement * Speed * -vertical);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetXAngle -= Time.deltaTime * KaitenSpeed * -vertical;
             AngleXOK = false;
@@ -241,8 +241,8 @@ public class PlayerControllerstick : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.left);
             rb.AddForce(localMovement * Speed * -horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetYAngle += Time.deltaTime * KaitenSpeed * -horizontal;
             AngleYOK = false;
@@ -251,8 +251,8 @@ public class PlayerControllerstick : MonoBehaviour
         {
             Vector3 localMovement = transform.TransformDirection(Vector3.right);
             rb.AddForce(localMovement * Speed * horizontal);
-            rb.AddForce(rb.velocity.x, -0.1f, rb.velocity.z);
-            rb.drag = 0.2f;
+            rb.AddForce(rb.linearVelocity.x, -0.1f, rb.linearVelocity.z);
+            rb.linearDamping = 0.2f;
             Speedlimit = true;
             targetYAngle -= Time.deltaTime * KaitenSpeed * horizontal;
             AngleYOK = false;
@@ -268,7 +268,7 @@ public class PlayerControllerstick : MonoBehaviour
         }
         if (vertical2! <= 0.5f)
         {
-            rb.drag = 2;
+            rb.linearDamping = 2;
         }
         if (Input.GetKey("joystick button 0"))
         {
@@ -280,7 +280,7 @@ public class PlayerControllerstick : MonoBehaviour
             Destroy(LuSpringJoint);
             LuLine.positionCount = 0;
             Lurb.mass = 1;
-            Lurb.drag = 0;
+            Lurb.linearDamping = 0;
             Luggage.transform.parent = null;
         }
         transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(targetXAngle, this.transform.localEulerAngles.y, targetYAngle), Time.deltaTime * 10);

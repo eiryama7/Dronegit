@@ -5,35 +5,41 @@ EditorUserSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 4
   m_ConfigSettings:
+    QuickInstaller_com.unity.purchasing_installRecorded:
+      value: 2550581500
+      flags: 0
+    QuickInstaller_com.unity.services.levelplay_installRecorded:
+      value: 2550581500
+      flags: 0
     RecentlyUsedSceneGuid-0:
-      value: 0052570200010a0e0b080e75437a06444515197c747d71637d7e1c61b2b96469
-      flags: 0
-    RecentlyUsedSceneGuid-1:
-      value: 0701515f54570c5e590b5b75417b5e4412151a727e7b20337d2a4c66e3e2306e
-      flags: 0
-    RecentlyUsedSceneGuid-2:
-      value: 5b55525456540a0e080b0e7645770914154f1c2e7c7a77607c2f1e6ab4e66168
-      flags: 0
-    RecentlyUsedSceneGuid-3:
       value: 5a5005020650500c5f5f097311250d4445161b7d78292569747a1961b1e3603e
       flags: 0
-    RecentlyUsedSceneGuid-4:
+    RecentlyUsedSceneGuid-1:
       value: 055506545656510a58575e7212730d4440164c2b7d7174652b7a4d62bae26560
       flags: 0
-    RecentlyUsedSceneGuid-5:
+    RecentlyUsedSceneGuid-2:
       value: 5501500257505d090e08592043725e44144e1b722f2b76337c284a62e3e1606f
       flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-3:
       value: 0009015752570f09550a0a2314270a4413151b282a7f7f62782b1f31e4b0366f
       flags: 0
-    RecentlyUsedSceneGuid-7:
+    RecentlyUsedSceneGuid-4:
       value: 0709510057575e5f5b0b5c7644770e421515407f792e7235797b4d67b3e26769
       flags: 0
-    RecentlyUsedSceneGuid-8:
+    RecentlyUsedSceneGuid-5:
+      value: 5554525307055a0c5557542411775c43401548782a7e27652c7f4f35e1b1603e
+      flags: 0
+    RecentlyUsedSceneGuid-6:
       value: 56080350560451035e5b0d7516270844134f4d78797f2462287a1c32bbe46c6d
       flags: 0
-    RecentlyUsedSceneGuid-9:
+    RecentlyUsedSceneGuid-7:
+      value: 0701515f54570c5e590b5b75417b5e4412151a727e7b20337d2a4c66e3e2306e
+      flags: 0
+    RecentlyUsedSceneGuid-8:
       value: 5a070d53575450035e5a0e7646765c44434f49297d782068747f4832b4b0306a
+      flags: 0
+    RecentlyUsedSceneGuid-9:
+      value: 57020651000508590e585f7644770f49174f4d2979717236292c1e65e7e1356a
       flags: 0
     RecentlyUsedScenePath-0:
       value: 22424703114646680e0b0227036c6c111b07142f1f2b233e2867083debf42d
@@ -75,3 +81,4 @@ EditorUserSettings:
   m_VCAllowAsyncUpdate: 1
   m_VCScanLocalPackagesOnConnect: 1
   m_ArtifactGarbageCollection: 1
+  m_CompressAssetsOnImport: 1

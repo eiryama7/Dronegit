@@ -1,0 +1,13 @@
+{
+  "name": "DroneExpress.Online.Editor",
+  "rootNamespace": "DroneExpress.Online.Editor",
+  "references": [
+    "DroneExpress.Online",
+    "Unity.Netcode.Runtime",
+    "Unity.Pipeline"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

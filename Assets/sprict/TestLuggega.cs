@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class TestLuggega : MonoBehaviour
 {
+    public static TestLuggega CurrentCarried { get; private set; }
+
     Rigidbody rb;
     SpringJoint SpringJoint;
     Rigidbody rbPlayer;
@@ -27,6 +29,15 @@ public class TestLuggega : MonoBehaviour
     public bool liveing = true;
     AudioClip chachon;
     [SerializeField]bool death = false;
+
+    public LuggageSpecialCondition CurrentCondition { get; private set; } = LuggageSpecialCondition.None;
+    public int ConditionOrderId { get; private set; }
+    public float ConditionQuality { get; private set; } = 1f;
+    public float CurrentCarryMass { get; private set; }
+
+    private float originalMass = 1f;
+
+    private const float hpMultiplier = 1.25f;
 
     private GameObject thisboomhani;
 
@@ -70,24 +81,35 @@ public class TestLuggega : MonoBehaviour
         line.startWidth = 0.125f;
         line.endWidth = 0.125f;
         line.positionCount = 0;
-        Player = GameObject.Find("Player");
+        Player = GameObject.FindGameObjectWithTag("Player");
         line.material = new Material(Shader.Find("Sprites/Default"));
         line.startColor = new Color(0.5333333333333333f,0.4f, 0.2666666666666667f);
         line.endColor = new Color(0.5333333333333333f,0.4f, 0.2666666666666667f);
-        rb.mass = 1;
-        rb.drag = 0;
-        rb.angularDrag = 0.05f;
-        _prevelcity = rb.velocity.magnitude;
-        rb.SetDensity(1f);
-        volume = rb.mass;
-        //print(rb.mass);
-        HP = rb.mass * 10;
-        HPMax = rb.mass * 10;
-        thiskakau = (int)HPMax * 10000;
+        rb.linearDamping = 0;
+        rb.angularDamping = 0.05f;
+        _prevelcity = rb.linearVelocity.magnitude;
+        Collider col = this.gameObject.GetComponent<Collider>();
+        if (col != null)
+        {
+            Bounds bounds = col.bounds;
+            volume = bounds.size.x * bounds.size.y * bounds.size.z;
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + " にColliderがないため、荷物質量の既定値を使用します。", gameObject);
+            volume = 1f;
+        }
+        rb.mass = volume;
+        originalMass = Mathf.Max(0.01f, rb.mass);
+        CurrentCarryMass = originalMass;
+        float baseHP = rb.mass * 10;
+        thiskakau = (int)baseHP * 10000;
+        HP = baseHP * hpMultiplier;
+        HPMax = baseHP * hpMultiplier;
         if(thisbox == true)
         {
-            HP = 1000;
-            HPMax = 1000;
+            HP = 1000 * hpMultiplier;
+            HPMax = 1000 * hpMultiplier;
         }
 
         SpringJoint = this.gameObject.AddComponent<SpringJoint>();
@@ -99,32 +121,19 @@ public class TestLuggega : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        velocity = rb.velocity.magnitude;
-        if (line.positionCount == 2)
+        velocity = rb.linearVelocity.magnitude;
+        if (line.positionCount == 2 && Player != null)
         {
             line.SetPosition(0, this.transform.position);
             line.SetPosition(1, Player.transform.position);
         }
-        if (Input.GetKey(KeyCode.R) && JointOK == false || Input.GetKey("joystick button 0") && JointOK == false)
-        {
-            JointOK = true;
-            //Destroy(SpringJoint);
-            //line.positionCount = 0;
-            // rb.mass = 1;
-            // rb.drag = 0;
-        }
         _prevelcity = velocity;
         if (HP <= 0)
         {
-            line.positionCount = 0;
-            rb.mass = 1;
-            rb.drag = 0;
-            JointOK = true;
-            transform.parent = null;
-            Destroy(SpringJoint);
+            ReleaseCargo();
             print("death");
             //PlayerのGoalyazirusiのGoalsarchをfalseにする
-            if(thisbox == false)
+            if(thisbox == false && Player != null)
             {
                 Player.SendMessage("Goaldecide");
             }
@@ -149,39 +158,14 @@ public class TestLuggega : MonoBehaviour
 
         if (thisbox == true)
         {
-            HP = 1000;
+            HP = 1000 * hpMultiplier;
         }
     }
     private void OnCollisionStay(Collision collision)
     {
         if (collision.gameObject.tag == "Player" && JointOK == true)
         {
-            if(this.gameObject.GetComponent<SpringJoint>() == null)
-            {
-                SpringJoint = this.gameObject.AddComponent<SpringJoint>();
-            }
-            //SpringJoint = this.gameObject.AddComponent<SpringJoint>();
-            rbPlayer = collision.gameObject.GetComponent<Rigidbody>();
-            SpringJoint.connectedBody = rbPlayer;
-            SpringJoint.autoConfigureConnectedAnchor = false;
-            SpringJoint.spring = 5;
-            JointOK = false;
-            SpringJoint.maxDistance = maxDistancethings;
-            SpringJoint.enableCollision = true;
-            Player = GameObject.Find(collision.gameObject.name);
-            this.transform.parent = Player.gameObject.transform;
-            line.positionCount = 2;
-            line.SetPosition(0, this.transform.position);
-            line.SetPosition(1, Player.transform.position);
-            rb.mass = 0.05f;
-            rb.drag = 2;
-            audioSource.PlayOneShot(chachon);
-
-            GoalYazirusi.Goalsarch = true;
-            Player.SendMessage("Goaldecide");
-            SpringJoint.connectedAnchor = new Vector3(-2.095476e-09f,5.99026677e-08f,-2.38418551e-07f);  
-            SpringJoint.anchor = new Vector3(0, 0.5f, 0); 
-
+            AttachToPlayer(collision.gameObject);
         }
         if(Dodaithimg == true && this.gameObject.GetComponent<SpringJoint>() == null)
         {
@@ -216,6 +200,7 @@ public class TestLuggega : MonoBehaviour
             {
                 HP -= _prevelcity;
             }
+            ApplyFragileImpact(_prevelcity);
             //print(Speed + "で衝突した");
         }
     }
@@ -223,15 +208,10 @@ public class TestLuggega : MonoBehaviour
     {
             if (HP <= 0)
             {
-                line.positionCount = 0;
-                rb.mass = 1;
-                rb.drag = 0;
-                JointOK = true;
-                transform.parent = null;
-                Destroy(SpringJoint);
+                ReleaseCargo();
                 print("death");
                 //PlayerのGoalyazirusiのGoalsarchをfalseにする
-                if(thisbox == false)
+                if(thisbox == false && Player != null)
                 {
                     Player.SendMessage("Goaldecide");
                 }
@@ -274,5 +254,131 @@ public class TestLuggega : MonoBehaviour
                 HP = 0;
                 particlecount++;*/
             }
+    }
+
+    private void AttachToPlayer(GameObject playerObject)
+    {
+        rbPlayer = playerObject.GetComponent<Rigidbody>();
+        if (rbPlayer == null)
+        {
+            return;
+        }
+
+        SpringJoint = GetComponent<SpringJoint>();
+        if (SpringJoint == null)
+        {
+            SpringJoint = gameObject.AddComponent<SpringJoint>();
+        }
+
+        Player = playerObject;
+        ApplyActiveCondition();
+
+        SpringJoint.connectedBody = rbPlayer;
+        SpringJoint.autoConfigureConnectedAnchor = false;
+        SpringJoint.spring = CurrentCondition == LuggageSpecialCondition.Heavy ? 3f : 5f;
+        SpringJoint.maxDistance = maxDistancethings;
+        SpringJoint.enableCollision = true;
+        SpringJoint.connectedAnchor = new Vector3(-2.095476e-09f, 5.99026677e-08f, -2.38418551e-07f);
+        SpringJoint.anchor = new Vector3(0, 0.5f, 0);
+
+        JointOK = false;
+        transform.parent = Player.transform;
+        line.positionCount = 2;
+        line.SetPosition(0, transform.position);
+        line.SetPosition(1, Player.transform.position);
+
+        if (CurrentCondition == LuggageSpecialCondition.Heavy && Carryinformation.Current != null)
+        {
+            CurrentCarryMass = Carryinformation.Current.HeavyCarryMass;
+        }
+        else
+        {
+            CurrentCarryMass = 0.05f;
+        }
+
+        rb.mass = CurrentCarryMass;
+        rb.linearDamping = 2f;
+        if (chachon != null)
+        {
+            audioSource.PlayOneShot(chachon);
+        }
+
+        CurrentCarried = this;
+        GoalYazirusi.Goalsarch = true;
+        Player.SendMessage("Goaldecide", SendMessageOptions.DontRequireReceiver);
+        Carryinformation.NotifyCargoPicked(this);
+    }
+
+    private void ApplyActiveCondition()
+    {
+        if (Carryinformation.TryGetActiveCondition(gameObject, out LuggageSpecialCondition condition, out int orderId))
+        {
+            if (ConditionOrderId != orderId)
+            {
+                ConditionQuality = 1f;
+            }
+            CurrentCondition = condition;
+            ConditionOrderId = orderId;
+            return;
+        }
+
+        CurrentCondition = LuggageSpecialCondition.None;
+        ConditionOrderId = 0;
+        ConditionQuality = 1f;
+    }
+
+    public void ReleaseCargo()
+    {
+        if (line != null)
+        {
+            line.positionCount = 0;
+        }
+
+        if (rb != null)
+        {
+            rb.mass = originalMass;
+            rb.linearDamping = 0f;
+        }
+        CurrentCarryMass = originalMass;
+        JointOK = true;
+        transform.parent = null;
+
+        SpringJoint activeJoint = GetComponent<SpringJoint>();
+        if (activeJoint != null)
+        {
+            Destroy(activeJoint);
+        }
+        SpringJoint = null;
+
+        if (CurrentCarried == this)
+        {
+            CurrentCarried = null;
+        }
+        GoalYazirusi.Goalsarch = false;
+    }
+
+    private void ApplyFragileImpact(float impactSpeed)
+    {
+        if (CurrentCondition != LuggageSpecialCondition.Fragile || Carryinformation.Current == null)
+        {
+            return;
+        }
+
+        float excessSpeed = impactSpeed - Carryinformation.Current.FragileImpactThreshold;
+        if (excessSpeed <= 0f)
+        {
+            return;
+        }
+
+        float qualityLoss = excessSpeed * Carryinformation.Current.FragileDamagePerSpeed;
+        ConditionQuality = Mathf.Max(Carryinformation.Current.MinimumConditionRewardRate, ConditionQuality - qualityLoss);
+    }
+
+    private void OnDestroy()
+    {
+        if (CurrentCarried == this)
+        {
+            CurrentCarried = null;
+        }
     }
 }

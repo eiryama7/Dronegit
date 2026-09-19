@@ -14,7 +14,7 @@ public class taisekikeisan : MonoBehaviour
     void Start()
     {
         rb = gameObject.AddComponent(typeof(Rigidbody)) as Rigidbody;
-        _prevelcity = rb.velocity.magnitude;
+        _prevelcity = rb.linearVelocity.magnitude;
         rb.SetDensity(1f);
         volume = rb.mass;
         print(rb.mass);
@@ -24,7 +24,7 @@ public class taisekikeisan : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        velocity = rb.velocity.magnitude;
+        velocity = rb.linearVelocity.magnitude;
         _prevelcity = velocity;
     }
     private void OnCollisionEnter(Collision collision)

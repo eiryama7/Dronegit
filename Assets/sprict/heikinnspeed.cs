@@ -13,13 +13,13 @@ public class heikinnspeed : MonoBehaviour
     void Start()
     {
         rb = this.gameObject.GetComponent<Rigidbody>();
-        _prevelcity = rb.velocity.magnitude;
+        _prevelcity = rb.linearVelocity.magnitude;
     }
 
     // Update is called once per frame
     void Update()
     {
-        velocity = rb.velocity.magnitude;
+        velocity = rb.linearVelocity.magnitude;
         //print(velocity);
         _prevelcity = velocity;
         if (Input.GetKeyDown(KeyCode.T))

@@ -1,0 +1,15 @@
+{
+  "scene": "ALPINE_EXPRESS",
+  "goals": 126,
+  "goal_footprint_samples": 1134,
+  "goal_issues": [],
+  "maximum_floor_gap": 0.1,
+  "random_spawn_samples": 1681,
+  "random_spawn_misses": [],
+  "geometry_above_spawn": [],
+  "mesh_objects": 3111,
+  "triangles": 81214,
+  "cargo": 42,
+  "export_meshes": 500,
+  "export_objects": 651
+}
