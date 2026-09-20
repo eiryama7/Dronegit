@@ -36,7 +36,10 @@ namespace DroneExpress.Online
         public const float RespawnSeconds = 5f;
         public const float RespawnInvulnerabilitySeconds = 2f;
         public const float DamageCooldownSeconds = 0.75f;
-        public const float FireCooldownSeconds = 0.5f;
+        public const float FireCooldownSeconds = 0.8f;
+        public const float HitSlowSeconds = 0.8f;
+        public const float HitMoveScale = 0.5f;
+        public const float ProjectileRadius = 0.35f;
         public const float ProjectileLifetimeSeconds = 3f;
         public const float DisconnectGraceSeconds = 30f;
 

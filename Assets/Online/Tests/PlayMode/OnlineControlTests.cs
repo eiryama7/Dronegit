@@ -11,6 +11,47 @@ public sealed class OnlineControlTests : InputTestFixture
     public void ResetInput() { OnlineControlInput.ClearTestInput(); OnlineTouchInput.Reset(); }
 
     [Test]
+    public void BothDronesFreezeAllPhysicsRotationButStillAcceptYawInput()
+    {
+        var assets = Resources.Load<OnlineNetworkAssets>("OnlineNetworkAssets");
+        foreach (var prefab in new[] { assets.PlayerOnePrefab, assets.PlayerTwoPrefab })
+        {
+            Assert.That(prefab.GetComponent<Rigidbody>().constraints & RigidbodyConstraints.FreezeRotation,
+                Is.EqualTo(RigidbodyConstraints.FreezeRotation), "saved prefab " + prefab.name);
+            var drone = Object.Instantiate(prefab);
+            try
+            {
+                var body = drone.GetComponent<Rigidbody>();
+                Assert.That(body.constraints & RigidbodyConstraints.FreezeRotation, Is.EqualTo(RigidbodyConstraints.FreezeRotation));
+                var before = drone.transform.rotation;
+                var motor = new SceneOneFlightMotor();
+                motor.Reset(body);
+                motor.Step(body, new OnlineControlState(0, 0, 1, 0, false, false, false, false), .02f, 0);
+                Assert.That(Quaternion.Angle(before, drone.transform.rotation), Is.GreaterThan(.1f), "intentional yaw must still work");
+            }
+            finally { Object.DestroyImmediate(drone); }
+        }
+    }
+
+    [Test]
+    public void ResultPanelShowsLocalVictoryAndBothScores()
+    {
+        var drone = Object.Instantiate(Resources.Load<OnlineNetworkAssets>("OnlineNetworkAssets").PlayerTwoPrefab);
+        OnlineMatchControls controls = null;
+        try
+        {
+            controls = OnlineMatchControls.Create(drone.GetComponent<OnlinePlayerController>());
+            OnlineTouchInput.Slow = true;
+            controls.PresentResult(1, 1, 300, 100);
+            var labels = controls.GetComponentsInChildren<TMPro.TMP_Text>();
+            Assert.That(System.Array.Exists(labels, label => label.name == "ResultTitle" && label.text == "あなたの勝利！"), Is.True);
+            Assert.That(System.Array.Exists(labels, label => label.name == "ResultScores" && label.text == "あなた　300 点\n相手　100 点"), Is.True);
+            Assert.That(OnlineTouchInput.Slow, Is.False);
+        }
+        finally { if (controls != null) Object.DestroyImmediate(controls.gameObject); Object.DestroyImmediate(drone); }
+    }
+
+    [Test]
     public void GamepadUsesTwoSticksAndNamedButtons()
     {
         var pad = InputSystem.AddDevice<Gamepad>();

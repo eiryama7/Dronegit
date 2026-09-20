@@ -25,6 +25,9 @@ namespace DroneExpress.Online.Editor
         {
             var assets = Resources.Load<OnlineNetworkAssets>("OnlineNetworkAssets");
             Require(assets != null && assets.UiFont != null, "Online assets or Japanese font are missing.");
+            var feedback = Resources.Load<OnlineFeedbackAssets>("OnlineFeedbackAssets");
+            Require(feedback != null && feedback.ImpactPrefab != null && feedback.ExplosionPrefab != null &&
+                feedback.CollisionSound != null && feedback.ExplosionSound != null && feedback.DeliverySound != null, "Online feedback assets are missing.");
             var prefabs = new[] { assets.PlayerOnePrefab, assets.PlayerTwoPrefab, assets.MatchManagerPrefab, assets.CargoPrefab, assets.ProjectilePrefab };
             foreach (var prefab in prefabs)
             {
@@ -39,6 +42,9 @@ namespace DroneExpress.Online.Editor
             {
                 var controller = player.GetComponent<OnlinePlayerController>();
                 Require(controller != null && controller.LocalCamera != null, player.name + ": camera reference missing.");
+                var body = player.GetComponent<Rigidbody>();
+                Require(body != null && (body.constraints & RigidbodyConstraints.FreezeRotation) == RigidbodyConstraints.FreezeRotation,
+                    player.name + ": all three rotation axes must be frozen.");
                 Require(player.transform.position.x > 600f && player.transform.position.x < 850f,
                     player.name + ": spawn is outside the arena. Regenerate prefabs with world coordinates.");
                 Require(player.GetComponentsInChildren<Camera>(true).All(c => c.rect == new Rect(0, 0, 1, 1)), player.name + ": split-screen camera found.");

@@ -17,6 +17,8 @@ namespace DroneExpress.Online
     {
         private const string SessionType = "drone-express-online-v1";
         private const string ReadyProperty = "ready";
+        private const string RulesProperty = "match_rules_v5";
+        private OnlineMatchSettings draftSettings = OnlineMatchSettings.Default;
         private const string OnlineSceneName = "1-1Online";
 
         private static RelayProtocol RelayProtocolForPlatform
@@ -43,6 +45,8 @@ namespace DroneExpress.Online
         private bool reconnecting;
         private bool startingMatch;
         private bool matchLoadRequested;
+        internal int MatchRound { get; private set; } = 1;
+        internal OnlineMatchSettings? RematchSettings { get; private set; }
         private bool readyCheckRequested;
         private bool leaving;
         private bool destroyed;
@@ -61,6 +65,17 @@ namespace DroneExpress.Online
         public bool IsHost => CurrentSession != null && CurrentSession.IsHost;
         public string Status => status;
         internal bool MobileInputBlocked => applicationPaused || resumeCleanupPending;
+        private string RulesToken => CurrentSession != null && CurrentSession.Properties.TryGetValue(RulesProperty, out var property) ? property.Value ?? string.Empty : string.Empty;
+        public OnlineMatchSettings RoomSettings
+        {
+            get { var token = RulesToken; int separator = token.IndexOf(':'); return OnlineMatchSettings.Decode(separator < 0 ? null : token.Substring(separator + 1)); }
+        }
+        private static string NewRulesToken(OnlineMatchSettings settings) => Guid.NewGuid().ToString("N") + ":" + settings.Clamped().Encode();
+        private void RefreshLocalReady()
+        {
+            localReady = CurrentSession != null && CurrentSession.CurrentPlayer.Properties.TryGetValue(ReadyProperty, out var property) &&
+                OnlineMatchSettings.IsReadyForRules(property.Value, RulesToken);
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
@@ -93,6 +108,7 @@ namespace DroneExpress.Online
         {
             UpdateMobileState();
             if (applicationPaused || resumeCleanupPending) return;
+            if (!busy) RefreshLocalReady();
             var action = queuedAction;
             queuedAction = null;
             action?.Invoke();
@@ -147,7 +163,7 @@ namespace DroneExpress.Online
             networkManager.NetworkConfig.NetworkTransport = transport;
             networkManager.NetworkConfig.EnableSceneManagement = true;
             networkManager.NetworkConfig.TickRate = 30;
-            networkManager.NetworkConfig.ProtocolVersion = 4;
+            networkManager.NetworkConfig.ProtocolVersion = 8;
             Application.runInBackground = true;
             networkManager.OnClientDisconnectCallback -= OnClientDisconnected;
             networkManager.OnClientDisconnectCallback += OnClientDisconnected;
@@ -225,7 +241,11 @@ namespace DroneExpress.Online
                     Name = "Drone Express Friend Match",
                     MaxPlayers = OnlineMatchRules.MaxPlayers,
                     IsPrivate = true,
-                    Type = SessionType
+                    Type = SessionType,
+                    SessionProperties = new Dictionary<string, SessionProperty>
+                    {
+                        { RulesProperty, new SessionProperty(NewRulesToken(draftSettings), VisibilityPropertyOptions.Member) }
+                    }
                 }
                 .WithRelayNetwork()
                 .WithNetworkOptions(new NetworkOptions
@@ -302,7 +322,8 @@ namespace DroneExpress.Online
 
         public async void ToggleReady()
         {
-            if (busy || CurrentSession == null)
+            if (busy || startingMatch || matchLoadRequested || CurrentSession == null ||
+                string.IsNullOrEmpty(RulesToken) || (IsHost && !draftSettings.Equals(RoomSettings)))
             {
                 return;
             }
@@ -310,10 +331,11 @@ namespace DroneExpress.Online
             busy = true;
             try
             {
+                RefreshLocalReady();
                 localReady = !localReady;
                 CurrentSession.CurrentPlayer.SetProperty(
                     ReadyProperty,
-                    new PlayerProperty(localReady ? "1" : "0", VisibilityPropertyOptions.Member));
+                    new PlayerProperty(localReady ? RulesToken : "0", VisibilityPropertyOptions.Member));
                 await CurrentSession.SaveCurrentPlayerDataAsync();
                 status = localReady ? "準備完了。相手を待っています" : "準備を解除しました";
                 readyCheckRequested = true;
@@ -337,6 +359,22 @@ namespace DroneExpress.Online
             try { await LeaveCurrentSessionAsync(true); }
             catch (Exception exception) { status = ToUserMessage(exception); Debug.LogException(exception); }
             finally { busy = false; }
+        }
+
+        internal bool ReloadMatchServer(int nextRound, OnlineMatchSettings settings)
+        {
+            if (leaving || networkManager == null || !networkManager.IsServer ||
+                networkManager.ConnectedClientsIds.Count != OnlineMatchRules.MaxPlayers) return false;
+            int previousRound = MatchRound;
+            var previousSettings = RematchSettings;
+            MatchRound = nextRound;
+            RematchSettings = settings;
+            var result = networkManager.SceneManager.LoadScene(OnlineSceneName, LoadSceneMode.Single);
+            if (result == SceneEventProgressStatus.Started) return true;
+            MatchRound = previousRound;
+            RematchSettings = previousSettings;
+            Debug.LogWarning($"再戦シーンの読み込みを開始できませんでした: {result}。再戦ボタンから再試行できます。");
+            return false;
         }
 
         public Task LeaveCurrentSessionAsync(bool loadMenu)
@@ -368,6 +406,8 @@ namespace DroneExpress.Online
             CurrentSession = null;
             localReady = false;
             matchLoadRequested = false;
+            MatchRound = 1;
+            RematchSettings = null;
             OnlineTouchInput.Reset();
             joinCode = string.Empty;
             if (networkManager != null && networkManager.IsListening)
@@ -422,6 +462,8 @@ namespace DroneExpress.Online
 
         private void OnSessionChanged()
         {
+            if (!busy) RefreshLocalReady();
+            readyCheckRequested = true;
             status = CurrentSession == null
                 ? "部屋から退出しました"
                 : $"参加者 {CurrentSession.PlayerCount}/{OnlineMatchRules.MaxPlayers}";
@@ -445,7 +487,7 @@ namespace DroneExpress.Online
         private async Task StartMatchIfReadyAsync()
         {
             var session = CurrentSession;
-            if (startingMatch || matchLoadRequested || leaving || destroyed || MobileInputBlocked || session == null || !session.IsHost)
+            if (busy || startingMatch || matchLoadRequested || leaving || destroyed || MobileInputBlocked || session == null || !session.IsHost)
             {
                 return;
             }
@@ -461,8 +503,9 @@ namespace DroneExpress.Online
                     return;
                 }
 
+                var rulesToken = RulesToken;
                 var allReady = session.Players.All(player =>
-                    player.Properties.TryGetValue(ReadyProperty, out var property) && property.Value == "1");
+                    player.Properties.TryGetValue(ReadyProperty, out var property) && OnlineMatchSettings.IsReadyForRules(property.Value, rulesToken));
                 if (!allReady)
                 {
                     return;
@@ -479,6 +522,8 @@ namespace DroneExpress.Online
                 }
 
                 if (destroyed || CurrentSession != session) return;
+                if (RulesToken != rulesToken || !session.Players.All(player =>
+                    player.Properties.TryGetValue(ReadyProperty, out var ready) && OnlineMatchSettings.IsReadyForRules(ready.Value, rulesToken))) return;
                 if (networkManager == null || !networkManager.IsServer || networkManager.SceneManager == null ||
                     networkManager.ConnectedClientsIds.Count != OnlineMatchRules.MaxPlayers)
                 {
@@ -489,6 +534,14 @@ namespace DroneExpress.Online
                 hostSession.IsLocked = true;
                 await hostSession.SavePropertiesAsync();
                 if (destroyed || CurrentSession != session) return;
+                if (session.PlayerCount != OnlineMatchRules.MaxPlayers || RulesToken != rulesToken || !session.Players.All(player =>
+                    player.Properties.TryGetValue(ReadyProperty, out var ready) && OnlineMatchSettings.IsReadyForRules(ready.Value, rulesToken)))
+                {
+                    hostSession.IsLocked = false;
+                    await hostSession.SavePropertiesAsync();
+                    status = "準備状況が変わりました。全員の準備完了を待っています";
+                    return;
+                }
                 status = "対戦を開始します";
                 matchLoadRequested = true;
                 SetPanelOpen(false);
@@ -647,7 +700,7 @@ namespace DroneExpress.Online
                 return;
             }
 
-            var rect = new Rect(width * 0.5f - 240f, 80f, 480f, 500f);
+            var rect = new Rect(width * 0.5f - 240f, 40f, 480f, 540f);
             GUI.Box(rect, "オンライン対戦");
             GUILayout.BeginArea(new Rect(rect.x + 24f, rect.y + 40f, rect.width - 48f, rect.height - 60f));
             scroll = GUILayout.BeginScrollView(scroll);
@@ -681,7 +734,9 @@ namespace DroneExpress.Online
             {
                 GUILayout.Label($"参加コード: {CurrentSession.Code}", GUI.skin.box, GUILayout.Height(48f));
                 GUILayout.Label($"参加者: {CurrentSession.PlayerCount}/{OnlineMatchRules.MaxPlayers}");
-                GUI.enabled = !busy && CurrentSession.PlayerCount == OnlineMatchRules.MaxPlayers;
+                DrawMatchSettings();
+                GUI.enabled = !busy && !startingMatch && CurrentSession.PlayerCount == OnlineMatchRules.MaxPlayers &&
+                    !string.IsNullOrEmpty(RulesToken) && (!IsHost || draftSettings.Equals(RoomSettings));
                 if (GUILayout.Button(localReady ? "準備を解除" : "準備完了", GUILayout.Height(52f)))
                 {
                     queuedAction = ToggleReady;
@@ -719,6 +774,59 @@ namespace DroneExpress.Online
             {
                 RestoreMenuControls();
             }
+        }
+
+        private void DrawMatchSettings()
+        {
+            GUI.enabled = true;
+            GUILayout.Label("対戦ルール（両プレイヤー共通）", GUI.skin.box);
+            GUILayout.Label(RoomSettings.Summary);
+            if (!IsHost) { GUILayout.Label("ホストが変更した場合は、もう一度準備完了を押してください"); return; }
+            GUI.enabled = !busy && !localReady && !startingMatch && !matchLoadRequested;
+            draftSettings.MatchSeconds = SettingStep("試合時間", draftSettings.MatchSeconds, 60, 600, 60, "秒");
+            draftSettings.MaxHp = SettingStep("最大HP", draftSettings.MaxHp, 1, 10, 1, "");
+            draftSettings.OvertimeSeconds = SettingStep("延長時間", draftSettings.OvertimeSeconds, 0, 180, 30, "秒");
+            draftSettings.RespawnSeconds = SettingStep("復帰時間", draftSettings.RespawnSeconds, 1, 10, 1, "秒");
+            GUI.enabled &= !draftSettings.Equals(RoomSettings);
+            if (GUILayout.Button("設定を適用（全員の準備を解除）", GUILayout.Height(44))) queuedAction = SaveMatchSettings;
+            GUI.enabled = true;
+            if (localReady) GUILayout.Label("変更するには先に準備を解除してください");
+        }
+
+        private static int SettingStep(string label, int value, int min, int max, int step, string unit)
+        {
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"{label}: {value}{unit}", GUILayout.Height(38));
+            if (GUILayout.Button("−", GUILayout.Width(60), GUILayout.Height(38))) value -= step;
+            if (GUILayout.Button("＋", GUILayout.Width(60), GUILayout.Height(38))) value += step;
+            GUILayout.EndHorizontal();
+            return Mathf.Clamp(value, min, max);
+        }
+
+        public async void SaveMatchSettings()
+        {
+            RefreshLocalReady();
+            if (busy || !IsHost || localReady || startingMatch || matchLoadRequested || MobileInputBlocked ||
+                SceneManager.GetActiveScene().name != "menue") return;
+            var session = CurrentSession;
+            var host = session.AsHost();
+            var previousToken = RulesToken;
+            busy = true;
+            try
+            {
+                host.SetProperty(RulesProperty, new SessionProperty(NewRulesToken(draftSettings), VisibilityPropertyOptions.Member));
+                await host.SavePropertiesAsync();
+                if (CurrentSession != session) return;
+                RefreshLocalReady();
+                status = "設定を更新しました。全員、準備完了を押し直してください";
+            }
+            catch (Exception exception)
+            {
+                if (CurrentSession == session) host.SetProperty(RulesProperty, new SessionProperty(previousToken, VisibilityPropertyOptions.Member));
+                status = ToUserMessage(exception);
+                Debug.LogException(exception);
+            }
+            finally { busy = false; readyCheckRequested = true; }
         }
 
         private void SuppressMenuControls()

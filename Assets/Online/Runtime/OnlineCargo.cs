@@ -10,6 +10,14 @@ namespace DroneExpress.Online
         public readonly NetworkVariable<OnlineCargoPhase> Phase = new(OnlineCargoPhase.Spawned);
         public readonly NetworkVariable<int> CarrierSlot = new(-1);
         public readonly NetworkVariable<int> SpawnPointId = new(-1);
+        public readonly NetworkVariable<OnlineCargoKind> Kind = new(OnlineCargoKind.Light);
+        public readonly NetworkVariable<int> DamageLevel = new(0);
+        public readonly NetworkVariable<bool> IsSpecial = new(false);
+        public int DeliveryScore => OnlineCargoRules.Score(Kind.Value, DamageLevel.Value, IsSpecial.Value);
+        private OnlineCargoKind initialKind;
+        private bool initialSpecial;
+        private double lastImpactAt = -100;
+        private double nextImpactReport;
         private readonly NetworkVariable<Vector3> motionVelocity = new(Vector3.zero,
             NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
@@ -22,6 +30,9 @@ namespace DroneExpress.Online
         private Material ropeMaterial;
 
         public bool IsAvailable => IsSpawned && (Phase.Value == OnlineCargoPhase.Spawned || Phase.Value == OnlineCargoPhase.Dropped);
+        public bool CanDeliver => IsSpawned && CanDeliverState(Phase.Value, CarrierSlot.Value);
+        internal static bool CanDeliverState(OnlineCargoPhase phase, int carrier) =>
+            phase == OnlineCargoPhase.Dropped && carrier == -1;
 
         private void Awake()
         {
@@ -44,18 +55,27 @@ namespace DroneExpress.Online
             body.mass = originalMass;
             body.angularDamping = .05f;
             body.isKinematic = true;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             ropeLine = GetComponent<LineRenderer>() ?? gameObject.AddComponent<LineRenderer>();
             ropeLine.useWorldSpace = true;
+            // A world-space tether can extend outside the cargo mesh's visible
+            // area. Do not let baked dynamic occlusion hide it with the box.
+            ropeLine.allowOcclusionWhenDynamic = false;
+            ropeLine.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            ropeLine.numCapVertices = 3;
             ropeLine.startWidth = ropeLine.endWidth = .125f;
             ropeLine.startColor = ropeLine.endColor = new Color(.5333333f, .4f, .2666667f);
             ropeLine.positionCount = 0;
             var shader = Resources.Load<Shader>("OnlineRope");
             if (shader != null) { ropeMaterial = new Material(shader); ropeLine.sharedMaterial = ropeMaterial; }
+            gameObject.AddComponent<OnlineCargoPresentation>().Initialize(this);
         }
 
-        public void InitializeServer(int spawnPointId)
+        public void InitializeServer(int spawnPointId, OnlineCargoKind kind = OnlineCargoKind.Light, bool special = false)
         {
             initialSpawnPointId = spawnPointId;
+            initialKind = kind;
+            initialSpecial = special;
         }
 
         public override void OnNetworkSpawn()
@@ -64,6 +84,8 @@ namespace DroneExpress.Online
             ApplyCarryPhysics();
             if (!IsServer) return;
             SpawnPointId.Value = initialSpawnPointId;
+            Kind.Value = initialKind;
+            IsSpecial.Value = initialSpecial;
             Phase.Value = OnlineCargoPhase.Spawned;
             CarrierSlot.Value = -1;
         }
@@ -93,13 +115,27 @@ namespace DroneExpress.Online
         private void LateUpdate()
         {
             var carrier = IsSpawned && Phase.Value == OnlineCargoPhase.Carried
-                ? OnlineMatchManager.Instance?.GetPlayer(CarrierSlot.Value) : null;
+                ? ResolveCarrier() : null;
             ropeLine.positionCount = carrier != null && carrier.IsSpawned ? 2 : 0;
             if (ropeLine.positionCount == 2)
             {
+                ropeLine.enabled = true;
+                ropeLine.startWidth = ropeLine.endWidth = IsSpecial.Value ? .18f : .125f;
+                ropeLine.startColor = ropeLine.endColor = IsSpecial.Value
+                    ? new Color(1f, .8f, .25f) : new Color(.5333333f, .4f, .2666667f);
                 ropeLine.SetPosition(0, transform.position);
                 ropeLine.SetPosition(1, carrier.transform.position);
             }
+        }
+
+        private OnlinePlayerController ResolveCarrier()
+        {
+            var carrier = OnlineMatchManager.Instance?.GetPlayer(CarrierSlot.Value);
+            if (carrier != null && carrier.IsSpawned) return carrier;
+            // Parent synchronization and player registration can arrive in a
+            // different order from the cargo state during spawn/reconnection.
+            var parent = transform.parent != null ? transform.parent.GetComponent<OnlinePlayerController>() : null;
+            return parent != null && parent.IsSpawned && parent.Slot == CarrierSlot.Value ? parent : null;
         }
 
         private void RemoveJoint()
@@ -112,8 +148,42 @@ namespace DroneExpress.Online
             ropeJoint = null;
         }
 
-        private void OnCollisionEnter(Collision collision) => TryContactPickup(collision);
-        private void OnCollisionStay(Collision collision) => TryContactPickup(collision);
+        private void OnCollisionEnter(Collision collision)
+        {
+            TryContactPickup(collision);
+            ReportCollisionDamage(collision, true);
+        }
+
+        private void ReportCollisionDamage(Collision collision, bool entering)
+        {
+            if (!IsSpawned || !IsOwner || collision.gameObject.GetComponentInParent<OnlinePlayerController>() != null) return;
+            // A tether can keep a contact pair alive while swinging into the same
+            // wall again: Enter alone misses that second impact. The solver impulse
+            // measures the normal velocity change even if relativeVelocity was
+            // reduced by the joint/contact solver. Resting gravity is far below 6 m/s.
+            float speed = collision.impulse.magnitude / Mathf.Max(.01f, body.mass);
+            if (entering) speed = Mathf.Max(speed, collision.relativeVelocity.magnitude);
+            if (!float.IsNaN(speed) && !float.IsInfinity(speed)) speed = Mathf.Min(speed, 100f);
+            if (!OnlineCargoRules.CanDamage(Kind.Value, Phase.Value, speed)) return;
+            if (NetworkManager.ServerTime.Time < nextImpactReport) return;
+            nextImpactReport = NetworkManager.ServerTime.Time + 1f;
+            ReportImpactServerRpc(speed);
+        }
+
+        [ServerRpc]
+        private void ReportImpactServerRpc(float speed)
+        {
+            if (!IsSpawned || !OnlineCargoRules.CanDamage(Kind.Value, Phase.Value, speed) ||
+                OnlineMatchManager.Instance == null || !OnlineMatchManager.Instance.CanPlay() ||
+                NetworkManager.ServerTime.Time - lastImpactAt < 1f) return;
+            lastImpactAt = NetworkManager.ServerTime.Time;
+            DamageLevel.Value = Mathf.Min(3, DamageLevel.Value + 1);
+        }
+        private void OnCollisionStay(Collision collision)
+        {
+            TryContactPickup(collision);
+            ReportCollisionDamage(collision, false);
+        }
         private void TryContactPickup(Collision collision)
         {
             // Cargo physics belongs to the host. A short collision can finish before
@@ -131,14 +201,15 @@ namespace DroneExpress.Online
             body.useGravity = true;
             if (carried && IsOwner)
             {
-                var carrier = OnlineMatchManager.Instance?.GetPlayer(CarrierSlot.Value);
+                var carrier = ResolveCarrier();
                 if (ropeJoint == null && carrier != null && carrier.IsSpawned && carrier.IsOwner)
                     ropeJoint = OnlineRopePhysics.Attach(body, carrier.GetComponent<Rigidbody>());
+                body.mass = OnlineCargoRules.CarryMass(Kind.Value);
             }
             else
             {
                 RemoveJoint();
-                body.mass = originalMass;
+                body.mass = originalMass * (Kind.Value == OnlineCargoKind.Heavy ? 2.4f : 1f);
                 body.linearDamping = 0f;
             }
         }
@@ -198,7 +269,7 @@ namespace DroneExpress.Online
 
         public void DeliverServer(int scoringSlot)
         {
-            if (!IsServer || !IsSpawned || Phase.Value == OnlineCargoPhase.Delivered || Phase.Value == OnlineCargoPhase.Respawning)
+            if (!IsServer || !CanDeliver)
             {
                 return;
             }

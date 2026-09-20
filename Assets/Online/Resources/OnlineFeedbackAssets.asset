@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0724f569ef5514e40aebf5a1ca35dd5b, type: 3}
+  m_Name: OnlineFeedbackAssets
+  m_EditorClassIdentifier: DroneExpress.Online::DroneExpress.Online.OnlineFeedbackAssets
+  ImpactPrefab: {fileID: 1892351807075712, guid: 44be68b4fc4366142a9cd1ae1f761ea4, type: 3}
+  ExplosionPrefab: {fileID: 1337198075554910, guid: 25c7aa9ad705fe143a4d71c1c8deb7d4, type: 3}
+  CollisionSound: {fileID: 8300000, guid: 52491ee618904416ea8ef06cd5c08664, type: 3}
+  ExplosionSound: {fileID: 8300000, guid: 989f8829dec184dafb83f1f15488bd09, type: 3}
+  ShotSound: {fileID: 8300000, guid: 3b6896178bbb14b1095c154b44d80f6b, type: 3}
+  HitSound: {fileID: 8300000, guid: 76974c2aa06894200a105ff549dfccba, type: 3}
+  DeliverySound: {fileID: 8300000, guid: 532e3fc3532744e98bcaaa17f8735db8, type: 3}

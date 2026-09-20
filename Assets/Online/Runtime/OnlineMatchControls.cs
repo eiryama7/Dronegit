@@ -25,6 +25,36 @@ namespace DroneExpress.Online
         private float nextCargoSearch;
         private RectTransform safeRoot, contentRoot;
         private TMP_Text mobileHud;
+        private GameObject resultPanel;
+        private TMP_Text resultTitle, resultScores, resultDetail;
+        private GameObject brokenPanel;
+        private TMP_Text brokenText, noticeText, hinderText;
+        private UnityEngine.UI.Image impactFlash;
+        private float noticeUntil;
+        private Color noticeColor;
+        private TMP_Text deliveryNotice;
+        private float deliveryNoticeUntil;
+        private UnityEngine.UI.Button rematchButton;
+        private UnityEngine.UI.Button resultExitButton;
+        private TMP_Text rematchButtonText;
+        private TMP_Text specialStatus, specialMarker, cargoLegend;
+
+        public void ResetRoundPresentation()
+        {
+            noticeUntil = deliveryNoticeUntil = 0;
+            resultPanel.SetActive(false);
+            brokenPanel.SetActive(false);
+            localCargo = null;
+            nextCargoSearch = 0;
+        }
+
+        public void ShowDelivery(int points, bool ownDelivery)
+        {
+            deliveryNotice.text = ownDelivery ? $"配達成功！  ＋{points} 点" : $"相手が配達  ＋{points} 点";
+            deliveryNotice.color = ownDelivery ? new Color(1f, .85f, .2f) : new Color(.65f, .85f, 1f);
+            deliveryNoticeUntil = Time.unscaledTime + 2.5f;
+            deliveryNotice.gameObject.SetActive(true);
+        }
 
         public static OnlineMatchControls Create(OnlinePlayerController owner)
         {
@@ -95,6 +125,71 @@ namespace DroneExpress.Online
             destinationArrow = Label("DestinationArrow", contentRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(65, 65), "▲", 48);
             deliveryText.color = destinationText.color = destinationArrow.color = new Color(1f, .85f, .2f);
             UpdateDeliveryGuide();
+            var flashRect = Rect("ImpactFlash", contentRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1920, 1080));
+            impactFlash = flashRect.gameObject.AddComponent<UnityEngine.UI.Image>();
+            impactFlash.raycastTarget = false;
+            impactFlash.color = Color.clear;
+            noticeText = Label("CombatNotice", contentRoot, new Vector2(.5f, .5f), new Vector2(0, 170), new Vector2(1100, 90), "", 42);
+            hinderText = Label("HinderedStatus", contentRoot, new Vector2(.5f, 1), new Vector2(0, -190), new Vector2(850, 70), "", 32);
+            hinderText.color = new Color(1f, .65f, .15f);
+            deliveryNotice = Label("DeliverySuccess", contentRoot, new Vector2(.5f, .5f), new Vector2(0, 280), new Vector2(1200, 110), "", 58);
+            deliveryNotice.gameObject.SetActive(false);
+            specialStatus = Label("SpecialStatus", contentRoot, new Vector2(.5f, 1), new Vector2(0, -265), new Vector2(1000, 75), "", 30);
+            specialMarker = Label("SpecialMarker", contentRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(330, 110), "", 30);
+            specialStatus.color = specialMarker.color = new Color(1f, .8f, .2f);
+            cargoLegend = Label("CargoLegend", contentRoot, new Vector2(.5f, 0), new Vector2(0, 38), new Vector2(1200, 55),
+                "緑：軽量100点　青：重量180点・低速　桃：壊れ物200点・衝撃で減点", 25);
+            brokenPanel = Rect("BrokenPanel", contentRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1100, 410)).gameObject;
+            var brokenBackground = brokenPanel.AddComponent<UnityEngine.UI.Image>();
+            brokenBackground.color = new Color(.15f, .015f, .02f, .94f);
+            brokenBackground.raycastTarget = false;
+            Label("BrokenTitle", brokenPanel.transform, new Vector2(.5f, .5f), new Vector2(0, 105), new Vector2(1000, 110), "機体大破", 80).color = new Color(1f, .35f, .2f);
+            brokenText = Label("RespawnCountdown", brokenPanel.transform, new Vector2(.5f, .5f), new Vector2(0, -20), new Vector2(1000, 100), "", 54);
+            Label("RespawnHelp", brokenPanel.transform, new Vector2(.5f, .5f), new Vector2(0, -120), new Vector2(1000, 65), "HP全回復で自動復帰します", 30);
+            brokenPanel.SetActive(false);
+            resultPanel = Rect("MatchResult", contentRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1920, 1080)).gameObject;
+            resultPanel.AddComponent<UnityEngine.UI.Image>().color = new Color(.02f, .04f, .08f, .95f);
+            Label("ResultHeader", resultPanel.transform, new Vector2(.5f, .5f), new Vector2(0, 320), new Vector2(1000, 70), "試合終了", 40);
+            resultTitle = Label("ResultTitle", resultPanel.transform, new Vector2(.5f, .5f), new Vector2(0, 190), new Vector2(1300, 150), "", 100);
+            resultScores = Label("ResultScores", resultPanel.transform, new Vector2(.5f, .5f), new Vector2(0, 5), new Vector2(1200, 150), "", 52);
+            resultDetail = Label("ResultDetail", resultPanel.transform, new Vector2(.5f, .5f), new Vector2(0, -135), new Vector2(1200, 100), "", 32);
+            rematchButton = Button("Rematch", resultPanel.transform, new Vector2(.5f, .5f), new Vector2(0, -270), new Vector2(740, 95),
+                "同じ部屋でもう一度", player.RequestRematch);
+            rematchButtonText = rematchButton.GetComponentInChildren<TMP_Text>();
+            resultExitButton = Button("ResultExit", resultPanel.transform, new Vector2(.5f, .5f), new Vector2(0, -395), new Vector2(740, 95),
+                "メニューに戻る（ルームを退出）", () => OnlineSessionController.Instance?.LeaveRoom());
+            rematchButton.navigation = new UnityEngine.UI.Navigation
+                { mode = UnityEngine.UI.Navigation.Mode.Explicit, selectOnDown = resultExitButton };
+            resultExitButton.navigation = new UnityEngine.UI.Navigation
+                { mode = UnityEngine.UI.Navigation.Mode.Explicit, selectOnUp = rematchButton };
+            resultPanel.SetActive(false);
+        }
+
+        internal void PresentResult(int winner, int localSlot, int ownScore, int opponentScore)
+        {
+            bool opening = !resultPanel.activeSelf;
+            resultPanel.SetActive(true);
+            if (opening && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(rematchButton.gameObject);
+            resultTitle.text = ResultTitle(winner, localSlot);
+            resultTitle.color = winner < 0 ? Color.white : winner == localSlot ? new Color(1f, .83f, .25f) : new Color(.65f, .8f, 1f);
+            resultScores.text = $"あなた　{ownScore} 点\n相手　{opponentScore} 点";
+            resultDetail.text = winner < 0 ? "両者ともおつかれさまでした" : winner == localSlot ? "おめでとうございます！" : "次の対戦に挑戦しよう";
+            OnlineTouchInput.Reset();
+        }
+
+        internal static string ResultTitle(int winner, int localSlot) => winner < 0 ? "引き分け" : winner == localSlot ? "あなたの勝利！" : "敗北";
+
+        public void ShowNotice(string text, Color color, float seconds)
+        {
+            noticeText.text = text;
+            noticeText.color = color;
+            noticeColor = color;
+            noticeUntil = Time.unscaledTime + seconds;
+        }
+        internal void PresentRespawn(float remaining)
+        {
+            brokenPanel.SetActive(true);
+            brokenText.text = $"復活まで {Mathf.CeilToInt(Mathf.Max(0, remaining))} 秒";
         }
 
 
@@ -128,14 +223,15 @@ namespace DroneExpress.Online
                         if (goal.ScoringSlot == player.Slot) { destination = goal; break; }
             }
             bool visible = player != null && player.IsSpawned && player.Alive.Value && localCargo != null &&
-                localCargo.IsSpawned && localCargo.Phase.Value == OnlineCargoPhase.Carried && destination != null && player.LocalCamera != null;
+                localCargo.IsSpawned && localCargo.Phase.Value == OnlineCargoPhase.Carried && destination != null && player.LocalCamera != null &&
+                OnlineMatchManager.Instance != null && OnlineMatchManager.Instance.CanPlay();
             deliveryText.gameObject.SetActive(visible);
             destinationText.gameObject.SetActive(visible);
             destinationArrow.gameObject.SetActive(visible);
             if (!visible) return;
             var target = destination.DeliveryPoint;
             float distance = Vector3.Distance(player.transform.position, target);
-            deliveryText.text = "荷物を運搬中 — 黄色の配送先へ\n荷物をゴールに触れさせると配達完了";
+            deliveryText.text = $"{OnlineCargoRules.Name(localCargo.Kind.Value, localCargo.IsSpecial.Value)}  {localCargo.DeliveryScore}点 — 黄色の配送先へ\n陣地で紐を離して接地させると配達完了";
             destinationText.text = "▼ あなたの配送先\n" + Mathf.CeilToInt(distance) + " m";
             var viewport = player.LocalCamera.WorldToViewportPoint(target);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(contentRoot,
@@ -157,8 +253,29 @@ namespace DroneExpress.Online
         {
             if (player == null || !player.IsSpawned) return;
             var match = OnlineMatchManager.Instance;
+            UpdateSpecialGuide(match);
             if (mobileHud != null && OnlineMobileSupport.IsNativeMobile && match != null)
-                mobileHud.text = $"HP {player.Hp.Value}/{OnlineMatchRules.MaxHp}　得点 {match.GetScore(player.Slot)}\n{OnlinePlayerController.GetPhaseLabel(match)}";
+                mobileHud.text = $"HP {player.Hp.Value}/{player.MaxHp}　得点 {match.GetScore(player.Slot)}\n{OnlinePlayerController.GetPhaseLabel(match)}";
+            bool finished = match != null && match.Phase.Value == OnlineMatchPhase.Finished;
+            deliveryNotice.gameObject.SetActive(Time.unscaledTime < deliveryNoticeUntil && !finished);
+            deliveryNotice.rectTransform.localScale = Vector3.one * (1 + .08f * Mathf.Clamp01((deliveryNoticeUntil - Time.unscaledTime - 2f) * 2f));
+            bool broken = !player.Alive.Value && !finished;
+            brokenPanel.SetActive(broken);
+            if (broken) PresentRespawn(player.RespawnRemaining);
+            noticeText.gameObject.SetActive(!broken && !finished && Time.unscaledTime < noticeUntil);
+            impactFlash.color = !broken && !finished ? new Color(noticeColor.r, noticeColor.g, noticeColor.b,
+                Mathf.Clamp01((noticeUntil - Time.unscaledTime) * .6f) * .18f) : Color.clear;
+            hinderText.text = player.IsHindered && !finished ? "被弾で減速中！  旋回・上昇／下降は操作できます" : "";
+            if (!finished) resultPanel.SetActive(false);
+            if (finished) PresentResult(match.WinnerSlot.Value, player.Slot, match.GetScore(player.Slot), match.GetScore(1 - player.Slot));
+            if (finished)
+            {
+                bool voted = (match.RematchVotes.Value & (1 << player.Slot)) != 0;
+                rematchButton.interactable = match.CanRequestRematch && !voted;
+                if (!rematchButton.interactable && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == rematchButton.gameObject)
+                    EventSystem.current.SetSelectedGameObject(resultExitButton.gameObject);
+                rematchButtonText.text = !match.CanRequestRematch ? "相手の接続を待っています" : voted ? "再戦希望済み — 相手を待っています" : "同じ部屋でもう一度";
+            }
             var waiting = match == null || match.Phase.Value == OnlineMatchPhase.Waiting;
             var countdown = match != null && match.Phase.Value == OnlineMatchPhase.Countdown;
             readyPanel.SetActive(waiting || countdown);
@@ -177,6 +294,32 @@ namespace DroneExpress.Online
                 readyButton.interactable = player.SceneReady.Value && !player.MatchReady.Value;
                 readyButtonText.text = player.MatchReady.Value ? "相手の準備完了を待っています" : showTouch ? "準備完了" : "準備完了  (Enter / START)";
             }
+        }
+
+        private void UpdateSpecialGuide(OnlineMatchManager match)
+        {
+            bool active = match != null && match.CanPlay();
+            cargoLegend.gameObject.SetActive(active);
+            specialStatus.gameObject.SetActive(active && OnlineCargoRules.ShowSpecialStatus(match.SpecialActive.Value, match.NextSpecialSeconds.Value));
+            specialMarker.gameObject.SetActive(active && match.SpecialActive.Value && player.LocalCamera != null &&
+                !(localCargo != null && localCargo.IsSpawned && localCargo.IsSpecial.Value && localCargo.CarrierSlot.Value == player.Slot));
+            if (!active) return;
+            specialStatus.text = match.SpecialActive.Value ? $"特別配送 350点  残り{Mathf.CeilToInt(match.SpecialSeconds.Value)}秒" :
+                $"次の特別配送まで {Mathf.CeilToInt(match.NextSpecialSeconds.Value)}秒";
+            if (!specialMarker.gameObject.activeSelf) return;
+            var target = match.SpecialPosition.Value;
+            var camera = player.LocalCamera;
+            var viewport = camera.WorldToViewportPoint(target);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(contentRoot,
+                new Vector2(viewport.x * Screen.width, viewport.y * Screen.height), null, out var point);
+            if (viewport.z < 0) point = -point;
+            if (point.sqrMagnitude < .001f) point = Vector2.down;
+            var limits = new Vector2(730, 325);
+            bool offscreen = viewport.z < 0 || Mathf.Abs(point.x) > limits.x || Mathf.Abs(point.y) > limits.y;
+            if (offscreen) point *= 1 / Mathf.Max(Mathf.Abs(point.x) / limits.x, Mathf.Abs(point.y) / limits.y, .001f);
+            specialMarker.rectTransform.anchoredPosition = point;
+            specialMarker.text = (offscreen ? (Mathf.Abs(point.x) > Mathf.Abs(point.y) ? (point.x > 0 ? "▶ " : "◀ ") : (point.y > 0 ? "▲ " : "▼ ")) : "▼ ") +
+                $"特別配送\n{Mathf.CeilToInt(Vector3.Distance(player.transform.position, target))} m";
         }
 
         private void Stick(string name, Vector2 anchor, Vector2 position, bool look, string label)

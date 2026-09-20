@@ -210,7 +210,7 @@ namespace DroneExpress.Online.Editor
             GetOrAdd<NetworkObject>(player).DontDestroyWithOwner = true;
             var body = player.GetComponent<Rigidbody>();
             body.useGravity = false;
-            body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            body.constraints = RigidbodyConstraints.FreezeRotation;
             foreach (var listener in player.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
             var networkTransform = GetOrAdd<NetworkTransform>(player);
             networkTransform.AuthorityMode = NetworkTransform.AuthorityModes.Owner;

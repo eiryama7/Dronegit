@@ -4,6 +4,7 @@
   "references": [
     "DroneExpress.Online",
     "Unity.Netcode.Runtime",
+    "Unity.Collections",
     "Unity.InputSystem",
     "Unity.ugui",
     "UnityEngine.TestRunner",

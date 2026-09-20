@@ -19,6 +19,8 @@ namespace DroneExpress.Online
         public readonly NetworkVariable<double> InvulnerableUntil = new(0d);
         public readonly NetworkVariable<bool> SceneReady = new(false);
         public readonly NetworkVariable<bool> MatchReady = new(false);
+        public readonly NetworkVariable<double> RespawnAt = new(0d);
+        public readonly NetworkVariable<double> HinderedUntil = new(0d);
 
         private Rigidbody body;
         private Vector3 spawnPosition;
@@ -31,18 +33,30 @@ namespace DroneExpress.Online
         private OnlineMatchControls matchControls;
         private double pickupBlockedUntil;
         private float nextPickupRequest;
+        private OnlinePlayerFeedback feedback;
+        private float lastCollisionFeedback = -10f;
+        private double nextLocalShot;
+        private OnlineCargo carriedView;
+        private float nextCarrySearch;
 
         public int Slot => slot;
         public Camera LocalCamera => localCamera;
         public OnlineCargo CarriedCargo { get; private set; }
+        public int MaxHp => OnlineMatchManager.Instance != null ? OnlineMatchManager.Instance.Settings.Value.MaxHp : OnlineMatchRules.MaxHp;
+        public float RespawnRemaining => IsSpawned && !Alive.Value ? SecondsRemaining(RespawnAt.Value, NetworkManager.ServerTime.Time) : 0f;
+        public bool IsHindered => IsSpawned && Alive.Value && NetworkManager.ServerTime.Time < HinderedUntil.Value;
+        internal static float SecondsRemaining(double deadline, double now) => (float)System.Math.Max(0d, deadline - now);
 
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
+            body.constraints |= RigidbodyConstraints.FreezeRotation;
             flightMotor.Reset(body);
             spawnPosition = transform.position;
             spawnRotation = transform.rotation;
             CacheLocalCamera();
+            feedback = gameObject.AddComponent<OnlinePlayerFeedback>();
+            feedback.Initialize(this);
         }
 
         public void Configure(int playerSlot, Transform firePoint)
@@ -56,6 +70,9 @@ namespace DroneExpress.Online
         {
             NetworkObject.DontDestroyWithOwner = true;
             readyReported = false;
+            Hp.OnValueChanged += OnHpChanged;
+            Alive.OnValueChanged += OnAliveChanged;
+            feedback.SetBroken(!Alive.Value, false);
             StartCoroutine(RegisterWhenManagerReady());
             ApplyLocalOwnershipState();
         }
@@ -69,6 +86,9 @@ namespace DroneExpress.Online
         public override void OnNetworkDespawn()
         {
             StopAllCoroutines();
+            Hp.OnValueChanged -= OnHpChanged;
+            Alive.OnValueChanged -= OnAliveChanged;
+            feedback.SetBroken(false, false);
             OnlineMatchManager.Instance?.UnregisterPlayer(this);
             foreach (var camera in GetComponentsInChildren<Camera>(true)) camera.enabled = false;
             foreach (var listener in GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
@@ -173,6 +193,15 @@ namespace DroneExpress.Online
                 ConfirmMatchReadyServerRpc();
         }
 
+        public void RequestRematch()
+        {
+            if (HasLocalControl() && OnlineMatchManager.Instance != null)
+                RequestRematchServerRpc(OnlineMatchManager.Instance.RoundNumber.Value);
+        }
+
+        [ServerRpc]
+        private void RequestRematchServerRpc(int round) => OnlineMatchManager.Instance?.VoteRematchServer(this, round);
+
         [ServerRpc]
         private void ConfirmMatchReadyServerRpc()
         {
@@ -184,6 +213,8 @@ namespace DroneExpress.Online
         public void Fire()
         {
             if (!CanControl()) return;
+            if (NetworkManager.ServerTime.Time < nextLocalShot) return;
+            nextLocalShot = NetworkManager.ServerTime.Time + OnlineMatchRules.FireCooldownSeconds;
             var fireTransform = muzzle != null ? muzzle : transform;
             RequestFireServerRpc(fireTransform.position + transform.forward * 2.5f, transform.forward);
         }
@@ -213,7 +244,24 @@ namespace DroneExpress.Online
                 body.angularVelocity = Vector3.zero;
                 return;
             }
-            flightMotor.Step(body, OnlineControlInput.Read(), Time.fixedDeltaTime, Time.time);
+            var input = OnlineControlInput.Read();
+            if (Time.unscaledTime >= nextCarrySearch)
+            {
+                nextCarrySearch = Time.unscaledTime + .2f;
+                carriedView = FindObjectsByType<OnlineCargo>(FindObjectsSortMode.None).FirstOrDefault(c =>
+                    c.IsSpawned && c.Phase.Value == OnlineCargoPhase.Carried && c.CarrierSlot.Value == slot);
+            }
+            float cargoScale = carriedView != null && carriedView.IsSpawned && carriedView.CarrierSlot.Value == slot &&
+                carriedView.Phase.Value == OnlineCargoPhase.Carried ? OnlineCargoRules.MoveScale(carriedView.Kind.Value) : 1f;
+            float moveScale = Mathf.Min(cargoScale, IsHindered ? OnlineMatchRules.HitMoveScale : 1f);
+            if (moveScale < 1f)
+            {
+                input = new OnlineControlState(input.Horizontal * moveScale, input.Vertical * moveScale,
+                    input.Yaw, input.Lift, input.Descend, input.Slow, input.KeyboardLift, input.KeyboardDescent);
+                var horizontal = Vector3.ClampMagnitude(new Vector3(body.linearVelocity.x, 0, body.linearVelocity.z), maxSpeed * moveScale);
+                body.linearVelocity = new Vector3(horizontal.x, body.linearVelocity.y, horizontal.z);
+            }
+            flightMotor.Step(body, input, Time.fixedDeltaTime, Time.time);
         }
 
         private void OnCollisionStay(Collision collision) => TryContactPickup(collision);
@@ -242,12 +290,18 @@ namespace DroneExpress.Online
         private void OnCollisionEnter(Collision collision)
         {
             TryContactPickup(collision);
-            if (!HasLocalControl() || !Alive.Value || collision.gameObject.GetComponentInParent<OnlineCargo>() != null ||
+            if (!CanControl() || collision.gameObject.GetComponentInParent<OnlineCargo>() != null ||
                 collision.gameObject.GetComponentInParent<OnlineProjectile>() != null)
             {
                 return;
             }
 
+            if (collision.relativeVelocity.magnitude >= 2f && Time.unscaledTime - lastCollisionFeedback >= .3f)
+            {
+                lastCollisionFeedback = Time.unscaledTime;
+                feedback.Impact(collision.contactCount > 0 ? collision.GetContact(0).point : transform.position);
+                matchControls?.ShowNotice("衝突！", new Color(1f, .65f, .15f), .5f);
+            }
             if (collision.relativeVelocity.magnitude >= crashDamageSpeed)
             {
                 RequestCrashDamageServerRpc(collision.relativeVelocity.magnitude);
@@ -302,6 +356,7 @@ namespace DroneExpress.Online
             var projectile = projectileObject.GetComponent<OnlineProjectile>();
             projectile.InitializeServer(slot, direction.normalized);
             projectileObject.GetComponent<NetworkObject>().Spawn(true);
+            ShotFeedbackClientRpc();
         }
 
         [ServerRpc]
@@ -313,28 +368,25 @@ namespace DroneExpress.Online
             ForceDropCargoServer();
         }
 
-        public void ApplyProjectileHitServer()
+        public bool ApplyProjectileHitServer()
         {
-            if (!IsServer)
-            {
-                return;
-            }
-
-            ApplyDamageServer(1);
+            if (!ApplyDamageServer(1)) return false;
+            if (Alive.Value) HinderedUntil.Value = NetworkManager.ServerTime.Time + OnlineMatchRules.HitSlowSeconds;
             ForceDropCargoServer();
+            return true;
         }
 
-        private void ApplyDamageServer(int amount)
+        private bool ApplyDamageServer(int amount)
         {
             if (!IsServer || !IsSpawned || !Alive.Value || OnlineMatchManager.Instance == null || !OnlineMatchManager.Instance.CanPlay())
             {
-                return;
+                return false;
             }
 
             var now = NetworkManager.ServerTime.Time;
             if (now < InvulnerableUntil.Value || now - lastDamageTime < OnlineMatchRules.DamageCooldownSeconds)
             {
-                return;
+                return false;
             }
 
             lastDamageTime = now;
@@ -343,14 +395,17 @@ namespace DroneExpress.Online
             {
                 StartCoroutine(RespawnServer());
             }
+            return true;
         }
 
         private IEnumerator RespawnServer()
         {
+            RespawnAt.Value = NetworkManager.ServerTime.Time + OnlineMatchManager.Instance.Settings.Value.RespawnSeconds;
+            HinderedUntil.Value = 0;
             Alive.Value = false;
             ForceDropCargoServer();
             SetControlLockClientRpc(true);
-            yield return new WaitForSecondsRealtime(OnlineMatchRules.RespawnSeconds);
+            yield return new WaitForSecondsRealtime(OnlineMatchManager.Instance.Settings.Value.RespawnSeconds);
 
             if (!IsServer || !IsSpawned || OnlineMatchManager.Instance == null || OnlineMatchManager.Instance.Phase.Value == OnlineMatchPhase.Finished)
             {
@@ -364,10 +419,48 @@ namespace DroneExpress.Online
                 body.linearVelocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
             }
-            Hp.Value = OnlineMatchRules.MaxHp;
+            Hp.Value = MaxHp;
             Alive.Value = true;
+            RespawnAt.Value = 0;
             InvulnerableUntil.Value = NetworkManager.ServerTime.Time + OnlineMatchRules.RespawnInvulnerabilitySeconds;
             SetControlLockClientRpc(false);
+        }
+
+        private void OnHpChanged(int before, int after)
+        {
+            if (after >= before || OnlineMatchManager.Instance == null || !OnlineMatchManager.Instance.CanPlay()) return;
+            feedback.Damage();
+            if (IsOwner) matchControls?.ShowNotice($"被弾・ダメージ！  HP −{before - after}", Color.red, .8f);
+        }
+        private void OnAliveChanged(bool before, bool after) => feedback.SetBroken(!after, true);
+
+        [ClientRpc]
+        private void ShotFeedbackClientRpc() { if (IsOwner) feedback.PlayShot(); }
+
+        public void ReportHitServer(bool destroyed)
+        {
+            if (IsServer && IsSpawned) HitConfirmedClientRpc(destroyed);
+        }
+
+        public void PresentDelivery(int scoringSlot, int points)
+        {
+            if (!HasLocalControl()) return;
+            matchControls?.ShowDelivery(points, scoringSlot == slot);
+            if (scoringSlot == slot) feedback.PlayDelivery();
+        }
+
+        public void PresentSpecialNotice(bool started)
+        {
+            if (!HasLocalControl()) return;
+            matchControls?.ShowNotice(started ? "特別配送が出現！ 中央の金色の荷物へ" : "特別配送の受付終了", new Color(1f, .8f, .2f), 3f);
+            if (started) feedback.PlayHitConfirm();
+        }
+        [ClientRpc]
+        private void HitConfirmedClientRpc(bool destroyed)
+        {
+            if (!IsOwner) return;
+            feedback.PlayHitConfirm();
+            matchControls?.ShowNotice(destroyed ? "撃墜！" : "命中！  相手が減速", new Color(1f, .85f, .2f), 1f);
         }
 
         [ClientRpc]
@@ -379,6 +472,9 @@ namespace DroneExpress.Online
             }
 
             transform.SetPositionAndRotation(position, rotation);
+            var networkTransform = GetComponent<Unity.Netcode.Components.NetworkTransform>();
+            if (networkTransform != null && networkTransform.CanCommitToTransform)
+                networkTransform.Teleport(position, rotation, transform.localScale);
             flightMotor.Reset(body);
             if (body != null)
             {
@@ -427,7 +523,8 @@ namespace DroneExpress.Online
 
         private void OnGUI()
         {
-            if (!HasLocalControl() || !IsSpawned || OnlineMobileSupport.IsNativeMobile)
+            if (!HasLocalControl() || !IsSpawned || OnlineMobileSupport.IsNativeMobile ||
+                (OnlineMatchManager.Instance != null && OnlineMatchManager.Instance.Phase.Value == OnlineMatchPhase.Finished))
             {
                 return;
             }
@@ -444,7 +541,7 @@ namespace DroneExpress.Online
             if (manager != null)
             {
                 GUI.Box(new Rect(20f, 20f, 260f, 100f),
-                    $"HP {Hp.Value}/{OnlineMatchRules.MaxHp}\n得点 {manager.GetScore(slot)}\n{GetPhaseLabel(manager)}");
+                    $"HP {Hp.Value}/{MaxHp}\n得点 {manager.GetScore(slot)}\n{GetPhaseLabel(manager)}");
 
                 if (GUI.Button(new Rect(20f, 130f, 260f, 48f), "オンラインルームを退出"))
                 {

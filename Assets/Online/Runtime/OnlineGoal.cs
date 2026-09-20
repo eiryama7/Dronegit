@@ -7,6 +7,7 @@ namespace DroneExpress.Online
     {
         [SerializeField, Range(0, 1)] private int scoringSlot;
         private BoxCollider deliveryZone;
+        private Collider landingPad;
         public int ScoringSlot => scoringSlot;
         public Vector3 DeliveryPoint => deliveryZone != null ? deliveryZone.bounds.center : transform.position;
 
@@ -15,6 +16,7 @@ namespace DroneExpress.Online
             // Keep the solid landing pad. A separate trigger also detects remote,
             // kinematic cargo; static mesh collisions alone cannot do that.
             var mesh = GetComponent<MeshCollider>();
+            landingPad = mesh;
             if (mesh == null || mesh.sharedMesh == null) return;
             var bounds = mesh.sharedMesh.bounds;
             deliveryZone = gameObject.AddComponent<BoxCollider>();
@@ -40,15 +42,26 @@ namespace DroneExpress.Online
         {
             TryDeliver(collision.gameObject.GetComponentInParent<OnlineCargo>());
         }
+        private void OnCollisionStay(Collision collision) => TryDeliver(collision.gameObject.GetComponentInParent<OnlineCargo>());
 
         private void TryDeliver(OnlineCargo cargo)
         {
-            if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer || cargo == null)
+            if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer || cargo == null || !cargo.CanDeliver)
             {
                 return;
             }
 
-            cargo.DeliverServer(scoringSlot);
+            // The tall trigger only locates candidates. Require the released box to
+            // actually reach the solid pad, rather than score while flying above it.
+            if (IsOnLandingPad(cargo.GetComponent<Collider>(), landingPad)) cargo.DeliverServer(scoringSlot);
+        }
+
+        internal static bool IsOnLandingPad(Collider cargo, Collider pad)
+        {
+            if (cargo == null || pad == null || !cargo.enabled || !pad.enabled) return false;
+            var bounds = cargo.bounds;
+            var origin = bounds.center;
+            return pad.Raycast(new Ray(origin, Vector3.down), out var hit, bounds.extents.y + .18f) && hit.normal.y > .5f;
         }
     }
 }

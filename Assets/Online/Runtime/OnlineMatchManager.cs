@@ -21,6 +21,14 @@ namespace DroneExpress.Online
         public readonly NetworkVariable<int> PlayerOneScore = new(0);
         public readonly NetworkVariable<int> PlayerTwoScore = new(0);
         public readonly NetworkVariable<int> WinnerSlot = new(-2);
+        public readonly NetworkVariable<OnlineMatchSettings> Settings = new(OnlineMatchSettings.Default);
+        public readonly NetworkVariable<int> RematchVotes = new(0);
+        public readonly NetworkVariable<int> RoundNumber = new(1);
+        public readonly NetworkVariable<bool> SpecialActive = new(false);
+        public readonly NetworkVariable<float> SpecialSeconds = new(0);
+        public readonly NetworkVariable<float> NextSpecialSeconds = new(OnlineCargoRules.SpecialInterval);
+        public readonly NetworkVariable<Vector3> SpecialPosition = new(Vector3.zero);
+        private OnlineCargo specialCargo;
 
         private readonly Dictionary<int, OnlinePlayerController> players = new();
         private readonly List<OnlineCargo> cargo = new();
@@ -28,7 +36,9 @@ namespace DroneExpress.Online
         private List<CargoSpawnPoint> respawnPoints;
         private OnlineMatchPhase phaseBeforeReconnect;
         private bool resumeAfterCountdown;
-        private int spawnSequence;
+        private readonly System.Random spawnRandom = new();
+        private int previousSpecialPointId = -1;
+        private int cargoSequence;
 
         public override void OnNetworkSpawn()
         {
@@ -45,7 +55,10 @@ namespace DroneExpress.Online
 
             NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
             NetworkManager.OnClientConnectedCallback += OnClientConnected;
-            RemainingSeconds.Value = OnlineMatchRules.MatchSeconds;
+            var session = OnlineSessionController.Instance;
+            Settings.Value = (session?.RematchSettings ?? session?.RoomSettings ?? OnlineMatchSettings.Default).Clamped();
+            RoundNumber.Value = session?.MatchRound ?? 1;
+            RemainingSeconds.Value = Settings.Value.MatchSeconds;
             Phase.Value = OnlineMatchPhase.Waiting;
             PhaseSeconds.Value = 60f;
             SpawnInitialCargo();
@@ -73,6 +86,8 @@ namespace DroneExpress.Online
                 return;
             }
 
+            if (CanPlay()) UpdateSpecialDelivery(Time.unscaledDeltaTime);
+
             switch (Phase.Value)
             {
                 case OnlineMatchPhase.Waiting:
@@ -99,11 +114,12 @@ namespace DroneExpress.Online
                         {
                             Finish(OnlineMatchRules.ResolveWinner(PlayerOneScore.Value, PlayerTwoScore.Value));
                         }
-                        else
+                        else if (Settings.Value.OvertimeSeconds > 0)
                         {
                             Phase.Value = OnlineMatchPhase.Overtime;
-                            RemainingSeconds.Value = OnlineMatchRules.OvertimeSeconds;
+                            RemainingSeconds.Value = Settings.Value.OvertimeSeconds;
                         }
+                        else Finish(-1);
                     }
                     break;
                 case OnlineMatchPhase.Overtime:
@@ -133,6 +149,13 @@ namespace DroneExpress.Online
         public void RegisterPlayer(OnlinePlayerController player)
         {
             players[player.Slot] = player;
+            if (IsServer && Phase.Value == OnlineMatchPhase.Waiting)
+            {
+                player.Hp.Value = Settings.Value.MaxHp;
+                // The two rematch votes already confirmed readiness; still wait for
+                // both newly spawned owners to report their cameras/input ready.
+                if (RoundNumber.Value > 1) player.MatchReady.Value = true;
+            }
         }
 
         public void UnregisterPlayer(OnlinePlayerController player)
@@ -146,6 +169,26 @@ namespace DroneExpress.Online
             players.Values.All(player => player != null && player.IsSpawned && player.SceneReady.Value);
 
         public int ConfirmedPlayerCount => players.Values.Count(player => player != null && player.IsSpawned && player.MatchReady.Value);
+        public bool CanRequestRematch => IsSpawned && Phase.Value == OnlineMatchPhase.Finished &&
+            players.Count == 2 && players.Values.All(p => p != null && p.IsSpawned && p.SceneReady.Value) &&
+            (IsServer ? NetworkManager.ConnectedClientsIds.Count == 2 : NetworkManager.IsConnectedClient);
+
+        public void VoteRematchServer(OnlinePlayerController player, int round)
+        {
+            if (!IsServer || !CanRequestRematch || round != RoundNumber.Value || player == null || GetPlayer(player.Slot) != player) return;
+            RematchVotes.Value |= 1 << player.Slot;
+            if (RematchVotes.Value == 3) RestartRoundServer();
+        }
+
+        private void RestartRoundServer()
+        {
+            // NGO reloads the arena on both peers, destroying all old physics,
+            // map state, actors, coroutines and presentation. Keep only the room
+            // and settings on OnlineRuntime, outside the scene.
+            if (OnlineSessionController.Instance == null ||
+                !OnlineSessionController.Instance.ReloadMatchServer(RoundNumber.Value + 1, Settings.Value))
+                RematchVotes.Value = 0;
+        }
 
         private void BeginCountdown()
         {
@@ -175,7 +218,7 @@ namespace DroneExpress.Online
 
         public void DeliverCargo(int scoringSlot, OnlineCargo deliveredCargo)
         {
-            if (!IsServer || !IsSpawned || !CanPlay() || deliveredCargo == null || !deliveredCargo.IsSpawned ||
+            if (!IsServer || !IsSpawned || !CanPlay() || deliveredCargo == null || !deliveredCargo.CanDeliver ||
                 scoringSlot < 0 || scoringSlot >= OnlineMatchRules.MaxPlayers || !cargo.Contains(deliveredCargo))
             {
                 return;
@@ -183,14 +226,17 @@ namespace DroneExpress.Online
 
             if (scoringSlot == 0)
             {
-                PlayerOneScore.Value += OnlineMatchRules.DeliveryScore;
+                PlayerOneScore.Value += deliveredCargo.DeliveryScore;
             }
             else
             {
-                PlayerTwoScore.Value += OnlineMatchRules.DeliveryScore;
+                PlayerTwoScore.Value += deliveredCargo.DeliveryScore;
             }
 
             cargo.Remove(deliveredCargo);
+            DeliveryCompletedClientRpc(scoringSlot, deliveredCargo.DeliveryScore, deliveredCargo.transform.position);
+            bool wasSpecial = deliveredCargo.IsSpecial.Value;
+            if (wasSpecial) ResetSpecialSchedule();
             var previousPoint = deliveredCargo.SpawnPointId.Value;
             deliveredCargo.MarkDeliveredServer();
 
@@ -200,7 +246,69 @@ namespace DroneExpress.Online
                 return;
             }
 
-            StartCoroutine(RespawnCargoAfterDelay(previousPoint));
+            if (!wasSpecial) StartCoroutine(RespawnCargoAfterDelay(previousPoint));
+        }
+
+        private void ResetSpecialSchedule()
+        {
+            specialCargo = null;
+            SpecialActive.Value = false;
+            SpecialSeconds.Value = 0;
+            NextSpecialSeconds.Value = OnlineCargoRules.SpecialInterval;
+        }
+
+        private void UpdateSpecialDelivery(float delta)
+        {
+            if (SpecialActive.Value)
+            {
+                SpecialSeconds.Value = Mathf.Max(0, SpecialSeconds.Value - delta);
+                if (specialCargo != null && specialCargo.IsSpawned) SpecialPosition.Value = specialCargo.transform.position;
+                if (SpecialSeconds.Value > 0 && specialCargo != null && specialCargo.IsSpawned) return;
+                if (specialCargo != null && specialCargo.IsSpawned)
+                {
+                    var carrier = GetPlayer(specialCargo.CarrierSlot.Value);
+                    if (carrier != null && carrier.CarriedCargo == specialCargo) carrier.ForceDropCargoServer();
+                    cargo.Remove(specialCargo);
+                    specialCargo.NetworkObject.Despawn(true);
+                }
+                ResetSpecialSchedule();
+                SpecialNoticeClientRpc(false);
+                return;
+            }
+            NextSpecialSeconds.Value = Mathf.Max(0, NextSpecialSeconds.Value - delta);
+            if (NextSpecialSeconds.Value > 0 || initialPoints.Count == 0) return;
+            // Random central candidate, avoiding the previous one when possible.
+            // Retain the existing central-area rule, rather than a fixed first spot.
+            var selected = OnlineMatchRules.SelectRespawnPoint(
+                initialPoints.Select(p => p.transform.position + Vector3.up * 3).ToList(),
+                players.Values.Where(p => p != null).Select(p => p.transform.position).ToList(),
+                cargo.Where(c => c != null && c.IsSpawned).Select(c => c.transform.position).ToList(),
+                initialPoints.FindIndex(p => p.Id == previousSpecialPointId), playerSpawnClearance, 3f, spawnRandom.Next());
+            if (selected < 0) { NextSpecialSeconds.Value = 3; return; }
+            var point = initialPoints[selected];
+            previousSpecialPointId = point.Id;
+            var instance = Instantiate(cargoPrefab, point.transform.position + Vector3.up * 3, point.transform.rotation);
+            specialCargo = instance.GetComponent<OnlineCargo>();
+            specialCargo.InitializeServer(point.Id, OnlineCargoKind.Light, true);
+            instance.GetComponent<NetworkObject>().Spawn(true);
+            cargo.Add(specialCargo);
+            SpecialPosition.Value = specialCargo.transform.position;
+            SpecialSeconds.Value = OnlineCargoRules.SpecialLifetime;
+            SpecialActive.Value = true;
+            SpecialNoticeClientRpc(true);
+        }
+
+        [ClientRpc]
+        private void SpecialNoticeClientRpc(bool started)
+        {
+            foreach (var player in players.Values) if (player != null) player.PresentSpecialNotice(started);
+        }
+
+        [ClientRpc]
+        private void DeliveryCompletedClientRpc(int scoringSlot, int points, Vector3 position)
+        {
+            OnlineDeliveryEffect.Play(position, new Color(1f, .85f, .2f));
+            foreach (var player in players.Values) if (player != null) player.PresentDelivery(scoringSlot, points);
         }
 
         private void SpawnInitialCargo()
@@ -239,7 +347,7 @@ namespace DroneExpress.Online
                 previousIndex,
                 playerSpawnClearance,
                 cargoSpawnClearance,
-                ++spawnSequence * 7919);
+                spawnRandom.Next());
 
             if (selected >= 0)
             {
@@ -256,7 +364,7 @@ namespace DroneExpress.Online
         {
             var instance = Instantiate(cargoPrefab, point.transform.position, point.transform.rotation);
             var onlineCargo = instance.GetComponent<OnlineCargo>();
-            onlineCargo.InitializeServer(point.Id);
+            onlineCargo.InitializeServer(point.Id, (OnlineCargoKind)(cargoSequence++ % 3));
             instance.GetComponent<NetworkObject>().Spawn(true);
             cargo.Add(onlineCargo);
         }
@@ -277,10 +385,12 @@ namespace DroneExpress.Online
 
         private void OnClientDisconnected(ulong clientId)
         {
-            if (!IsServer || !IsSpawned || clientId == NetworkManager.ServerClientId || Phase.Value == OnlineMatchPhase.Finished)
+            if (!IsServer || !IsSpawned || clientId == NetworkManager.ServerClientId)
             {
                 return;
             }
+            RematchVotes.Value = 0;
+            if (Phase.Value == OnlineMatchPhase.Finished) { GetPlayer(1)?.ResetConnectionServer(); return; }
 
             if (Phase.Value != OnlineMatchPhase.Reconnecting)
                 phaseBeforeReconnect = Phase.Value == OnlineMatchPhase.Waiting ? OnlineMatchPhase.Waiting :
